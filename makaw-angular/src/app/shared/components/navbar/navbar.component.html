@@ -9,11 +9,15 @@
     </a>
 
     <ul class="navbar-nav ml-auto">
-      <li class="nav-item active">
-        <a class="nav-link" style="color: white;" href="#"
-          >{{ "global.Language" | translate
-          }}<span class="sr-only">(current)</span></a
-        >
+      <li class="nav-item">
+        <a
+          class="nav-link"
+          style="color: white; cursor: pointer;"
+          mat-button
+          [matMenuTriggerFor]="menu"
+          >{{ "global.Language" | translate }}
+          <i class="fas fa-language"></i>
+        </a>
       </li>
       <li class="nav-item">
         <a class="nav-link" style="color: white;" href="#">{{
@@ -23,10 +27,18 @@
     </ul>
   </div>
 </nav>
-<button (click)="changeLang('en')">
-  {{ "global.English" | translate }}
-</button>
-<button (click)="changeLang('es')">
-  {{ "global.Spanish" | translate }}
-</button>
-<img src="/makaw-angular/src/assets/img/iconBrand_resized.png" alt="Makaw" />
+
+<h1 style="text-align: center;">
+  {{ "global.Welcome" | translate }}
+</h1>
+
+<mat-menu #menu="matMenu">
+  <button mat-menu-item (click)="changeLang('en')">
+    <span class="flag-icon flag-icon-us"> </span>
+    {{ "global.English" | translate }}
+  </button>
+  <button mat-menu-item (click)="changeLang('es')">
+    <span class="flag-icon flag-icon-es"> </span>
+    {{ "global.Spanish" | translate }}
+  </button>
+</mat-menu>
