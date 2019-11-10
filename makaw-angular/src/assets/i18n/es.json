@@ -1,7 +1,8 @@
 {
-  "global":
-  {
+  "global": {
+    "Language": "Idioma",
     "English": "Inglés",
-    "Spanish": "Español"
+    "Spanish": "Español",
+    "Profile": "Perfil"
   }
 }
