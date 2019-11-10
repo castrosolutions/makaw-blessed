@@ -4,13 +4,23 @@ import { NgModule } from '@angular/core';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 
+// Third party library
+import { LanguageTranslationModule } from './shared/modules/language-translation/language-translation.module';
+import { TranslateModule } from '@ngx-translate/core';
+import { NavbarComponent } from './shared/components/navbar/navbar.component';
+import { HttpClientModule } from '@angular/common/http';
+
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    NavbarComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    LanguageTranslationModule, 
+    TranslateModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]
