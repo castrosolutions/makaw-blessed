@@ -1,44 +1,72 @@
-<nav class="navbar navbar-expand-sm styled-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="#">
-      <img
-        src="../../../../assets/img/darkIconBrand.png"
-        alt="Makaw"
-        height="40px"
-      />
-    </a>
+<div class="example-container" [class.example-is-mobile]="mobileQuery.matches">
+  <mat-toolbar class="example-toolbar styled-navbar">
+    <mat-toolbar-row>
+      <button
+        [style.display]="mobileQuery.matches ? 'inline' : 'none'"
+        mat-icon-button
+        (click)="snav.toggle()"
+      >
+        <mat-icon>menu</mat-icon>
+      </button>
+      <div>
+        <img
+          src="../../../../assets/img/darkIconBrand.png"
+          alt="Makaw"
+          height="40px"
+          class="centerBrand"
+        />
+      </div>
+      <span class="filler"></span>
+      <a
+        style="color: white; cursor: pointer;"
+        mat-button
+        [matMenuTriggerFor]="menu"
+        >{{ "global.Language" | translate }}
+        <mat-icon>g_translate</mat-icon>
+      </a>
 
-    <ul class="navbar-nav ml-auto">
-      <li class="nav-item">
-        <a
-          class="nav-link"
-          style="color: white; cursor: pointer;"
-          mat-button
-          [matMenuTriggerFor]="menu"
-          >{{ "global.Language" | translate }}
-          <i class="fas fa-language"></i>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" style="color: white;" href="#">{{
-          "global.Profile" | translate
-        }}</a>
-      </li>
-    </ul>
-  </div>
-</nav>
+      <a class="cursor:pointer" mat-button style="color: white;" href="#">{{
+        "global.Profile" | translate
+      }}</a>
+    </mat-toolbar-row>
+  </mat-toolbar>
+  <mat-sidenav-container
+    class="example-sidenav-container"
+    [style.marginTop.px]="mobileQuery.matches ? 56 : 0"
+  >
+    <mat-sidenav
+      #snav
+      [mode]="mobileQuery.matches ? 'over' : 'side'"
+      [fixedInViewport]="mobileQuery.matches"
+      [opened]="!mobileQuery.matches"
+      fixedTopGap="56"
+    >
+      <mat-nav-list>
+        <a mat-list-item routerLink="." *ngFor="let nav of fillerNav">
+          <mat-icon>{{ nav.logo }}</mat-icon
+          >&nbsp; {{ nav.label | translate }}</a
+        >
+      </mat-nav-list>
+    </mat-sidenav>
 
-<h1 style="text-align: center;">
-  {{ "global.Welcome" | translate }}
-</h1>
+    <h1 style="text-align: center;">
+      {{ "global.Welcome" | translate }}
+    </h1>
 
-<mat-menu #menu="matMenu">
-  <button mat-menu-item (click)="changeLang('en')">
-    <span class="flag-icon flag-icon-us"> </span>
-    {{ "global.English" | translate }}
-  </button>
-  <button mat-menu-item (click)="changeLang('es')">
-    <span class="flag-icon flag-icon-es"> </span>
-    {{ "global.Spanish" | translate }}
-  </button>
-</mat-menu>
+    <mat-sidenav-content class="col-md-8">
+      <mat-card>Simple card</mat-card>
+      <p *ngFor="let content of fillerContent">{{ content }}</p>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+
+  <mat-menu #menu="matMenu">
+    <button mat-menu-item (click)="changeLang('en')">
+      <span class="flag-icon flag-icon-us"> </span>
+      {{ "global.English" | translate }}
+    </button>
+    <button mat-menu-item (click)="changeLang('es')">
+      <span class="flag-icon flag-icon-es"> </span>
+      {{ "global.Spanish" | translate }}
+    </button>
+  </mat-menu>
+</div>

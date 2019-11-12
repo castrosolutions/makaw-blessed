@@ -1,1 +1,3 @@
-<app-navbar></app-navbar>
+<div *ngIf="itemsNavbar.length">
+  <app-navbar [menuItems]="itemsNavbar"></app-navbar>
+</div>

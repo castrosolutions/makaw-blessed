@@ -5,5 +5,13 @@
     "Spanish": "Español",
     "Profile": "Perfil",
     "Welcome": "Hola bienvenido a Makaw"
-  }
+  },
+
+  "Dashboard": "Tablero",
+  "Feed": "Feed",
+  "Chat": "Chat",
+  "Users": "Usuarios",
+  "Profile": "Perfil",
+  "Settings": "Ajustes",
+  "Sign Out": "Cerrar sesión"
 }

@@ -7,12 +7,21 @@ import { AppComponent } from "./app.component";
 // Third party library
 import { LanguageTranslationModule } from "./shared/modules/language-translation/language-translation.module";
 import { TranslateModule } from "@ngx-translate/core";
-import { NavbarComponent } from "./shared/components/navbar/navbar.component";
+
 import { HttpClientModule } from "@angular/common/http";
 
 //Angular Material
 import { MatMenuModule } from "@angular/material/menu";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
+import { MatSidenavModule } from "@angular/material/sidenav";
+import { MatInputModule } from "@angular/material/input";
+import { MatButtonModule } from "@angular/material/button";
+import { MatIconModule } from "@angular/material/icon";
+import { MatToolbarModule } from "@angular/material/toolbar";
+import { MatListModule } from "@angular/material/list";
+import { MatCardModule } from "@angular/material/card";
+// Components
+import { NavbarComponent } from "./shared/components/navbar/navbar.component";
 
 @NgModule({
   declarations: [AppComponent, NavbarComponent],
@@ -23,7 +32,14 @@ import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
     TranslateModule,
     HttpClientModule,
     MatMenuModule,
-    BrowserAnimationsModule
+    BrowserAnimationsModule,
+    MatSidenavModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule,
+    MatToolbarModule,
+    MatListModule,
+    MatCardModule
   ],
   providers: [],
   bootstrap: [AppComponent]
