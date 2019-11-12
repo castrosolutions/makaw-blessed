@@ -37,6 +37,7 @@
     <mat-sidenav
       #snav
       [mode]="mobileQuery.matches ? 'over' : 'side'"
+      [style.width.px]="235"
       [fixedInViewport]="mobileQuery.matches"
       [opened]="!mobileQuery.matches"
       fixedTopGap="56"
@@ -49,13 +50,18 @@
       </mat-nav-list>
     </mat-sidenav>
 
-    <h1 style="text-align: center;">
-      {{ "global.Welcome" | translate }}
-    </h1>
-
     <mat-sidenav-content class="col-md-8">
-      <mat-card>Simple card</mat-card>
-      <p *ngFor="let content of fillerContent">{{ content }}</p>
+      <div class="bootstrap-wrapper">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-4"></div>
+            <div class="col-md-8">
+              <mat-card>Simple card</mat-card>
+              <p *ngFor="let content of fillerContent">{{ content }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </mat-sidenav-content>
   </mat-sidenav-container>
 
