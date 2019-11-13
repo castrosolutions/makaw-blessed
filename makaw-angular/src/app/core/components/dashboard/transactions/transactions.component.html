@@ -1,0 +1,17 @@
+<p>transactions works!</p>
+
+<table class="table">
+  <thead>
+    <th>{{ "Date" | translate }}</th>
+    <th>{{ "Description" | translate }}</th>
+    <th>{{ "Amount" | translate }}</th>
+  </thead>
+  <tbody>
+    <tr *ngFor="let entry of transactions">
+      <td>{{ entry.date }}</td>
+      <td>{{ entry.description }}</td>
+      <td>- {{ entry.amount }} ₲</td>
+    </tr>
+  </tbody>
+</table>
+<app-table></app-table>
