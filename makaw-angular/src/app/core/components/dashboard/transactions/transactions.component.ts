@@ -10,7 +10,8 @@ import { Transaction } from "src/app/core/models/transaction";
 })
 export class TransactionsComponent implements OnInit {
   public transactions: Transaction[] = [];
-
+  public tableHeaders = ["date", "description", "amount"];
+  public ready: Boolean = false;
   constructor(
     private transactionsService: TransactionsService,
     private router: Router
@@ -20,6 +21,7 @@ export class TransactionsComponent implements OnInit {
     this.transactionsService.getAllTransactions().subscribe(data => {
       this.transactions = data;
       console.log("Transactions " + this.transactions);
+      this.ready = true;
     });
   }
 }

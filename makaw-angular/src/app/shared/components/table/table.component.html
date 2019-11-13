@@ -1,1 +1,21 @@
-<p>table works!</p>
+<div class="mat-elevation-z8">
+  <table mat-table [dataSource]="receivedRows">
+    <ng-container
+      *ngFor="let label of receivedColumns"
+      matColumnDef="{{ label }}"
+    >
+      <th mat-header-cell *matHeaderCellDef>
+        {{ label | titlecase | translate }}
+      </th>
+      <td mat-cell *matCellDef="let element">{{ element[label] }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="receivedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: receivedColumns"></tr>
+  </table>
+
+  <mat-paginator
+    [pageSizeOptions]="[2, 10, 20]"
+    showFirstLastButtons
+  ></mat-paginator>
+</div>

@@ -1,10 +1,21 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { TableComponent } from "./components/table/table.component";
+import { MatTableModule } from "@angular/material/table";
+import { MatPaginatorModule } from "@angular/material/paginator";
+import { LanguageTranslationModule } from "../shared/modules/language-translation/language-translation.module";
+import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
+import { HttpClientModule } from "@angular/common/http";
 
 @NgModule({
   declarations: [TableComponent],
-  imports: [CommonModule],
+  imports: [
+    CommonModule,
+    MatTableModule,
+    TranslateModule,
+    HttpClientModule,
+    MatPaginatorModule
+  ],
   exports: [TableComponent]
 })
 export class SharedModule {}

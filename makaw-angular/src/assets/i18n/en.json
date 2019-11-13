@@ -11,6 +11,16 @@
     "Welcome": "Welcome"
   },
 
+  "transactions": {
+    "Date": "Date",
+    "Description": "Description",
+    "Amount": "Amount"
+  },
+
+  "Date": "Date",
+  "Description": "Description",
+  "Amount": "Amount",
+
   "Dashboard": "Dashboard",
   "Feed": "Feed",
   "Chat": "Chat",

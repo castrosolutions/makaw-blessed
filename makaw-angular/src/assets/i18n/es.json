@@ -6,9 +6,21 @@
     "Profile": "Perfil",
     "Welcome": "Hola bienvenido a Makaw"
   },
+
   "dashboard": {
     "Welcome": "Bienvenido"
   },
+
+  "transactions": {
+    "Date": "Fecha",
+    "Description": "Descripción",
+    "Amount": "Cantidad"
+  },
+
+  "Date": "Fecha",
+  "Description": "Descripción",
+  "Amount": "Cantidad",
+
   "Dashboard": "Tablero",
   "Feed": "Feed",
   "Chat": "Chat",
