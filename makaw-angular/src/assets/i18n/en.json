@@ -7,6 +7,10 @@
     "Welcome": "Hi! Welcome to Makaw"
   },
 
+  "dashboard": {
+    "Welcome": "Welcome"
+  },
+
   "Dashboard": "Dashboard",
   "Feed": "Feed",
   "Chat": "Chat",

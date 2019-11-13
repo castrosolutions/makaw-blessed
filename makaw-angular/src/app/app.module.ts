@@ -22,6 +22,7 @@ import { MatListModule } from "@angular/material/list";
 import { MatCardModule } from "@angular/material/card";
 // Components
 import { NavbarComponent } from "./shared/components/navbar/navbar.component";
+import { CoreModule } from "./core/core.module";
 
 @NgModule({
   declarations: [AppComponent, NavbarComponent],
@@ -39,7 +40,8 @@ import { NavbarComponent } from "./shared/components/navbar/navbar.component";
     MatIconModule,
     MatToolbarModule,
     MatListModule,
-    MatCardModule
+    MatCardModule,
+    CoreModule
   ],
   providers: [],
   bootstrap: [AppComponent]
