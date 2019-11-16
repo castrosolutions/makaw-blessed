@@ -9,6 +9,7 @@ import { Transaction } from "src/app/core/models/transaction";
   styleUrls: ["./transactions.component.scss"]
 })
 export class TransactionsComponent implements OnInit {
+  public loading = false;
   public transactions: Transaction[] = [];
   public tableHeaders = ["date", "description", "amount"];
   public ready: Boolean = false;
@@ -18,10 +19,12 @@ export class TransactionsComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.loading = true;
     this.transactionsService.getAllTransactions().subscribe(data => {
       this.transactions = data;
       console.log("Transactions " + this.transactions);
       this.ready = true;
+      this.loading = false;
     });
   }
 }

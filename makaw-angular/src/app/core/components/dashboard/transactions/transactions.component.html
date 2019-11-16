@@ -1,5 +1,8 @@
 <p>transactions works!</p>
-
+<ngx-loading
+  [show]="loading"
+  [config]="{ backdropBorderRadius: '14px' }"
+></ngx-loading>
 <app-table
   *ngIf="transactions.length"
   [receivedColumns]="tableHeaders"

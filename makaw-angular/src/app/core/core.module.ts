@@ -4,6 +4,7 @@ import { CommonModule } from "@angular/common";
 import { CoreRoutingModule } from "./core-routing.module";
 import { LanguageTranslationModule } from "../shared/modules/language-translation/language-translation.module";
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
+import { NgxLoadingModule } from "ngx-loading";
 import { HttpClientModule } from "@angular/common/http";
 import { HomeComponent } from "./components/home/home.component";
 import { DashboardComponent } from "./components/dashboard/dashboard.component";
@@ -15,7 +16,7 @@ import { ProfileComponent } from "./components/profile/profile.component";
 import { SettingsComponent } from "./components/settings/settings.component";
 import { SignOutComponent } from "./components/sign-out/sign-out.component";
 import { SharedModule } from "../shared/shared.module";
-import { TransactionsComponent } from './components/dashboard/transactions/transactions.component';
+import { TransactionsComponent } from "./components/dashboard/transactions/transactions.component";
 
 @NgModule({
   declarations: [
@@ -34,6 +35,7 @@ import { TransactionsComponent } from './components/dashboard/transactions/trans
     CoreRoutingModule,
     TranslateModule,
     HttpClientModule,
+    NgxLoadingModule.forRoot({}),
     MatCardModule,
     SharedModule
   ]
