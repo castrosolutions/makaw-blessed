@@ -6,6 +6,7 @@ import { MatPaginatorModule, MatPaginator } from "@angular/material/paginator";
 import { LanguageTranslationModule } from "../shared/modules/language-translation/language-translation.module";
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { HttpClientModule } from "@angular/common/http";
+import { MatSortModule } from "@angular/material";
 
 @NgModule({
   declarations: [TableComponent],
@@ -13,6 +14,7 @@ import { HttpClientModule } from "@angular/common/http";
     CommonModule,
     MatTableModule,
     MatPaginatorModule,
+    MatSortModule,
     TranslateModule,
     HttpClientModule,
     MatPaginatorModule
