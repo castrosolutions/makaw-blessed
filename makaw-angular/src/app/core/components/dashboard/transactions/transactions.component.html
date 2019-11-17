@@ -3,8 +3,16 @@
   [show]="loading"
   [config]="{ backdropBorderRadius: '14px' }"
 ></ngx-loading>
-<app-table
-  *ngIf="transactions.length"
-  [receivedColumns]="tableHeaders"
-  [receivedRows]="transactions"
-></app-table>
+
+<div class="bootstrap-wrapper">
+  <div class="row">
+    <div class="col-md-8">
+      <app-table
+        *ngIf="transactions.length"
+        [receivedColumns]="tableHeaders"
+        [receivedRows]="transactions"
+      ></app-table>
+    </div>
+    <div class="col-md-4"></div>
+  </div>
+</div>

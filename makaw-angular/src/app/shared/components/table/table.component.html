@@ -1,5 +1,5 @@
 <div class="mat-elevation-z8">
-  <table mat-table [dataSource]="receivedRows">
+  <table mat-table [dataSource]="myDataSource">
     <ng-container
       *ngFor="let label of receivedColumns"
       matColumnDef="{{ label }}"
@@ -15,7 +15,7 @@
   </table>
 
   <mat-paginator
-    [pageSizeOptions]="[2, 10, 20]"
+    [pageSizeOptions]="[5, 10, 20]"
     showFirstLastButtons
   ></mat-paginator>
 </div>

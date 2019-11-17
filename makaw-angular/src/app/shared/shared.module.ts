@@ -1,8 +1,8 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { TableComponent } from "./components/table/table.component";
-import { MatTableModule } from "@angular/material/table";
-import { MatPaginatorModule } from "@angular/material/paginator";
+import { MatTableModule, MatTableDataSource } from "@angular/material/table";
+import { MatPaginatorModule, MatPaginator } from "@angular/material/paginator";
 import { LanguageTranslationModule } from "../shared/modules/language-translation/language-translation.module";
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { HttpClientModule } from "@angular/common/http";
@@ -12,6 +12,7 @@ import { HttpClientModule } from "@angular/common/http";
   imports: [
     CommonModule,
     MatTableModule,
+    MatPaginatorModule,
     TranslateModule,
     HttpClientModule,
     MatPaginatorModule
