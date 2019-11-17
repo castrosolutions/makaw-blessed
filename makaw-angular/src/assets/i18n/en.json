@@ -14,7 +14,8 @@
   "transactions": {
     "Date": "Date",
     "Description": "Description",
-    "Amount": "Amount"
+    "Amount": "Amount",
+    "Add transaction": "Add transaction"
   },
 
   "Date": "Date",

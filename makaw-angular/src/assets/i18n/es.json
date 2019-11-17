@@ -14,7 +14,8 @@
   "transactions": {
     "Date": "Fecha",
     "Description": "Descripción",
-    "Amount": "Cantidad"
+    "Amount": "Cantidad",
+    "Add transaction": "Añadir transacción"
   },
 
   "Date": "Fecha",

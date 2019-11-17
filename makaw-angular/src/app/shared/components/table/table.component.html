@@ -1,4 +1,7 @@
 <div class="mat-elevation-z8">
+  <button mat-raised-button color="primary" class="fill-weight">
+    {{ "transactions.Add transaction" | translate }}
+  </button>
   <table mat-table [dataSource]="myDataSource" matSort>
     <ng-container
       *ngFor="let label of receivedColumns"
@@ -12,10 +15,9 @@
 
     <tr mat-header-row *matHeaderRowDef="receivedColumns"></tr>
     <tr mat-row *matRowDef="let row; columns: receivedColumns"></tr>
+    <button mat-mini-fab color="accent"><mat-icon>add</mat-icon></button>
   </table>
 
-  <mat-paginator
-    [pageSizeOptions]="[5, 10, 20]"
-    showFirstLastButtons
-  ></mat-paginator>
+  <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons>
+  </mat-paginator>
 </div>
