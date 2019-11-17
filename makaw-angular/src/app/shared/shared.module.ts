@@ -9,7 +9,10 @@ import { HttpClientModule } from "@angular/common/http";
 import {
   MatSortModule,
   MatIconModule,
-  MatButtonModule
+  MatButtonModule,
+  MatDialogModule,
+  MatFormFieldModule,
+  MatInputModule
 } from "@angular/material";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 
@@ -20,9 +23,15 @@ import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
     MatTableModule,
     MatPaginatorModule,
     MatSortModule,
-    BrowserAnimationsModule,
+
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
     MatIconModule,
     MatButtonModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
     TranslateModule,
     HttpClientModule,
     MatPaginatorModule

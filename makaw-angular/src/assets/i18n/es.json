@@ -15,7 +15,10 @@
     "Date": "Fecha",
     "Description": "Descripción",
     "Amount": "Cantidad",
-    "Add transaction": "Añadir transacción"
+    "Add transaction": "Añadir transacción",
+    "Action": "Acción",
+    "Edit": "Editar",
+    "Delete": "Eliminar"
   },
 
   "Date": "Fecha",

@@ -15,7 +15,10 @@
     "Date": "Date",
     "Description": "Description",
     "Amount": "Amount",
-    "Add transaction": "Add transaction"
+    "Add transaction": "Add transaction",
+    "Action": "Action",
+    "Edit": "Edit",
+    "Delete": "Delete"
   },
 
   "Date": "Date",
