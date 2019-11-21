@@ -42,5 +42,6 @@ export class TransactionsState {
     this.transaction$.next(
       currentValue.filter(transaction => transaction !== transactionRemove)
     );
+    console.log(`4 Borrando transaccion ${transactionRemove}`);
   }
 }

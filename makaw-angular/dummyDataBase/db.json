@@ -13,18 +13,6 @@
       "description": "MiBox"
     },
     {
-      "id": 3,
-      "date": "06/09/2019",
-      "amount": 20,
-      "description": "IPTV"
-    },
-    {
-      "date": "11/09/2019",
-      "amount": "200",
-      "description": "Chirimoya",
-      "id": 4
-    },
-    {
       "id": 1,
       "date": "06/09/2019",
       "amount": 200,
@@ -47,12 +35,6 @@
       "amount": "200",
       "description": "Chirimoya",
       "id": 4
-    },
-    {
-      "date": "11/09/2019",
-      "amount": "1000",
-      "description": "Payroll",
-      "id": 5
     }
   ]
 }

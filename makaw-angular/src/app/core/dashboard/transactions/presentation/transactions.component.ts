@@ -2,6 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { TransactionsFacade } from "../abstraction/transactions-facade";
 import { Observable } from "rxjs";
 import { Transaction } from "../model/transaction";
+import { TransactionsJsonServerService } from "../core/services/json_server/transactions-json-server.service";
 
 @Component({
   selector: "app-transactions",
@@ -25,9 +26,15 @@ export class TransactionsComponent implements OnInit {
     this.transactionsFacade.loadTransactions();
     this.transactionsFacade.getTransactions$().subscribe(transactions => {
       this.transactions = transactions;
-      console.log("Transactions " + this.transactions);
+      console.log("Transactioons " + this.transactions);
       this.ready = true;
       this.loading = false;
     });
+  }
+
+  deleteTransaction(transaction: Transaction) {
+    console.log(`2 Borrando ${transaction}`);
+    this.transactionsFacade.deleteTransaction(transaction);
+    console.log(`Eoooo` + this.transactions);
   }
 }
