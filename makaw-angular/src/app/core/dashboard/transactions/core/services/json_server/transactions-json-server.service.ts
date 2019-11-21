@@ -1,37 +1,37 @@
 import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
+import { Transaction } from "../../../model/transaction";
+import { Observable } from "rxjs";
 
-@Injectable({
-  providedIn: "root"
-})
-export class TransactionsService {
+@Injectable()
+export class TransactionsJsonServerService {
   private baseUrl = "http://localhost:3000"; // Or whatever
 
   constructor(private http: HttpClient) {}
 
-  getAllTransactions() {
-    return this.http.get<any[]>(`${this.baseUrl}/transactions`);
+  getAllTransactions(): Observable<Transaction[]> {
+    return this.http.get<Transaction[]>(`${this.baseUrl}/transactions`);
   }
 
   getMyTransactions(user) {
-    return this.http.get<any>(`${this.baseUrl}/transactions/${user}`);
+    return this.http.get<Transaction>(`${this.baseUrl}/transactions/${user}`);
   }
   getTransaction(id) {
-    return this.http.get<any>(`${this.baseUrl}/transactions/${id}`);
+    return this.http.get<Transaction>(`${this.baseUrl}/transactions/${id}`);
   }
 
-  addTransaction(transaction: any) {
+  addTransaction(transaction: Transaction) {
     return this.http.post(`${this.baseUrl}/transactions`, transaction);
   }
 
-  updateTransaction(transaction: any) {
+  updateTransaction(transaction: Transaction) {
     return this.http.put(
       `${this.baseUrl}/transactions/${transaction.id}`,
       transaction
     );
   }
 
-  saveTransaction(transaction: any) {
+  saveTransaction(transaction: Transaction) {
     if (transaction.id) {
       return this.updateTransaction(transaction);
     } else {

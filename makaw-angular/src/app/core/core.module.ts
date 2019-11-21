@@ -7,7 +7,6 @@ import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { NgxLoadingModule } from "ngx-loading";
 import { HttpClientModule } from "@angular/common/http";
 import { HomeComponent } from "./components/home/home.component";
-import { DashboardComponent } from "./components/dashboard/dashboard.component";
 import { MatCardModule } from "@angular/material/card";
 import { FeedComponent } from "./components/feed/feed.component";
 import { ChatComponent } from "./components/chat/chat.component";
@@ -16,7 +15,14 @@ import { ProfileComponent } from "./components/profile/profile.component";
 import { SettingsComponent } from "./components/settings/settings.component";
 import { SignOutComponent } from "./components/sign-out/sign-out.component";
 import { SharedModule } from "../shared/shared.module";
-import { TransactionsComponent } from "./components/dashboard/transactions/transactions.component";
+import { DashboardComponent } from "./dashboard/dashboard.component";
+import { TransactionsComponent } from "./dashboard/transactions/presentation/transactions.component";
+import { TransactionsJsonServerService } from "./dashboard/transactions/core/services/json_server/transactions-json-server.service";
+import { TransactionsFacade } from "./dashboard/transactions/abstraction/transactions-facade";
+import { TransferState } from "@angular/platform-browser";
+import { TransactionsState } from "./dashboard/transactions/core/state/transactions.state";
+
+//Services
 
 @NgModule({
   declarations: [
@@ -38,6 +44,11 @@ import { TransactionsComponent } from "./components/dashboard/transactions/trans
     NgxLoadingModule.forRoot({}),
     MatCardModule,
     SharedModule
+  ],
+  providers: [
+    TransactionsJsonServerService,
+    TransactionsFacade,
+    TransactionsState
   ]
 })
 export class CoreModule {}

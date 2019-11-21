@@ -1,0 +1,33 @@
+import { Component, OnInit } from "@angular/core";
+import { TransactionsFacade } from "../abstraction/transactions-facade";
+import { Observable } from "rxjs";
+import { Transaction } from "../model/transaction";
+
+@Component({
+  selector: "app-transactions",
+  templateUrl: "./transactions.component.html",
+  styleUrls: ["./transactions.component.scss"]
+})
+export class TransactionsComponent implements OnInit {
+  public loading: boolean = false;
+  public ready: boolean = false;
+  public isUpdating$: Observable<boolean>;
+
+  public transactions: Transaction[] = [];
+  public tableHeaders = ["date", "description", "amount"];
+
+  constructor(private transactionsFacade: TransactionsFacade) {
+    //this.isUpdating$ = transactionsFacade.isUpdating$();
+  }
+
+  ngOnInit() {
+    this.loading = true;
+    this.transactionsFacade.loadTransactions();
+    this.transactionsFacade.getTransactions$().subscribe(transactions => {
+      this.transactions = transactions;
+      console.log("Transactions " + this.transactions);
+      this.ready = true;
+      this.loading = false;
+    });
+  }
+}
