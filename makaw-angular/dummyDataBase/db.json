@@ -9,32 +9,20 @@
     {
       "id": 2,
       "date": "06/09/2019",
-      "amount": 50,
-      "description": "MiBox"
-    },
-    {
-      "id": 1,
-      "date": "06/09/2019",
       "amount": 200,
       "description": "Monitor"
     },
     {
-      "id": 2,
-      "date": "06/09/2019",
-      "amount": 50,
-      "description": "MiBox"
-    },
-    {
-      "id": 3,
-      "date": "06/09/2019",
-      "amount": 20,
-      "description": "IPTV"
+      "date": "11/09/2019",
+      "amount": "200",
+      "description": "CALE",
+      "id": 6
     },
     {
       "date": "11/09/2019",
       "amount": "200",
-      "description": "Chirimoya",
-      "id": 4
+      "description": "FRIGO",
+      "id": 7
     }
   ]
 }

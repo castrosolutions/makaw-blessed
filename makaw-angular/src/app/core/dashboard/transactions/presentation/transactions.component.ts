@@ -13,7 +13,7 @@ export class TransactionsComponent implements OnInit {
   public loading: boolean = false;
   public ready: boolean = false;
   public isUpdating$: Observable<boolean>;
-
+  public transaction$: Observable<Transaction[]>;
   public transactions: Transaction[] = [];
   public tableHeaders = ["date", "description", "amount"];
 
@@ -24,7 +24,10 @@ export class TransactionsComponent implements OnInit {
   ngOnInit() {
     this.loading = true;
     this.transactionsFacade.loadTransactions();
-    this.transactionsFacade.getTransactions$().subscribe(transactions => {
+    this.transaction$ = this.transactionsFacade.getTransactions$();
+    console.log("Ooobservable" + this.transaction$);
+
+    this.transaction$.subscribe(transactions => {
       this.transactions = transactions;
       console.log("Transactioons " + this.transactions);
       this.ready = true;

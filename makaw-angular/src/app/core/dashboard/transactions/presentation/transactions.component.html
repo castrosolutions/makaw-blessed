@@ -4,13 +4,13 @@
   [config]="{ backdropBorderRadius: '14px' }"
 ></ngx-loading>
 
-<div class="bootstrap-wrapper">
+<div *ngIf="ready" class="bootstrap-wrapper">
   <div class="row">
     <div class="col-md-8">
       <app-table
         *ngIf="transactions.length"
         [receivedColumns]="tableHeaders"
-        [receivedRows]="transactions"
+        [receivedRows]="transaction$"
         (updatedRows)="deleteTransaction($event)"
       ></app-table>
     </div>
