@@ -7,8 +7,14 @@ import {
   EventEmitter,
   ChangeDetectionStrategy
 } from "@angular/core";
-import { MatPaginator, MatTableDataSource, MatSort } from "@angular/material";
+import {
+  MatPaginator,
+  MatTableDataSource,
+  MatSort,
+  MatDialog
+} from "@angular/material";
 import { Observable } from "rxjs";
+import { DialogBoxComponent } from "../dialog-box/dialog-box.component";
 
 @Component({
   selector: "app-table",
@@ -20,12 +26,15 @@ export class TableComponent implements OnInit {
   @Input() receivedColumns: any[];
   @Input() receivedRows: Observable<any[]>;
 
-  @Output() updatedRows = new EventEmitter<any>();
+  @Output() deletedRow = new EventEmitter<any>();
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
+
   public rows;
   public myDataSource;
-  displayedColumns: any[] = ["action"];
+  public displayedColumns: any[] = ["action"];
+
+  constructor(public dialog: MatDialog) {}
 
   ngOnInit() {
     console.log(`Table Rows:${this.rows}, observable ${this.receivedRows}`);
@@ -36,19 +45,33 @@ export class TableComponent implements OnInit {
     this.receivedRows.subscribe(rows => {
       this.rows = rows;
       this.myDataSource = new MatTableDataSource<any>(this.rows);
-    });
 
-    // table features
-    this.myDataSource.paginator = this.paginator;
-    this.myDataSource.sort = this.sort;
+      // table features
+      this.myDataSource.paginator = this.paginator;
+      this.myDataSource.sort = this.sort;
+    });
   }
-  constructor() {}
+
   openDialog(action, obj) {
     obj.action = action;
-    console.log(obj);
+    const dialogRef = this.dialog.open(DialogBoxComponent, {
+      width: "250px",
+      data: obj
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result.event == "Add") {
+        this.deleteRowData(result.data);
+      } else if (result.event == "Update") {
+        this.deleteRowData(result.data);
+      } else if (result.event == "Delete") {
+        this.deleteRowData(result.data);
+      }
+    });
   }
-  delete(obj) {
-    this.updatedRows.emit(obj);
+
+  deleteRowData(obj) {
+    this.deletedRow.emit(obj);
     console.log("Borrando", obj);
   }
 }

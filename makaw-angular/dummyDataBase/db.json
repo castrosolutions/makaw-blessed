@@ -1,28 +1,40 @@
 {
   "transactions": [
     {
-      "id": 1,
-      "date": "06/09/2019",
-      "amount": 200,
-      "description": "Monitor"
-    },
-    {
-      "id": 2,
-      "date": "06/09/2019",
-      "amount": 200,
-      "description": "Monitor"
+      "date": "11/09/2019",
+      "amount": "200",
+      "description": "VENTA",
+      "id": 1
     },
     {
       "date": "11/09/2019",
       "amount": "200",
-      "description": "CALE",
+      "description": "RELOJ",
+      "id": 3
+    },
+    {
+      "date": "11/09/2019",
+      "amount": "200",
+      "description": "RELOJ",
       "id": 6
     },
     {
       "date": "11/09/2019",
       "amount": "200",
-      "description": "FRIGO",
+      "description": "VENTA",
       "id": 7
+    },
+    {
+      "date": "11/09/2019",
+      "amount": "200",
+      "description": "RELOJ",
+      "id": 8
+    },
+    {
+      "date": "11/09/2019",
+      "amount": "200",
+      "description": "RELOJ",
+      "id": 9
     }
   ]
 }

@@ -15,27 +15,28 @@ import {
   MatInputModule
 } from "@angular/material";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
+import { DialogBoxComponent } from "./components/dialog-box/dialog-box.component";
+import { FormsModule } from "@angular/forms";
 
 @NgModule({
-  declarations: [TableComponent],
+  declarations: [TableComponent, DialogBoxComponent],
   imports: [
     CommonModule,
     MatTableModule,
-    MatPaginatorModule,
     MatSortModule,
-
     MatDialogModule,
     MatFormFieldModule,
     MatInputModule,
     MatIconModule,
     MatButtonModule,
-    MatDialogModule,
     MatFormFieldModule,
     MatInputModule,
     TranslateModule,
     HttpClientModule,
-    MatPaginatorModule
+    MatPaginatorModule,
+    FormsModule
   ],
+  entryComponents: [DialogBoxComponent],
   exports: [TableComponent]
 })
 export class SharedModule {}

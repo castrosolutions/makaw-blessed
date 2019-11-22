@@ -11,7 +11,7 @@
         *ngIf="transactions.length"
         [receivedColumns]="tableHeaders"
         [receivedRows]="transaction$"
-        (updatedRows)="deleteTransaction($event)"
+        (deletedRow)="deleteTransaction($event)"
       ></app-table>
     </div>
     <div class="col-md-4"></div>

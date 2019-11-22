@@ -30,7 +30,11 @@
         >
           {{ "transactions.Edit" | translate }}
         </button>
-        <button mat-raised-button color="warn" (click)="delete(element)">
+        <button
+          mat-raised-button
+          color="warn"
+          (click)="openDialog('Delete', element)"
+        >
           {{ "transactions.Delete" | translate }}
         </button>
       </td>
