@@ -1,23 +1,15 @@
 <!-- dialog-box.component.html -->
 <h1 mat-dialog-title>
-  Row Action :: <strong>{{ action }}</strong>
+  <strong>{{ msg | translate }}</strong>
 </h1>
 <div mat-dialog-content>
-  <mat-form-field *ngIf="action != 'Delete'; else elseTemplate">
-    <input
-      placeholder="{{ action }} Name"
-      matInput
-      [(ngModel)]="local_data.name"
-    />
-  </mat-form-field>
-  <ng-template #elseTemplate>
-    Sure to delete <b>{{ local_data.name }}</b
-    >?
-  </ng-template>
+  <div *ngFor="let item of local_data | keyvalue" class="mat-body">
+    <b>{{ item.key | titlecase | translate }}: {{ item.value }}</b>
+  </div>
 </div>
 <div mat-dialog-actions>
-  <button mat-button (click)="doAction()">{{ action }}</button>
+  <button mat-button (click)="doAction()">{{ action | translate }}</button>
   <button mat-button (click)="closeDialog()" mat-flat-button color="warn">
-    Cancel
+    {{ "Cancel" | translate }}
   </button>
 </div>

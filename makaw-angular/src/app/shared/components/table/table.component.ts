@@ -34,6 +34,7 @@ export class TableComponent implements OnInit {
   public myDataSource;
   public displayedColumns: any[] = ["action"];
 
+  public deleteMsg: string = "Are you sure you want to delete this?";
   constructor(public dialog: MatDialog) {}
 
   ngOnInit() {
@@ -54,8 +55,9 @@ export class TableComponent implements OnInit {
 
   openDialog(action, obj) {
     obj.action = action;
+    obj.msg = this.deleteMsg;
     const dialogRef = this.dialog.open(DialogBoxComponent, {
-      width: "250px",
+      width: "500px",
       data: obj
     });
 

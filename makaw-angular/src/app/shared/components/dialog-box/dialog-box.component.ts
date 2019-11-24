@@ -9,24 +9,22 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
 export class DialogBoxComponent implements OnInit {
   public action: string;
   public local_data: any;
+  public msg: string;
 
   constructor(
     public dialogRef: MatDialogRef<DialogBoxComponent>,
     //@Optional() is used to prevent error if no data is passed
-    @Optional() @Inject(MAT_DIALOG_DATA) public data: any,
-    @Optional() @Inject(MAT_DIALOG_DATA) public operation: any
+    @Optional() @Inject(MAT_DIALOG_DATA) public data: any
   ) {
-    console.log(data);
+    this.msg = data.msg;
+    this.action = data.action;
+    delete data.msg;
+    delete data.action;
     this.local_data = Object.assign({}, data);
-    delete this.local_data.b;
-    console.log(this.local_data);
-
-    this.action = this.data.action;
-    console.log(this.action);
   }
 
   doAction() {
-    this.dialogRef.close({ event: this.action, data: this.local_data });
+    this.dialogRef.close({ event: this.action, data: this.data });
   }
 
   closeDialog() {
