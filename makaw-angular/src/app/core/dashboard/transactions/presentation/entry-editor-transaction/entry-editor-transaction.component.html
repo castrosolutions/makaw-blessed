@@ -54,7 +54,6 @@
         </mat-form-field>
 
         <mat-form-field appearance="outline">
-          <mat-label>{{ dateMgs }}</mat-label>
           <input matInput [matDatepicker]="picker" placeholder="mm/dd/yyyy" />
           <mat-datepicker-toggle
             matSuffix
@@ -62,6 +61,9 @@
           ></mat-datepicker-toggle>
           <mat-datepicker #picker></mat-datepicker>
         </mat-form-field>
+        <button mat-raised-button color="primary" (click)="save()">
+          Create
+        </button>
       </div>
     </mat-card>
   </div>
