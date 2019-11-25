@@ -21,6 +21,7 @@ import { TransactionsJsonServerService } from "./dashboard/transactions/core/ser
 import { TransactionsFacade } from "./dashboard/transactions/abstraction/transactions-facade";
 import { TransferState } from "@angular/platform-browser";
 import { TransactionsState } from "./dashboard/transactions/core/state/transactions.state";
+import { EntryEditorTransactionComponent } from './dashboard/transactions/presentation/entry-editor-transaction/entry-editor-transaction.component';
 
 //Services
 
@@ -34,7 +35,8 @@ import { TransactionsState } from "./dashboard/transactions/core/state/transacti
     ProfileComponent,
     SettingsComponent,
     SignOutComponent,
-    TransactionsComponent
+    TransactionsComponent,
+    EntryEditorTransactionComponent
   ],
   imports: [
     CommonModule,

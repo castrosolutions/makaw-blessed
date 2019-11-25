@@ -12,6 +12,8 @@
         [receivedColumns]="tableHeaders"
         [receivedRows]="transaction$"
         (deletedRow)="deleteTransaction($event)"
+        (updatedRow)="updateTransaction($event)"
+        (newRow)="createTransaction($event)"
       ></app-table>
     </div>
     <div class="col-md-4"></div>

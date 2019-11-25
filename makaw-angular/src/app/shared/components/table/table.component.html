@@ -1,5 +1,10 @@
 <div class="mat-elevation-z8">
-  <button mat-raised-button color="primary" class="fill-weight">
+  <button
+    mat-raised-button
+    color="primary"
+    class="fill-weight"
+    (click)="createRow()"
+  >
     {{ "transactions.Add transaction" | translate }}
   </button>
   <table mat-table [dataSource]="myDataSource" matSort>
@@ -26,14 +31,14 @@
           mat-raised-button
           color="primary"
           style="margin-right: 5px;"
-          (click)="openDialog('Update', element)"
+          (click)="updateRow(element)"
         >
           {{ "transactions.Edit" | translate }}
         </button>
         <button
           mat-raised-button
           color="warn"
-          (click)="openDialog('Delete', element)"
+          (click)="deleteDialog('Delete', element)"
         >
           {{ "transactions.Delete" | translate }}
         </button>

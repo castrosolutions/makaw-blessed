@@ -27,6 +27,8 @@ export class TableComponent implements OnInit {
   @Input() receivedRows: Observable<any[]>;
 
   @Output() deletedRow = new EventEmitter<any>();
+  @Output() updatedRow = new EventEmitter<any>();
+  @Output() newRow = new EventEmitter<any>();
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
@@ -53,7 +55,8 @@ export class TableComponent implements OnInit {
     });
   }
 
-  openDialog(action, obj) {
+  // Delete Implementation
+  deleteDialog(action, obj) {
     obj.action = action;
     obj.msg = this.deleteMsg;
     const dialogRef = this.dialog.open(DialogBoxComponent, {
@@ -62,11 +65,7 @@ export class TableComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      if (result.event == "Add") {
-        this.deleteRowData(result.data);
-      } else if (result.event == "Update") {
-        this.deleteRowData(result.data);
-      } else if (result.event == "Delete") {
+      if (result.event == "Delete") {
         this.deleteRowData(result.data);
       }
     });
@@ -74,6 +73,12 @@ export class TableComponent implements OnInit {
 
   deleteRowData(obj) {
     this.deletedRow.emit(obj);
-    console.log("Borrando", obj);
+  }
+
+  updateRow(obj) {
+    this.updatedRow.emit(obj);
+  }
+  createRow() {
+    this.newRow.emit();
   }
 }
