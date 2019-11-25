@@ -1,3 +1,5 @@
+$color-left: #4268d3;
+$color-right: #584cd1;
 @font-face {
   font-family: "MyFont";
   src: url("./assets/fonts/Roboto-Regular.ttf");
@@ -8,4 +10,30 @@ p h1 h2 h3 h4 body {
 }
 .pato30 {
   padding-top: 30px;
+}
+.marbo20 {
+  margin-bottom: 20px;
+}
+
+.main-gradient-color {
+  background-image: linear-gradient(to right, $color-left, $color-right);
+  color: white;
+}
+
+.main-color-left {
+  background-color: $color-left;
+  color: white;
+}
+
+.main-color-right {
+  background-color: $color-right;
+  color: white;
+}
+
+.mat-radio-button.mat-accent .mat-radio-inner-circle {
+  background-color: $color-right !important; /*inner circle color change*/
+}
+
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+  border-color: $color-right !important; /*outer ring color change*/
 }

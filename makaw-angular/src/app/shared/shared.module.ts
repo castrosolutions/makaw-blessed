@@ -12,11 +12,15 @@ import {
   MatButtonModule,
   MatDialogModule,
   MatFormFieldModule,
-  MatInputModule
+  MatInputModule,
+  MatRadioModule,
+  MatChipsModule,
+  MatDatepickerModule,
+  MatNativeDateModule
 } from "@angular/material";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { DialogBoxComponent } from "./components/dialog-box/dialog-box.component";
-import { FormsModule } from "@angular/forms";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 
 @NgModule({
   declarations: [TableComponent, DialogBoxComponent],
@@ -29,14 +33,30 @@ import { FormsModule } from "@angular/forms";
     MatInputModule,
     MatIconModule,
     MatButtonModule,
+    MatRadioModule,
     MatFormFieldModule,
     MatInputModule,
+    MatChipsModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+
     TranslateModule,
     HttpClientModule,
     MatPaginatorModule,
-    FormsModule
+    FormsModule,
+    ReactiveFormsModule
   ],
   entryComponents: [DialogBoxComponent],
-  exports: [TableComponent]
+  exports: [
+    TableComponent,
+    MatFormFieldModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatInputModule,
+    MatRadioModule,
+    MatChipsModule,
+    MatDatepickerModule,
+    MatNativeDateModule
+  ]
 })
 export class SharedModule {}
