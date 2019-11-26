@@ -77,8 +77,8 @@ export class TransactionsComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      if (result.event == "Delete") {
-        this.deleteTransaction(result.data);
+      if (result.event == "Create") {
+        this.transactionsFacade.addTransaction(result.data);
       }
     });
     // this.transactionsFacade.addTransaction(newtransaction);

@@ -6,7 +6,6 @@
       </p>
 
       <!-- BODY -->
-      <mat-chip-list></mat-chip-list>
 
       <!-- TRANSACTION TYPE -->
       <div class="my-entry-container">
@@ -34,7 +33,11 @@
         <!-- CATEGORY -->
         <mat-form-field appearance="outline">
           <mat-label>{{ ctgMgs | translate }}</mat-label>
-          <input placeholder="{{ ctgPholder | translate }}" matInput />
+          <input
+            placeholder="{{ ctgPholder | translate }}"
+            matInput
+            [(ngModel)]="transaction.category"
+          />
         </mat-form-field>
 
         <!-- AMOUNT -->

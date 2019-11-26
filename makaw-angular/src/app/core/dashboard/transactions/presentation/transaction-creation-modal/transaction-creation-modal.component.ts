@@ -41,7 +41,7 @@ export class TransactionCreationModalComponent {
   }
 
   doAction() {
-    this.dialogRef.close({ event: this.action, data: this.data });
+    this.dialogRef.close({ event: this.action, data: this.transaction });
   }
 
   closeDialog() {
