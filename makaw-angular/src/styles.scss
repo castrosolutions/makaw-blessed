@@ -14,7 +14,12 @@ p h1 h2 h3 h4 body {
 .marbo20 {
   margin-bottom: 20px;
 }
-
+.marbo40 {
+  margin-bottom: 40px;
+}
+.marri10 {
+  margin-right: 10px;
+}
 .main-gradient-color {
   background-image: linear-gradient(to right, $color-left, $color-right);
   color: white;

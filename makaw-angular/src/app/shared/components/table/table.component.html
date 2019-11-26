@@ -26,21 +26,23 @@
         {{ "transactions.Action" | translate }}
       </th>
       <td mat-cell *matCellDef="let element">
-        <button
-          mat-raised-button
-          class="main-color-left"
-          style="margin-right: 5px;"
-          (click)="updateRow(element)"
-        >
-          {{ "transactions.Edit" | translate }}
-        </button>
-        <button
-          mat-raised-button
-          color="warn"
-          (click)="deleteDialog('Delete', element)"
-        >
-          {{ "transactions.Delete" | translate }}
-        </button>
+        <div style="flex-direction: column;">
+          <button
+            mat-raised-button
+            class="main-color-left"
+            style="margin-right: 5px;"
+            (click)="updateRow(element)"
+          >
+            {{ "transactions.Edit" | translate }}
+          </button>
+          <button
+            mat-raised-button
+            color="warn"
+            (click)="deleteDialog('Delete', element)"
+          >
+            {{ "transactions.Delete" | translate }}
+          </button>
+        </div>
       </td>
     </ng-container>
 

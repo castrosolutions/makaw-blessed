@@ -9,6 +9,8 @@
         <p class="mat-h1">{{ "transactions.editTransaction" | translate }}</p>
       </ng-template>
       <!-- BODY -->
+
+      <!-- TRANSACTION TYPE -->
       <div class="my-entry-container">
         <label style="margin-bottom: 15px"
           >{{ "transactions.Type" | translate }}:
@@ -21,27 +23,24 @@
             "transactions.Expense" | translate
           }}</mat-chip>
         </mat-chip-list>
-        <!-- <mat-radio-group [(ngModel)]="options" class="marbo20">
-          <mat-radio-button value="income">{{
-            "transactions.Income" | translate
-          }}</mat-radio-button>
-          <mat-radio-button value="expense">{{
-            "transactions.Expense" | translate
-          }}</mat-radio-button>
-        </mat-radio-group> -->
+
+        <!-- DESCRIPTION -->
         <mat-form-field appearance="outline">
           <mat-label>{{ dscMgs | translate }}</mat-label>
-          <input matInput placeholder="{{ dscPholder | translate }}" />
-        </mat-form-field>
-        <mat-form-field appearance="outline">
-          <mat-label>{{ ctgMgs | translate }}</mat-label>
           <input
-            placeholder="{{ ctgPholder | translate }}"
             matInput
+            placeholder="{{ dscPholder | translate }}"
             [(ngModel)]="transaction.description"
           />
         </mat-form-field>
 
+        <!-- CATEGORY -->
+        <mat-form-field appearance="outline">
+          <mat-label>{{ ctgMgs | translate }}</mat-label>
+          <input placeholder="{{ ctgPholder | translate }}" matInput />
+        </mat-form-field>
+
+        <!-- AMOUNT -->
         <mat-form-field appearance="outline">
           <mat-label>{{ amntMgs | translate }}</mat-label>
           <input
@@ -54,13 +53,30 @@
         </mat-form-field>
 
         <mat-form-field appearance="outline">
-          <input matInput [matDatepicker]="picker" placeholder="mm/dd/yyyy" />
+          <mat-label>{{ dateMgs | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="mm/dd/yyyy"
+            [(ngModel)]="transaction.date"
+          />
+        </mat-form-field>
+
+        <!-- DATE -->
+        <!-- <mat-form-field appearance="outline">
+          <input
+            matInput
+            [matDatepicker]="picker"
+            placeholder="mm/dd/yyyy"
+            [(ngModel)]="transaction.date"
+          />
           <mat-datepicker-toggle
             matSuffix
             [for]="picker"
           ></mat-datepicker-toggle>
           <mat-datepicker #picker></mat-datepicker>
-        </mat-form-field>
+        </mat-form-field> -->
+
+        <!-- CREATE -->
         <button mat-raised-button color="primary" (click)="save()">
           Create
         </button>

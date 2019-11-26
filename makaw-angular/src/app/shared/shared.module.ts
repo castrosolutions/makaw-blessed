@@ -57,7 +57,8 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
     MatChipsModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    MatButtonModule
+    MatButtonModule,
+    MatDialogModule
   ]
 })
 export class SharedModule {}

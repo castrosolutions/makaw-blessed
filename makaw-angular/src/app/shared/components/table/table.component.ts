@@ -40,12 +40,13 @@ export class TableComponent implements OnInit {
   constructor(public dialog: MatDialog) {}
 
   ngOnInit() {
-    console.log(`Table Rows:${this.rows}, observable ${this.receivedRows}`);
+    console.log(`Observable ${this.receivedRows}`);
     // Receiving columns
     this.displayedColumns = this.receivedColumns.concat(this.displayedColumns);
 
     // Receiving rows
     this.receivedRows.subscribe(rows => {
+      console.log(`Table! Table! ${rows.length}`);
       this.rows = rows;
       this.myDataSource = new MatTableDataSource<any>(this.rows);
 

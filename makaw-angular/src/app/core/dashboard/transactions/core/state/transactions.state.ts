@@ -24,6 +24,8 @@ export class TransactionsState {
   }
 
   addTransaction(transaction: Transaction) {
+    console.log("Add transaction " + transaction);
+
     const currentValue = this.transaction$.getValue();
     this.transaction$.next([...currentValue, transaction]);
   }

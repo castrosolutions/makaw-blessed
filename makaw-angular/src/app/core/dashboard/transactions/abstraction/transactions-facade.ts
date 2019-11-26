@@ -43,6 +43,8 @@ export class TransactionsFacade {
       },
       (error: any) => {
         // error callback - we need to rollback the state change
+        console.log("Error");
+
         this.transactionsState.removeTransaction(transaction);
         console.log(error);
       }

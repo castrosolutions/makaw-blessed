@@ -21,7 +21,8 @@ import { TransactionsJsonServerService } from "./dashboard/transactions/core/ser
 import { TransactionsFacade } from "./dashboard/transactions/abstraction/transactions-facade";
 import { TransferState } from "@angular/platform-browser";
 import { TransactionsState } from "./dashboard/transactions/core/state/transactions.state";
-import { EntryEditorTransactionComponent } from './dashboard/transactions/presentation/entry-editor-transaction/entry-editor-transaction.component';
+import { EntryEditorTransactionComponent } from "./dashboard/transactions/presentation/entry-editor-transaction/entry-editor-transaction.component";
+import { TransactionCreationModalComponent } from "./dashboard/transactions/presentation/transaction-creation-modal/transaction-creation-modal.component";
 
 //Services
 
@@ -36,7 +37,8 @@ import { EntryEditorTransactionComponent } from './dashboard/transactions/presen
     SettingsComponent,
     SignOutComponent,
     TransactionsComponent,
-    EntryEditorTransactionComponent
+    EntryEditorTransactionComponent,
+    TransactionCreationModalComponent
   ],
   imports: [
     CommonModule,
@@ -51,6 +53,7 @@ import { EntryEditorTransactionComponent } from './dashboard/transactions/presen
     TransactionsJsonServerService,
     TransactionsFacade,
     TransactionsState
-  ]
+  ],
+  entryComponents: [TransactionCreationModalComponent]
 })
 export class CoreModule {}

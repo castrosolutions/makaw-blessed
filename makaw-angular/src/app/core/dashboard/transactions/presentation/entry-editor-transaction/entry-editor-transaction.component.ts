@@ -2,6 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { FormGroup, FormBuilder } from "@angular/forms";
 import { TransactionsFacade } from "../../abstraction/transactions-facade";
+import { Transaction } from "../../model/transaction";
 
 @Component({
   selector: "app-entry-editor-transaction",
@@ -34,7 +35,16 @@ export class EntryEditorTransactionComponent implements OnInit {
   }
 
   save() {
+    console.log(this.transaction);
     this.transactionsFacade.addTransaction(this.transaction);
+    // let newtransaction = {
+    //   id: new Date().getMilliseconds(),
+    //   date: new Date(),
+    //   amount: 200,
+    //   category: "blalabla",
+    //   description: "Descr"
+    // };
+    // this.transactionsFacade.addTransaction(newtransaction);
     this.nav.navigate(["/dashboard"]);
   }
 }

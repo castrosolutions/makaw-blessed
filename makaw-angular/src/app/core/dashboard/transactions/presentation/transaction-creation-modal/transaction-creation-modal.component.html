@@ -1,0 +1,91 @@
+<div mat-dialog-content>
+  <div class="bootstrap-wrapper">
+    <div class="container">
+      <p class="mat-h1">
+        {{ msg | translate }}
+      </p>
+
+      <!-- BODY -->
+      <mat-chip-list></mat-chip-list>
+
+      <!-- TRANSACTION TYPE -->
+      <div class="my-entry-container">
+        <mat-chip-list class="marbo20 mat-body" style="margin: auto">
+          <div class="marbo20" aria-label="Fish selection">
+            <mat-chip color="primary" selected style="padding: 0 10px">{{
+              "transactions.Income" | translate
+            }}</mat-chip>
+            <mat-chip color="accent" selected>{{
+              "transactions.Expense" | translate
+            }}</mat-chip>
+          </div>
+        </mat-chip-list>
+
+        <!-- DESCRIPTION -->
+        <mat-form-field appearance="outline">
+          <mat-label>{{ dscMgs | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="{{ dscPholder | translate }}"
+            [(ngModel)]="transaction.description"
+          />
+        </mat-form-field>
+
+        <!-- CATEGORY -->
+        <mat-form-field appearance="outline">
+          <mat-label>{{ ctgMgs | translate }}</mat-label>
+          <input placeholder="{{ ctgPholder | translate }}" matInput />
+        </mat-form-field>
+
+        <!-- AMOUNT -->
+        <mat-form-field appearance="outline">
+          <mat-label>{{ amntMgs | translate }}</mat-label>
+          <input
+            matInput
+            placeholder="{{ amntPholder }}"
+            type="number"
+            [(ngModel)]="transaction.amount"
+          />
+          <span matSuffix>€&nbsp;</span>
+        </mat-form-field>
+
+        <!-- DATE -->
+        <mat-form-field appearance="outline">
+          <input
+            matInput
+            [matDatepicker]="picker"
+            placeholder="mm/dd/yyyy"
+            [(ngModel)]="transaction.date"
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="picker"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-chip-list style="margin: auto">
+          <div class="marbo20 mat-body">
+            <mat-chip color="primary" selected>{{
+              "Punctual" | translate
+            }}</mat-chip>
+            <mat-chip class="main-gradient-color " selected>{{
+              "Monthly" | translate
+            }}</mat-chip>
+            <mat-chip color="primary">{{ "Annual" | translate }}</mat-chip>
+          </div>
+        </mat-chip-list>
+      </div>
+
+      <!-- </mat-card> -->
+    </div>
+  </div>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="closeDialog()" mat-raised-button>
+    {{ "Cancel" | translate }}
+  </button>
+  <button mat-button (click)="doAction()" mat-raised-button color="primary">
+    {{ action | translate }}
+  </button>
+</div>
