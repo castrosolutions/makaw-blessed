@@ -21,18 +21,11 @@
       "id": 3
     },
     {
-      "description": "My jacket",
-      "category": "My categorie",
-      "amount": 23.23,
-      "date": "2020-12-11T23:00:00.000Z",
-      "id": 4
-    },
-    {
-      "description": "New jacket",
+      "description": "New Jacket",
       "category": "Leisure",
-      "amount": 20.34,
-      "date": "2019-11-27T23:00:00.000Z",
-      "id": 5
+      "amount": 23.23,
+      "date": "2019-11-14T23:00:00.000Z",
+      "id": 4
     }
   ]
 }

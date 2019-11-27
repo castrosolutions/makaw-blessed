@@ -9,7 +9,7 @@
     <div class="col-md-8">
       <app-table
         *ngIf="transactions.length"
-        [receivedColumns]="tableHeaders"
+        [receivedColumns]="tableHeaders3"
         [receivedRows]="transaction$"
         (deletedRow)="deleteTransaction($event)"
         (updatedRow)="updateTransaction($event)"

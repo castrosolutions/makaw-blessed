@@ -20,7 +20,7 @@ export class TransactionsComponent implements OnInit {
   public transaction$: Observable<Transaction[]>;
   public transactions: Transaction[] = [];
   public tableHeaders = ["date", "description", "amount"];
-  public tableHearders2 = [
+  public tableHeaders3 = [
     {
       name: "date",
       displayName: "Date",

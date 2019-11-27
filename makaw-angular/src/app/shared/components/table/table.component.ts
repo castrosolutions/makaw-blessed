@@ -43,7 +43,11 @@ export class TableComponent implements OnInit {
   ngOnInit() {
     console.log(`Observable ${this.receivedRows}`);
     // Receiving columns
-    this.displayedColumns = this.receivedColumns.concat(this.displayedColumns);
+    console.log(this.receivedColumns);
+    let displayColumnsReceived = this.receivedColumns.map(({ name }) => name);
+    this.displayedColumns = displayColumnsReceived.concat(
+      this.displayedColumns
+    );
 
     // Receiving rows
     this.receivedRows.subscribe(rows => {
