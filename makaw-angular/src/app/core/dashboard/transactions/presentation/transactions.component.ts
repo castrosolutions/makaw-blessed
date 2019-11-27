@@ -69,13 +69,29 @@ export class TransactionsComponent implements OnInit {
   }
 
   updateTransaction(transaction: Transaction) {
-    let id = transaction.id;
-    this.router.navigate(["/transactions/" + id]);
+    let data = JSON.parse(JSON.stringify(transaction));
+    data.msg = "Edit transaction";
+    data.action = "Edit";
+    data.loaded = true;
+
+    const dialogRef = this.dialog.open(TransactionCreationModalComponent, {
+      width: "500px",
+      data: data
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result.event == "Edit") {
+        console.log(result.data);
+
+        this.transactionsFacade.updateTransactions(result.data);
+      }
+    });
   }
   createTransaction() {
     let newtransaction: any = {};
     newtransaction.action = "Create";
     newtransaction.msg = "Create transaction";
+    newtransaction.loaded = false;
     const dialogRef = this.dialog.open(TransactionCreationModalComponent, {
       width: "500px",
       data: newtransaction

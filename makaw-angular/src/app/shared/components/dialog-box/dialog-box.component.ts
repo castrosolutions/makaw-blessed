@@ -21,6 +21,9 @@ export class DialogBoxComponent implements OnInit {
     delete data.msg;
     delete data.action;
     this.local_data = Object.assign({}, data);
+    let date = new Date(this.local_data.date);
+    this.local_data.date = `${date.getMonth() +
+      1}/${date.getDate()}/${date.getFullYear()}`;
   }
 
   doAction() {

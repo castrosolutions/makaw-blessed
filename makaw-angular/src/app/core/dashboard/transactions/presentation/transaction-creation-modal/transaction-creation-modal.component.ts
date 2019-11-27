@@ -22,6 +22,7 @@ export class TransactionCreationModalComponent {
   public amntMgs: string = "Amount";
   public amntPholder: string = "35.25";
   public dateMgs: string = "Date";
+  public datePholder: string = "mm/dd/yyyy";
   public transaction: any = {};
   public transactionType: string = "";
   public transactionDate: string = "";
@@ -38,6 +39,18 @@ export class TransactionCreationModalComponent {
   ) {
     this.msg = data.msg;
     this.action = data.action;
+    if (data.loaded) {
+      this.transaction.id = data.id;
+      this.transaction.date = this.datePholder = data.date;
+      this.transaction.description = this.dscPholder = data.description;
+      this.transaction.category = this.ctgPholder = data.category;
+      this.transaction.amount = this.amntPholder = data.amount;
+      this.transaction.amount < 0
+        ? (this.transactionType = "Expense")
+        : (this.transactionType = "Income");
+    }
+    console.log(this.transactionType + "Tupo");
+
     // this.msg = data.msg;
     // this.action = data.action;
     // delete data.msg;
@@ -56,8 +69,11 @@ export class TransactionCreationModalComponent {
 
   private validateData() {
     if (this.emptyFields()) return false;
-
-    console.log("false");
+    let date = new Date(this.transaction.date);
+    this.transaction.date = date.getTime();
+    if (this.transactionType == "Expense")
+      this.transaction.amount = Math.abs(this.transaction.amount) * -1;
+    console.log("true");
 
     console.log(
       "1" +

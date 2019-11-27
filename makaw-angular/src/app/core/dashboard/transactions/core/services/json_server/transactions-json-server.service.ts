@@ -25,6 +25,8 @@ export class TransactionsJsonServerService {
   }
 
   updateTransaction(transaction: Transaction) {
+    console.log(transaction);
+
     return this.http.put(
       `${this.baseUrl}/transactions/${transaction.id}`,
       transaction

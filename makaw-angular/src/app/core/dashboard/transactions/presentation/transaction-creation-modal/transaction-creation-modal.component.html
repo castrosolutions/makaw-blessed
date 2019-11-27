@@ -31,7 +31,7 @@
           class="toggle-button-style"
           [(ngModel)]="transactionType"
         >
-          <mat-button-toggle value="left" class="main-color-radio">
+          <mat-button-toggle value="Income" class="main-color-radio">
             {{ "transactions.Income" | translate }}
           </mat-button-toggle>
           <mat-button-toggle value="Expense" class="main-color-radio">
@@ -76,7 +76,7 @@
           <input
             matInput
             [matDatepicker]="picker"
-            placeholder="mm/dd/yyyy"
+            placeholder="{{ datePholder | date: 'shortDate' }}"
             [(ngModel)]="transaction.date"
           />
           <mat-datepicker-toggle

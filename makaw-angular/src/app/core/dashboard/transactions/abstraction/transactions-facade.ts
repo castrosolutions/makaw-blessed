@@ -55,6 +55,8 @@ export class TransactionsFacade {
   // 1. call API
   // 2. update UI state
   updateTransactions(transaction: Transaction) {
+    console.log(transaction);
+
     this.transactionsState.setUpdating(true);
     this.transactionsAPI.updateTransaction(transaction).subscribe(
       () => this.transactionsState.updateTransaction(transaction),
