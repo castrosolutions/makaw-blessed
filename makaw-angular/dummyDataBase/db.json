@@ -1,75 +1,38 @@
 {
   "transactions": [
     {
-      "date": "11/01/2020",
-      "amount": "315",
-      "description": "LAPTOP",
-      "id": 11
+      "date": "11/09/2019",
+      "amount": "630",
+      "description": "VENTA",
+      "id": 1
     },
     {
-      "date": "11/01/2020",
-      "amount": "400",
-      "description": "PRQ",
-      "id": 12
+      "description": "eecec",
+      "category": "rferf",
+      "amount": 23,
+      "date": "2019-11-22T23:00:00.000Z",
+      "id": 2
     },
     {
-      "date": "11/01/2020",
-      "amount": "280",
-      "description": "ROAST",
-      "id": 13
+      "description": "bgfgf",
+      "category": "gbgfnd",
+      "amount": 434,
+      "date": "2019-11-24T23:00:00.000Z",
+      "id": 3
     },
     {
-      "date": "11/03/2020",
-      "amount": "600",
-      "description": "RAP",
-      "id": 14
-    },
-    {
-      "date": "23/01/2020",
-      "amount": "1280",
-      "description": "DIANA",
-      "id": 16
-    },
-    {
-      "date": "11/01/2020",
-      "amount": "600",
-      "description": "DISC",
-      "id": 18
-    },
-    {
-      "date": "11/03/2020",
-      "amount": "2280",
-      "description": "MONTAIN",
-      "id": 19
-    },
-    {
-      "date": "11/01/2020",
-      "amount": "65600",
-      "description": "COUNTRY",
-      "id": 21
-    },
-    {
-      "id": 732,
-      "date": "2019-11-26T12:35:04.732Z",
-      "amount": 200,
-      "category": "blalabla",
-      "description": "Descr"
-    },
-    {
-      "description": "pelero",
-      "amount": 12,
-      "date": "12/12/2020",
-      "id": 735
-    },
-    {
-      "id": 736
-    },
-    {
-      "description": "New jacket ",
-      "category": "Leisure",
-      "amount": 23.12,
+      "description": "My jacket",
+      "category": "My categorie",
+      "amount": 23.23,
       "date": "2020-12-11T23:00:00.000Z",
-      "id": 737
+      "id": 4
+    },
+    {
+      "description": "New jacket",
+      "category": "Leisure",
+      "amount": 20.34,
+      "date": "2019-11-27T23:00:00.000Z",
+      "id": 5
     }
   ]
 }

@@ -20,6 +20,23 @@ export class TransactionsComponent implements OnInit {
   public transaction$: Observable<Transaction[]>;
   public transactions: Transaction[] = [];
   public tableHeaders = ["date", "description", "amount"];
+  public tableHearders2 = [
+    {
+      name: "date",
+      displayName: "Date",
+      type: "date"
+    },
+    {
+      name: "description",
+      displayName: "Description",
+      type: "string"
+    },
+    {
+      name: "amount",
+      displayName: "Amount",
+      type: "number"
+    }
+  ];
 
   constructor(
     private transactionsFacade: TransactionsFacade,
@@ -57,18 +74,6 @@ export class TransactionsComponent implements OnInit {
   }
   createTransaction() {
     let newtransaction: any = {};
-    // let newtransaction = {
-    //   id: new Date().getMilliseconds(),
-    //   date: new Date(),
-    //   amount: 200,
-    //   category: "blalabla",
-    //   description: "Descr"
-    // };
-    // newtransaction.id = new Date().getMilliseconds();
-    // newtransaction.date = new Date();
-    // newtransaction.amount = 200;
-    // newtransaction.category = "blababa";
-    // newtransaction.description = "desct";
     newtransaction.action = "Create";
     newtransaction.msg = "Create transaction";
     const dialogRef = this.dialog.open(TransactionCreationModalComponent, {
@@ -81,6 +86,5 @@ export class TransactionsComponent implements OnInit {
         this.transactionsFacade.addTransaction(result.data);
       }
     });
-    // this.transactionsFacade.addTransaction(newtransaction);
   }
 }

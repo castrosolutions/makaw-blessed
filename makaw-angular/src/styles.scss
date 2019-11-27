@@ -11,6 +11,9 @@ p h1 h2 h3 h4 body {
 .pato30 {
   padding-top: 30px;
 }
+.marto20 {
+  margin-top: 20px;
+}
 .marbo20 {
   margin-bottom: 20px;
 }
@@ -32,6 +35,19 @@ p h1 h2 h3 h4 body {
 
 .main-color-right {
   background-color: $color-right;
+  color: white;
+}
+.main-color-radio {
+  background-color: #4269d3;
+  color: white;
+}
+
+.mat-button-toggle-checked {
+  background-color: #003fee;
+  color: white !important;
+}
+.color-accent {
+  background-image: linear-gradient(to right, #ff0266, #ff4081);
   color: white;
 }
 

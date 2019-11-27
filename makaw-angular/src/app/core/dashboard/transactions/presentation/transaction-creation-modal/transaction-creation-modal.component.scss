@@ -1,5 +1,14 @@
+$color-error: #ff4081;
+
 .my-entry-container {
   display: flex;
   flex-direction: column;
   width: 100%;
+}
+.toggle-button-style {
+  margin: auto;
+}
+
+.error {
+  color: $color-error;
 }
