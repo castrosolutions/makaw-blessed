@@ -1,39 +1,39 @@
 {
   "transactions": [
     {
-      "description": "eecec",
-      "category": "rferf",
-      "amount": 23,
-      "date": "2019-11-22T23:00:00.000Z",
-      "id": 2
-    },
-    {
-      "id": 4,
-      "date": 1574118000000,
-      "description": "New Jacket",
-      "category": "Leisure",
-      "amount": -9
-    },
-    {
-      "description": "Mouse",
-      "category": "Learning",
-      "amount": -10,
-      "date": 1575068400000,
-      "id": 5
-    },
-    {
-      "description": "Mariola",
-      "category": "Leisure",
-      "amount": -240,
-      "date": 1576105200000,
-      "id": 6
-    },
-    {
-      "description": "jojojo",
-      "category": "Poe",
-      "amount": -45,
-      "date": 1576796400000,
+      "description": "Payroll",
+      "category": "Work",
+      "amount": 2000,
+      "date": 1572562800000,
       "id": 8
+    },
+    {
+      "description": "Light",
+      "category": "Home",
+      "amount": -38.29,
+      "date": 1572735600000,
+      "id": 10
+    },
+    {
+      "description": "Gasoline",
+      "category": "Gasoline",
+      "amount": -50,
+      "date": 1572994800000,
+      "id": 11
+    },
+    {
+      "description": "Home rent",
+      "category": "Home",
+      "amount": -450,
+      "date": 1574895600000,
+      "id": 13
+    },
+    {
+      "id": 14,
+      "date": 1575068400000,
+      "description": "Hacienda",
+      "category": "Government",
+      "amount": -200
     }
   ]
 }

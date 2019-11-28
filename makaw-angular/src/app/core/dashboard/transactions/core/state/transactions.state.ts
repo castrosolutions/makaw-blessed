@@ -39,6 +39,18 @@ export class TransactionsState {
     this.transaction$.next([...transactions]);
   }
 
+  updateTransactionId(
+    transactionToReplace: Transaction,
+    addedTransactionWithId: Transaction
+  ) {
+    const transactions = this.transaction$.getValue();
+    const updatedTransactionIndex = transactions.findIndex(
+      transaction => transaction === transactionToReplace
+    );
+    transactions[updatedTransactionIndex] = addedTransactionWithId;
+    this.transaction$.next([...transactions]);
+  }
+
   removeTransaction(transactionRemove: Transaction) {
     const currentValue = this.transaction$.getValue();
     console.log(currentValue);
