@@ -1,0 +1,17 @@
+<!-- dialog-box.component.html -->
+<h1 mat-dialog-title>
+  <strong>{{ msg | translate }}</strong>
+</h1>
+<div mat-dialog-content>
+  <div *ngFor="let item of local_data | keyvalue" class="mat-body">
+    <b>{{ item.key | titlecase | translate }}: {{ item.value }}</b>
+  </div>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="closeDialog()">
+    {{ "Cancel" | translate }}
+  </button>
+  <button mat-button (click)="doAction()" mat-flat-button color="warn">
+    {{ action | translate }}
+  </button>
+</div>

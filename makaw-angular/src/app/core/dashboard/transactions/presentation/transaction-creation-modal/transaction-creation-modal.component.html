@@ -76,7 +76,7 @@
           <input
             matInput
             [matDatepicker]="picker"
-            placeholder="{{ datePholder | date: 'shortDate' }}"
+            placeholder="{{ transaction.date | date: 'shortDate' }} mm/dd/yyyy"
             [(ngModel)]="transaction.date"
           />
           <mat-datepicker-toggle

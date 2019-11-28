@@ -41,9 +41,21 @@ export class TransactionsState {
 
   removeTransaction(transactionRemove: Transaction) {
     const currentValue = this.transaction$.getValue();
-    this.transaction$.next(
+    console.log(currentValue);
+    console.log(
       currentValue.filter(transaction => transaction !== transactionRemove)
     );
-    console.log(`4 Borrando transaccion ${transactionRemove}`);
+    console.log(transactionRemove);
+
+    this.transaction$.next(
+      currentValue.filter(
+        transaction => transaction.id !== transactionRemove.id
+      )
+    );
+    console.log(
+      `4 Borrando transaccion ${Object.keys(transactionRemove)} ${
+        transactionRemove.id
+      }`
+    );
   }
 }

@@ -6,6 +6,7 @@ import { TransactionsJsonServerService } from "../core/services/json_server/tran
 import { Router } from "@angular/router";
 import { MatDialog } from "@angular/material";
 import { TransactionCreationModalComponent } from "./transaction-creation-modal/transaction-creation-modal.component";
+import { TransactionDeleteModalComponent } from "./transaction-delete-modal/transaction-delete-modal.component";
 
 @Component({
   selector: "app-transactions",
@@ -63,8 +64,20 @@ export class TransactionsComponent implements OnInit {
   }
 
   deleteTransaction(transaction: Transaction) {
-    console.log(`2 Borrando ${transaction}`);
-    this.transactionsFacade.deleteTransaction(transaction);
+    let data = JSON.parse(JSON.stringify(transaction));
+    data.msg = "Are you sure you want to delete this?";
+    data.action = "Delete";
+    const dialogRef = this.dialog.open(TransactionDeleteModalComponent, {
+      width: "500px",
+      data: data
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result.event == "Delete") {
+        console.log(`${result.data}`);
+        this.transactionsFacade.deleteTransaction(result.data);
+      }
+    });
+
     console.log(`Eoooo` + this.transactions);
   }
 

@@ -15,7 +15,6 @@ import {
 } from "@angular/material";
 import { Observable } from "rxjs";
 import { DialogBoxComponent } from "../dialog-box/dialog-box.component";
-import { DynamicPipe } from "./pipes/dynamic.pipe";
 
 @Component({
   selector: "app-table",

@@ -41,7 +41,10 @@ export class TransactionsJsonServerService {
     }
   }
 
-  deleteTransaction(id) {
-    return this.http.delete(`${this.baseUrl}/transactions/${id}`);
+  deleteTransaction(transaction: Transaction) {
+    console.log(transaction);
+    console.log(transaction.id);
+
+    return this.http.delete(`${this.baseUrl}/transactions/${transaction.id}`);
   }
 }

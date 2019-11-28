@@ -70,7 +70,7 @@ export class TransactionsFacade {
   // 2. call API
   deleteTransaction(transaction: Transaction) {
     this.transactionsState.removeTransaction(transaction);
-    this.transactionsAPI.deleteTransaction(transaction.id).subscribe(
+    this.transactionsAPI.deleteTransaction(transaction).subscribe(
       () => {
         console.log(`3 Borrando ${transaction}`);
 

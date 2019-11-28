@@ -8,12 +8,10 @@ import { ProfileComponent } from "./components/profile/profile.component";
 import { SettingsComponent } from "./components/settings/settings.component";
 import { SignOutComponent } from "./components/sign-out/sign-out.component";
 import { DashboardComponent } from "./dashboard/dashboard.component";
-import { EntryEditorTransactionComponent } from "./dashboard/transactions/presentation/entry-editor-transaction/entry-editor-transaction.component";
 
 const routes: Routes = [
   { path: "", component: DashboardComponent },
   { path: "dashboard", component: DashboardComponent },
-  { path: "transactions/:id", component: EntryEditorTransactionComponent },
   { path: "feed", component: FeedComponent },
   { path: "chat", component: ChatComponent },
   { path: "people", component: UsersComponent },

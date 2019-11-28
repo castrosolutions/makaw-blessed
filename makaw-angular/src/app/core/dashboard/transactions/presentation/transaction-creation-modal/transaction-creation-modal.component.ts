@@ -23,6 +23,7 @@ export class TransactionCreationModalComponent {
   public amntPholder: string = "35.25";
   public dateMgs: string = "Date";
   public datePholder: string = "mm/dd/yyyy";
+
   public transaction: any = {};
   public transactionType: string = "";
   public transactionDate: string = "";

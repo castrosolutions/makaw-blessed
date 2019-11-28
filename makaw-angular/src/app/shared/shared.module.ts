@@ -22,10 +22,9 @@ import {
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { DialogBoxComponent } from "./components/dialog-box/dialog-box.component";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { DynamicPipe } from "./components/table/pipes/dynamic.pipe";
 
 @NgModule({
-  declarations: [TableComponent, DialogBoxComponent, DynamicPipe],
+  declarations: [TableComponent, DialogBoxComponent],
   imports: [
     CommonModule,
     MatTableModule,
