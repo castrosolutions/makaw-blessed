@@ -1,0 +1,38 @@
+<div mat-dialog-content>
+  <div class="bootstrap-wrapper">
+    <div class="container">
+      <p class="mat-h1">
+        Login Page
+      </p>
+      <div *ngIf="emptyValues" class="mat-title error">
+        Error value
+      </div>
+      <div *ngIf="invalidDate" class="mat-title error"></div>
+
+      <!-- BODY -->
+
+      <!-- TRANSACTION TYPE -->
+
+      <div class="my-entry-container">
+        <!-- DESCRIPTION -->
+        <mat-form-field appearance="outline" class="marto20">
+          <mat-label>{{ "auth.User" | translate }}</mat-label>
+          <input matInput placeholder="{{ dscPholder | translate }}" />
+        </mat-form-field>
+
+        <!-- CATEGORY -->
+        <mat-form-field appearance="outline">
+          <mat-label>{{ "auth.Password" | translate }}</mat-label>
+          <input placeholder="{{ ctgPholder | translate }}" matInput />
+        </mat-form-field>
+      </div>
+
+      <!-- </mat-card> -->
+    </div>
+  </div>
+</div>
+<div mat-dialog-actions>
+  <button mat-button (click)="doAction()" mat-raised-button color="primary">
+    {{ "auth.Login" | translate }}
+  </button>
+</div>

@@ -7,6 +7,21 @@
     "Welcome": "Hi! Welcome to Makaw"
   },
 
+  "auth": {
+    "Login": "Sign In",
+    "Register": "Sign Up",
+    "User": "User",
+    "Password": "Password",
+    "Birthday": "Date of birth",
+    "Gender": "Gender",
+    "Country": "Country",
+    "City": "City",
+    "Zip": "ZIP",
+    "Experience": "Years of work experience",
+    "Studies": "Studies",
+    "Proffession": "Proffession"
+  },
+
   "dashboard": {
     "Welcome": "Welcome"
   },

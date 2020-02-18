@@ -1,0 +1,25 @@
+import { NgModule } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { LoginComponent } from "./login/login.component";
+import { RegisterComponent } from "./register/register.component";
+import { AuthRoutingModule } from "./auth-routing.module";
+import { LanguageTranslationModule } from "../shared/modules/language-translation/language-translation.module";
+import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
+import { HttpClientModule } from "@angular/common/http";
+import { NgxLoadingModule } from "ngx-loading";
+import { MatCardModule } from "@angular/material";
+import { SharedModule } from "../shared/shared.module";
+
+@NgModule({
+  declarations: [LoginComponent, RegisterComponent],
+  imports: [
+    CommonModule,
+    AuthRoutingModule,
+    TranslateModule,
+    HttpClientModule,
+    NgxLoadingModule.forRoot({}),
+    MatCardModule,
+    SharedModule
+  ]
+})
+export class AuthModule {}
