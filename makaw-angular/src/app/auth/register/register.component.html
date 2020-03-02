@@ -9,31 +9,45 @@
       </div>
       <div *ngIf="invalidDate" class="mat-title error"></div>
 
-      <!-- TRANSACTION TYPE -->
-
       <div class="my-entry-container">
-        <!-- DESCRIPTION -->
+        <!-- User -->
         <mat-form-field appearance="outline" class="marto20">
           <mat-label>{{ "auth.User" | translate }}</mat-label>
           <input matInput placeholder="{{ dscPholder | translate }}" />
         </mat-form-field>
 
-        <!-- CATEGORY -->
+        <!-- Password -->
         <mat-form-field appearance="outline">
           <mat-label>{{ "auth.Password" | translate }}</mat-label>
-          <input placeholder="{{ ctgPholder | translate }}" matInput />
+          <input
+            placeholder="{{ ctgPholder | translate }}"
+            matInput
+            type="password"
+          />
         </mat-form-field>
 
-        <!-- AMOUNT -->
+        <!-- Repeat Password -->
         <mat-form-field appearance="outline">
-          <mat-label>{{ amntMgs | translate }}</mat-label>
-          <input matInput placeholder="{{ amntPholder }}" type="number" />
-          <span matSuffix>€&nbsp;</span>
+          <mat-label>{{ "auth.Password2" | translate }}</mat-label>
+          <input matInput placeholder="{{ amntPholder }}" type="password" />
         </mat-form-field>
 
-        <!-- DATE -->
+        <!-- First name -->
+        <mat-form-field appearance="outline">
+          <mat-label>{{ "auth.FirstName" | translate }}</mat-label>
+          <input matInput placeholder="{{ amntPholder }}" />
+        </mat-form-field>
+
+        <!-- Last name -->
+        <mat-form-field appearance="outline">
+          <mat-label>{{ "auth.LastName" | translate }}</mat-label>
+          <input matInput placeholder="{{ amntPholder }}" />
+        </mat-form-field>
+
+        <!-- Last Name -->
         <mat-form-field appearance="outline">
           <input matInput [matDatepicker]="picker" />
+          <mat-label>{{ "auth.Birthday" | translate }}</mat-label>
           <mat-datepicker-toggle
             matSuffix
             [for]="picker"
@@ -48,9 +62,6 @@
 </div>
 <div mat-dialog-actions>
   <button mat-button (click)="closeDialog()" mat-raised-button color="accent">
-    {{ "Cancel" | translate }}
-  </button>
-  <button mat-button (click)="doAction()" mat-raised-button color="primary">
-    {{ action | translate }}
+    {{ "Register" | translate }}
   </button>
 </div>

@@ -13,6 +13,7 @@
     "User": "Usuario",
     "email": "Correo electrónico",
     "Password": "Contraseña",
+    "Password2": "Repite la contraseña",
     "FirstName": "Nombre",
     "LastName": "Apellidos",
     "Birthday": "Fecha de nacimiento",
