@@ -1,0 +1,19 @@
+{
+  "hosting": [
+    {
+      "target": "makaw-angular",
+      "public": "dist/makaw-angular",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ]
+    }
+  ]
+}

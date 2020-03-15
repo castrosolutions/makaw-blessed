@@ -23,7 +23,10 @@
     "Zip": "Código Postal",
     "Experience": "Años de experiencia laboral",
     "Studies": "Estudios",
-    "Proffession": "Profesión"
+    "Proffession": "Profesión",
+    "errorEmail": "El email debe ser un email válido",
+    "errorPass": "La contraseña debe contener al menos 6 caracteres",
+    "errorPass2": "Las contraseñas deben coincidir"
   },
 
   "dashboard": {

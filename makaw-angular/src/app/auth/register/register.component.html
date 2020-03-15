@@ -4,64 +4,90 @@
       <p class="mat-h1">
         Register Page
       </p>
-      <div *ngIf="emptyValues" class="mat-title error">
-        Error value
-      </div>
-      <div *ngIf="invalidDate" class="mat-title error"></div>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="my-entry-container">
+          <!-- User -->
+          <span
+            *ngIf="f.email.errors && f.email.errors.email"
+            class="mat-small error"
+          >
+            {{ "auth.errorEmail" | translate }}
+          </span>
+          <mat-form-field appearance="outline" class="marto20">
+            <mat-label>{{ "auth.email" | translate }}</mat-label>
+            <input matInput formControlName="email" />
+          </mat-form-field>
 
-      <div class="my-entry-container">
-        <!-- User -->
-        <mat-form-field appearance="outline" class="marto20">
-          <mat-label>{{ "auth.User" | translate }}</mat-label>
-          <input matInput placeholder="{{ dscPholder | translate }}" />
-        </mat-form-field>
+          <!-- Password -->
+          <mat-form-field appearance="outline">
+            <mat-label>{{ "auth.Password" | translate }}</mat-label>
+            <input
+              matInput
+              formControlName="password"
+              type="password"
+              placeholder="{{ ctgPholder | translate }}"
+            />
+          </mat-form-field>
 
-        <!-- Password -->
-        <mat-form-field appearance="outline">
-          <mat-label>{{ "auth.Password" | translate }}</mat-label>
-          <input
-            placeholder="{{ ctgPholder | translate }}"
-            matInput
-            type="password"
-          />
-        </mat-form-field>
+          <!-- Repeat Password -->
+          <mat-form-field appearance="outline">
+            <mat-label>{{ "auth.Password2" | translate }}</mat-label>
+            <input
+              matInput
+              formControlName="password2"
+              type="password"
+              placeholder="{{ amntPholder }}"
+            />
+            <!-- <div *ngIf="f.password2.errors.passwordConfirming">
+              Passwords must match
+            </div> -->
+          </mat-form-field>
 
-        <!-- Repeat Password -->
-        <mat-form-field appearance="outline">
-          <mat-label>{{ "auth.Password2" | translate }}</mat-label>
-          <input matInput placeholder="{{ amntPholder }}" type="password" />
-        </mat-form-field>
+          <!-- First name -->
+          <mat-form-field appearance="outline">
+            <mat-label>{{ "auth.FirstName" | translate }}</mat-label>
+            <input
+              matInput
+              formControlName="firstName"
+              placeholder="{{ amntPholder }}"
+            />
+          </mat-form-field>
 
-        <!-- First name -->
-        <mat-form-field appearance="outline">
-          <mat-label>{{ "auth.FirstName" | translate }}</mat-label>
-          <input matInput placeholder="{{ amntPholder }}" />
-        </mat-form-field>
+          <!-- Last name -->
+          <mat-form-field appearance="outline">
+            <mat-label>{{ "auth.LastName" | translate }}</mat-label>
+            <input
+              matInput
+              formControlName="lastName"
+              placeholder="{{ amntPholder }}"
+            />
+          </mat-form-field>
 
-        <!-- Last name -->
-        <mat-form-field appearance="outline">
-          <mat-label>{{ "auth.LastName" | translate }}</mat-label>
-          <input matInput placeholder="{{ amntPholder }}" />
-        </mat-form-field>
-
-        <!-- Last Name -->
-        <mat-form-field appearance="outline">
-          <input matInput [matDatepicker]="picker" />
-          <mat-label>{{ "auth.Birthday" | translate }}</mat-label>
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="picker"
-          ></mat-datepicker-toggle>
-          <mat-datepicker #picker></mat-datepicker>
-        </mat-form-field>
-      </div>
-
-      <!-- </mat-card> -->
+          <!-- Birhtday -->
+          <mat-form-field appearance="outline">
+            <input
+              matInput
+              formControlName="birthday"
+              [matDatepicker]="picker"
+            />
+            <mat-label>{{ "auth.Birthday" | translate }}</mat-label>
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <!-- </mat-card> -->
+        <button type="submit" [disabled]="!form.valid">
+          {{ "Register" | translate }}
+        </button>
+      </form>
     </div>
   </div>
 </div>
-<div mat-dialog-actions>
+<!-- <div mat-dialog-actions>
   <button mat-button (click)="closeDialog()" mat-raised-button color="accent">
     {{ "Register" | translate }}
   </button>
-</div>
+</div> -->

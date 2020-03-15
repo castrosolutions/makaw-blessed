@@ -1,0 +1,11 @@
+{
+  "targets": {
+    "makaw-3a1bf": {
+      "hosting": {
+        "makaw-angular": [
+          "makaw-3a1bf"
+        ]
+      }
+    }
+  }
+}

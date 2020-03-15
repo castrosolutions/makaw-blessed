@@ -40,7 +40,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    console.log(this.menuItems);
     this.fillerNav = this.menuItems;
   }
   ngOnDestroy(): void {

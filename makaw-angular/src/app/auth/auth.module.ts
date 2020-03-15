@@ -9,17 +9,24 @@ import { HttpClientModule } from "@angular/common/http";
 import { NgxLoadingModule } from "ngx-loading";
 import { MatCardModule } from "@angular/material";
 import { SharedModule } from "../shared/shared.module";
+import { AngularFireAuthModule } from "@angular/fire/auth";
+import { ReactiveFormsModule } from "@angular/forms";
 
 @NgModule({
   declarations: [LoginComponent, RegisterComponent],
   imports: [
+    // Framework
+    ReactiveFormsModule,
+    // Author
     CommonModule,
     AuthRoutingModule,
+    SharedModule,
+    // Third dependencies
     TranslateModule,
     HttpClientModule,
     NgxLoadingModule.forRoot({}),
     MatCardModule,
-    SharedModule
+    AngularFireAuthModule
   ]
 })
 export class AuthModule {}

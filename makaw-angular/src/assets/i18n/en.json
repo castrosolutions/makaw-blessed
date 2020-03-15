@@ -23,7 +23,10 @@
     "Zip": "ZIP",
     "Experience": "Years of work experience",
     "Studies": "Studies",
-    "Proffession": "Proffession"
+    "Proffession": "Proffession",
+    "errorEmail": "Email must be a valid email address",
+    "errorPass": "Password must be at least 6 characters",
+    "errorPass2": "Passwords must match"
   },
 
   "dashboard": {

@@ -1,6 +1,11 @@
 import { Component, OnInit } from "@angular/core";
 import { NavbarLoaderService } from "./shared/services/navbar-loader.service";
 
+// Firebase
+import { AngularFirestore } from "@angular/fire/firestore";
+import "firebase/firestore";
+import { Observable } from "rxjs";
+
 @Component({
   selector: "app-root",
   templateUrl: "./app.component.html",
@@ -9,8 +14,14 @@ import { NavbarLoaderService } from "./shared/services/navbar-loader.service";
 export class AppComponent implements OnInit {
   title = "makaw-angular";
   itemsNavbar: any[];
+  items: Observable<any[]>;
 
-  constructor(private navbarLoader: NavbarLoaderService) {}
+  constructor(
+    private navbarLoader: NavbarLoaderService,
+    private firestore: AngularFirestore
+  ) {
+    this.items = this.firestore.collection("items").valueChanges();
+  }
 
   ngOnInit(): void {
     this.itemsNavbar = this.navbarLoader.getItemsLoaded();

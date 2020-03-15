@@ -7,8 +7,15 @@ import { AppComponent } from "./app.component";
 // Third party library
 import { LanguageTranslationModule } from "./shared/modules/language-translation/language-translation.module";
 import { TranslateModule } from "@ngx-translate/core";
-
 import { HttpClientModule } from "@angular/common/http";
+
+// Firebase
+import { AngularFireModule } from "@angular/fire";
+import { environment } from "../environments/environment";
+import { AngularFireAnalyticsModule } from "@angular/fire/analytics";
+import { AngularFirestoreModule } from "@angular/fire/firestore";
+import { AngularFireDatabaseModule } from "@angular/fire/database";
+import { AngularFireAuthModule } from "@angular/fire/auth";
 
 //Angular Material
 import { MatMenuModule } from "@angular/material/menu";
@@ -34,6 +41,13 @@ import { CoreModule } from "./core/core.module";
     HttpClientModule,
     MatMenuModule,
     BrowserAnimationsModule,
+    // Firebase
+    AngularFireModule.initializeApp(environment.firebase),
+    AngularFireAnalyticsModule,
+    AngularFirestoreModule,
+    AngularFireDatabaseModule,
+    AngularFireAuthModule,
+    // Angular Material
     MatSidenavModule,
     MatInputModule,
     MatButtonModule,
