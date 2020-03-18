@@ -7,20 +7,24 @@ import {
   FormBuilder,
   AbstractControl
 } from "@angular/forms";
+import { Router } from "@angular/router";
+import { UserdatabaseService } from "../userdatabase.service";
 
 @Component({
   selector: "app-register",
   templateUrl: "./register.component.html",
   styleUrls: ["./register.component.scss"]
 })
-export class RegisterComponent implements OnInit {
-  form: FormGroup;
-  email = "";
+export class RegisterComponent {
+  registerForm: FormGroup;
+
   constructor(
     private authenticationService: AuthenticationService,
-    private formBuilder: FormBuilder
+    private formBuilder: FormBuilder,
+    private router: Router,
+    private userService: UserdatabaseService
   ) {
-    this.form = formBuilder.group(
+    this.registerForm = formBuilder.group(
       {
         email: new FormControl(
           "",
@@ -55,22 +59,54 @@ export class RegisterComponent implements OnInit {
       { validator: this.passwordConfirming }
     );
   }
-  get f() {
-    return this.form.controls;
-  }
-  passwordConfirming(c: AbstractControl): { invalid: boolean } {
-    console.log(c.get("password").value);
-    console.log(c.get("password2").value);
 
+  // It returns form controls
+  get f() {
+    return this.registerForm.controls;
+  }
+
+  // It checks if both passwords match
+  passwordConfirming(c: AbstractControl): { invalid: boolean } {
     if (c.get("password").value !== c.get("password2").value) {
       return { invalid: true };
     }
   }
 
   onSubmit() {
-    console.log("model-based form submitted");
-    console.log(this.form);
+    console.log(this.registerForm);
+    this.registerUser();
   }
 
-  ngOnInit() {}
+  registerUser() {
+    this.authenticationService
+      .registerWithEmail(
+        this.registerForm.value.email,
+        this.registerForm.value.password
+      )
+      .then(data => {
+        this.storeUserDetails(data);
+      })
+      .catch(err => {
+        alert(`An error has occured when registering: ${err}`);
+        this.registerForm.reset();
+      });
+  }
+
+  // It uses firestore to save aditional user data
+  storeUserDetails(data) {
+    console.log(this.registerForm.value);
+    let user = { ...this.registerForm.value, uid: data.user.uid };
+    console.log(user);
+
+    this.userService
+      .createUser(user)
+      .then(() => {
+        alert(`Register was succesful`);
+        this.router.navigate(["dashboard"]);
+      })
+      .catch(err => {
+        alert(`An error has occurred when storing: ${err}`);
+        this.registerForm.reset();
+      });
+  }
 }

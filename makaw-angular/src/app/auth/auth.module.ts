@@ -11,6 +11,7 @@ import { MatCardModule } from "@angular/material";
 import { SharedModule } from "../shared/shared.module";
 import { AngularFireAuthModule } from "@angular/fire/auth";
 import { ReactiveFormsModule } from "@angular/forms";
+import { AngularFireDatabaseModule } from "@angular/fire/database";
 
 @NgModule({
   declarations: [LoginComponent, RegisterComponent],
@@ -26,7 +27,8 @@ import { ReactiveFormsModule } from "@angular/forms";
     HttpClientModule,
     NgxLoadingModule.forRoot({}),
     MatCardModule,
-    AngularFireAuthModule
+    AngularFireAuthModule,
+    AngularFireDatabaseModule
   ]
 })
 export class AuthModule {}

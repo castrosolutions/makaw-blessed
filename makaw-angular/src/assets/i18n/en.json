@@ -26,7 +26,8 @@
     "Proffession": "Proffession",
     "errorEmail": "Email must be a valid email address",
     "errorPass": "Password must be at least 6 characters",
-    "errorPass2": "Passwords must match"
+    "errorPass2": "Passwords must match",
+    "errorBirthday": "Introduce tu cumpleaños con el siguiente formato: MM/dd/yyyy"
   },
 
   "dashboard": {

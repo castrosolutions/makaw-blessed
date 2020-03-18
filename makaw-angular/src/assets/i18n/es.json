@@ -8,8 +8,8 @@
   },
 
   "auth": {
-    "Login": "Sign In",
-    "Register": "Sign Up",
+    "Login": "Entra",
+    "Register": "Regístrate",
     "User": "Usuario",
     "email": "Correo electrónico",
     "Password": "Contraseña",
@@ -26,7 +26,8 @@
     "Proffession": "Profesión",
     "errorEmail": "El email debe ser un email válido",
     "errorPass": "La contraseña debe contener al menos 6 caracteres",
-    "errorPass2": "Las contraseñas deben coincidir"
+    "errorPass2": "Las contraseñas deben coincidir",
+    "errorBirthday": "Type your birthday with the following format: MM/dd/yyyy"
   },
 
   "dashboard": {

@@ -17,14 +17,21 @@ import {
   MatChipsModule,
   MatDatepickerModule,
   MatNativeDateModule,
-  MatButtonToggleModule
+  MatButtonToggleModule,
+  MatToolbarModule,
+  MatMenuModule,
+  MatSidenavModule,
+  MatListModule,
+  MatCardModule
 } from "@angular/material";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { DialogBoxComponent } from "./components/dialog-box/dialog-box.component";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import { NavbartopComponent } from "./components/navbartop/navbartop.component";
+import { NavbarComponent } from "./components/navbar/navbar.component";
 
 @NgModule({
-  declarations: [TableComponent, DialogBoxComponent],
+  declarations: [TableComponent, DialogBoxComponent, NavbartopComponent],
   imports: [
     CommonModule,
     MatTableModule,
@@ -39,8 +46,17 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
     MatInputModule,
     MatChipsModule,
     MatDatepickerModule,
+    MatMenuModule,
     MatNativeDateModule,
     MatButtonToggleModule,
+    MatToolbarModule,
+    MatSidenavModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule,
+    MatToolbarModule,
+    MatListModule,
+    MatCardModule,
     TranslateModule,
     HttpClientModule,
     MatPaginatorModule,
@@ -53,14 +69,30 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
     MatFormFieldModule,
     FormsModule,
     ReactiveFormsModule,
+    MatTableModule,
+    MatSortModule,
+    MatDialogModule,
+    MatFormFieldModule,
     MatInputModule,
+    MatIconModule,
+    MatButtonModule,
     MatRadioModule,
+    MatFormFieldModule,
+    MatInputModule,
     MatChipsModule,
     MatDatepickerModule,
+    MatMenuModule,
     MatNativeDateModule,
+    MatButtonToggleModule,
+    MatToolbarModule,
+    MatSidenavModule,
+    MatInputModule,
     MatButtonModule,
-    MatDialogModule,
-    MatButtonToggleModule
+    MatIconModule,
+    MatToolbarModule,
+    MatListModule,
+    MatCardModule,
+    NavbartopComponent
   ]
 })
 export class SharedModule {}

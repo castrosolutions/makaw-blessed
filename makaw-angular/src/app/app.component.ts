@@ -5,6 +5,7 @@ import { NavbarLoaderService } from "./shared/services/navbar-loader.service";
 import { AngularFirestore } from "@angular/fire/firestore";
 import "firebase/firestore";
 import { Observable } from "rxjs";
+import { Router } from "@angular/router";
 
 @Component({
   selector: "app-root",
@@ -18,7 +19,8 @@ export class AppComponent implements OnInit {
 
   constructor(
     private navbarLoader: NavbarLoaderService,
-    private firestore: AngularFirestore
+    private firestore: AngularFirestore,
+    public router: Router
   ) {
     this.items = this.firestore.collection("items").valueChanges();
   }

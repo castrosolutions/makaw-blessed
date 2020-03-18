@@ -28,8 +28,10 @@ import { MatToolbarModule } from "@angular/material/toolbar";
 import { MatListModule } from "@angular/material/list";
 import { MatCardModule } from "@angular/material/card";
 // Components
+
 import { NavbarComponent } from "./shared/components/navbar/navbar.component";
 import { CoreModule } from "./core/core.module";
+import { SharedModule } from "./shared/shared.module";
 
 @NgModule({
   declarations: [AppComponent, NavbarComponent],
@@ -47,15 +49,9 @@ import { CoreModule } from "./core/core.module";
     AngularFirestoreModule,
     AngularFireDatabaseModule,
     AngularFireAuthModule,
-    // Angular Material
-    MatSidenavModule,
-    MatInputModule,
-    MatButtonModule,
-    MatIconModule,
-    MatToolbarModule,
-    MatListModule,
-    MatCardModule,
-    CoreModule
+    // Author Modules
+    CoreModule,
+    SharedModule
   ],
   providers: [],
   bootstrap: [AppComponent]

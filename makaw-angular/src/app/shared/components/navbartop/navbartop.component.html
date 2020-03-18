@@ -1,0 +1,31 @@
+<mat-toolbar class="example-toolbar styled-navbar">
+  <mat-toolbar-row>
+    <div>
+      <img
+        src="../../../../assets/img/darkIconBrand.png"
+        alt="Makaw"
+        height="40px"
+        class="centerBrand"
+      />
+    </div>
+    <span class="filler"></span>
+    <a
+      style="color: white; cursor: pointer;"
+      mat-button
+      [matMenuTriggerFor]="menu"
+      >{{ "global.Language" | translate }}
+      <mat-icon>g_translate</mat-icon>
+    </a>
+  </mat-toolbar-row>
+</mat-toolbar>
+
+<mat-menu #menu="matMenu">
+  <button mat-menu-item (click)="changeLang('en')">
+    <span class="flag-icon flag-icon-us"> </span>
+    {{ "global.English" | translate }}
+  </button>
+  <button mat-menu-item (click)="changeLang('es')">
+    <span class="flag-icon flag-icon-es"> </span>
+    {{ "global.Spanish" | translate }}
+  </button>
+</mat-menu>

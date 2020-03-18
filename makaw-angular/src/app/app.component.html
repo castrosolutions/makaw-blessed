@@ -1,3 +1,15 @@
-<div *ngIf="itemsNavbar.length">
+<div
+  *ngIf="
+    itemsNavbar.length &&
+      router.url != '/register' &&
+      router.url != '/' &&
+      router.url != '/login';
+    else signSection
+  "
+>
   <app-navbar [menuItems]="itemsNavbar"></app-navbar>
 </div>
+<ng-template #signSection>
+  <app-navbartop></app-navbartop>
+  <router-outlet></router-outlet>
+</ng-template>
