@@ -1,15 +1,31 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from "@angular/core";
+import { UserdatabaseService } from "src/app/auth/userdatabase.service";
+import { AuthenticationService } from "src/app/auth/authentication.service";
 
 @Component({
-  selector: 'app-dashboard',
-  templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.scss']
+  selector: "app-dashboard",
+  templateUrl: "./dashboard.component.html",
+  styleUrls: ["./dashboard.component.scss"]
 })
 export class DashboardComponent implements OnInit {
-
-  constructor() { }
+  private user; //TODO match model
+  constructor(
+    private userService: UserdatabaseService,
+    private authenticationService: AuthenticationService
+  ) {}
 
   ngOnInit() {
+    this.getUser();
   }
+  getUser() {
+    let userID: string = this.authenticationService.currentUserId;
 
+    this.userService
+      .getUserById(userID)
+      .valueChanges()
+      .subscribe(
+        data => (this.user = data),
+        err => console.log(err)
+      );
+  }
 }

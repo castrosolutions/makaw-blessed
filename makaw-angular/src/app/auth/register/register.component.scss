@@ -1,5 +1,9 @@
 $color-error: #e41212;
 
+.registerComponent {
+  padding: 80px 20px;
+}
+
 .my-entry-container {
   display: flex;
   flex-direction: column;
@@ -11,8 +15,4 @@ $color-error: #e41212;
 
 .error {
   color: $color-error;
-}
-
-.registerComponent {
-  padding: 20px;
 }
