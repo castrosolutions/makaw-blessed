@@ -55,7 +55,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   logout() {
-    //console.log(this.authenticationService.currentUserId);
     this.authenticationService
       .logOut()
       .then(data => this.successLogOut(data))

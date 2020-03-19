@@ -8,10 +8,15 @@ import { ProfileComponent } from "./components/profile/profile.component";
 import { SettingsComponent } from "./components/settings/settings.component";
 import { SignOutComponent } from "./components/sign-out/sign-out.component";
 import { DashboardComponent } from "./dashboard/dashboard.component";
+import { AuthenticationGuard } from "../auth/authentication.guard";
 
 const routes: Routes = [
   { path: "", component: DashboardComponent },
-  { path: "dashboard", component: DashboardComponent },
+  {
+    path: "dashboard",
+    component: DashboardComponent,
+    canActivate: [AuthenticationGuard]
+  },
   { path: "feed", component: FeedComponent },
   { path: "chat", component: ChatComponent },
   { path: "people", component: UsersComponent },
