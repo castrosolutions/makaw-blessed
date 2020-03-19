@@ -25,9 +25,13 @@
         <mat-icon>g_translate</mat-icon>
       </a>
 
-      <a class="cursor:pointer" mat-button style="color: white;" href="#">{{
-        "global.Profile" | translate
-      }}</a>
+      <a
+        class="cursor:pointer"
+        mat-button
+        [matMenuTriggerFor]="profile"
+        style="color: white;"
+        >{{ "global.Profile" | translate }}</a
+      >
     </mat-toolbar-row>
   </mat-toolbar>
   <mat-sidenav-container
@@ -72,6 +76,14 @@
     <button mat-menu-item (click)="changeLang('es')">
       <span class="flag-icon flag-icon-es"> </span>
       {{ "global.Spanish" | translate }}
+    </button>
+  </mat-menu>
+  <mat-menu #profile="matMenu">
+    <button mat-menu-item [routerLink]="profile">
+      {{ "Profile" | translate }}
+    </button>
+    <button mat-menu-item (click)="logout()">
+      {{ "SignOut" | translate }}
     </button>
   </mat-menu>
 </div>

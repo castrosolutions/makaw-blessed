@@ -7,6 +7,8 @@ import {
 } from "@angular/core";
 import { MediaMatcher } from "@angular/cdk/layout";
 import { TranslateService } from "@ngx-translate/core";
+import { AuthenticationService } from "src/app/auth/authentication.service";
+import { Router } from "@angular/router";
 
 @Component({
   selector: "app-navbar",
@@ -31,6 +33,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   constructor(
     private translate: TranslateService,
+    private authenticationService: AuthenticationService,
+    private router: Router,
     changeDetectorRef: ChangeDetectorRef,
     media: MediaMatcher
   ) {
@@ -48,5 +52,21 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   changeLang(language: string) {
     this.translate.use(language);
+  }
+
+  logout() {
+    //console.log(this.authenticationService.currentUserId);
+    this.authenticationService
+      .logOut()
+      .then(data => this.successLogOut(data))
+      .catch(data => this.errorLogOut(data));
+  }
+
+  successLogOut(data) {
+    alert(`Session finalized`);
+    this.router.navigate(["login"]);
+  }
+  errorLogOut(data) {
+    alert(`An error has occured!: ${data} `);
   }
 }
