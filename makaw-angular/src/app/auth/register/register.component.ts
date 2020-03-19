@@ -16,7 +16,7 @@ import { UserdatabaseService } from "../userdatabase.service";
   styleUrls: ["./register.component.scss"]
 })
 export class RegisterComponent {
-  registerForm: FormGroup;
+  private registerForm: FormGroup;
 
   constructor(
     private authenticationService: AuthenticationService,
@@ -73,7 +73,6 @@ export class RegisterComponent {
   }
 
   onSubmit() {
-    console.log(this.registerForm);
     this.registerUser();
   }
 
@@ -102,7 +101,7 @@ export class RegisterComponent {
       .createUser(user)
       .then(() => {
         alert(`Register was succesful`);
-        this.router.navigate(["dashboard"]);
+        this.router.navigate(["login"]);
       })
       .catch(err => {
         alert(`An error has occurred when storing: ${err}`);

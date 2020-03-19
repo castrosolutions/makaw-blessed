@@ -27,7 +27,11 @@
     "errorEmail": "El email debe ser un email válido",
     "errorPass": "La contraseña debe contener al menos 6 caracteres",
     "errorPass2": "Las contraseñas deben coincidir",
-    "errorBirthday": "Type your birthday with the following format: MM/dd/yyyy"
+    "errorBirthday": "Introduce tu cumpleaños con el siguiente formato: MM/dd/yyyy",
+    "YouHaveAnAccountSignHere": "Ya tienes una cuenta? Entra aquí",
+    "YouDontHaveAccount": "No tienes cuenta todavia? Regístrate aqui",
+    "ErrorLogin": "El usuario o la contraseña que has introducido son incorrectos",
+    "SuccsessLogin": "Logueado con éxito!"
   },
 
   "dashboard": {

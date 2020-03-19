@@ -1,5 +1,8 @@
 <div mat-dialog-content class="registerComponent">
   <div class="bootstrap-wrapper">
+    <a [routerLink]="['/login']">{{
+      "auth.YouHaveAnAccountSignHere" | translate
+    }}</a>
     <div class="container">
       <p class="mat-h1">
         {{ "auth.Register" | translate }}
