@@ -1,14 +1,22 @@
-<div mat-dialog-content class="registerComponent">
+<div class="makaw-header">
   <div class="bootstrap-wrapper">
     <div class="container">
-      <p class="mat-h1">
+      <span class="heading_primary heading_primary--main">
         {{ "auth.Register" | translate }}
-      </p>
-      <button [routerLink]="['/login']">
+      </span>
+      <a [routerLink]="['/login']" class="btn btn-component purple-gradient">
         {{ "auth.YouHaveAnAccountSignHere" | translate }}
-      </button>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div mat-dialog-content class="registerCard">
+  <div class="bootstrap-wrapper">
+    <div class="container">
       <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
         <div class="my-entry-container">
+          <br />
           <!-- email Section -->
           <span
             *ngIf="f.email.errors && f.email.value != ''"
@@ -16,7 +24,7 @@
           >
             {{ "auth.errorEmail" | translate }}
           </span>
-          <mat-form-field appearance="outline" class="marto20">
+          <mat-form-field appearance="outline">
             <mat-label>{{ "auth.email" | translate }}</mat-label>
             <input matInput formControlName="email" />
           </mat-form-field>

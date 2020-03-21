@@ -1,17 +1,26 @@
 @import "../../app.component.scss";
 
 $color-error: #e41212;
+.makaw-header {
+  margin: 10vh 5vh 10vh 10vh;
+}
 
-.registerComponent {
+.registerCard {
   border-radius: 20px;
   border-style: solid;
   border-color: $main-color-2;
-  margin: 20vh;
+  margin: 0 20vh;
   background-color: #f5f5f5;
   -webkit-box-shadow: 0px 0px 42px -6px rgba(0, 0, 0, 0.44);
   -moz-box-shadow: 0px 0px 42px -6px rgba(0, 0, 0, 0.44);
   box-shadow: 0px 0px 42px -6px rgba(0, 0, 0, 0.44);
 }
+
+.purple-gradient:hover,
+.purple-gradient {
+  background-image: $purple-color;
+}
+
 .my-entry-container {
   display: flex;
   flex-direction: column;
@@ -23,4 +32,69 @@ $color-error: #e41212;
 
 .error {
   color: $color-error;
+}
+.title {
+  font-size: 1.2em;
+  margin: 16px 0 0 12px;
+}
+.awesome-text {
+  letter-spacing: 2px;
+}
+.heading_primary {
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.heading_primary--main {
+  display: block;
+  font-size: 60px;
+  font-weight: 400;
+  letter-spacing: 35px;
+  animation-name: moveInLeft;
+  animation-duration: 5s;
+  animation-timing-function: ease-out;
+}
+
+.btn {
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 15px 40px;
+  display: inline-block;
+  border-radius: 100px;
+  transition: all 0.2s;
+}
+
+.btn:link,
+.btn:visited {
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 15px 40px;
+  display: inline-block;
+  border-radius: 100px;
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* x,y,blur */
+}
+
+.btn:active,
+.btn:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2); /* x,y,blur */
+  outline: none;
+}
+
+.btn--white {
+  background-color: white;
+  color: #777;
+}
+.btn-component:active,
+.btn-component:visited,
+.btn-component:link,
+.btn-component :hover,
+.btn-component {
+  color: white;
+  cursor: pointer;
 }
