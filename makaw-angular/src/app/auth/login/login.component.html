@@ -37,7 +37,7 @@
   <button mat-button (click)="doAction()" mat-raised-button color="primary">
     {{ "auth.Login" | translate }}
   </button>
-  <a [routerLink]="['/register']">{{
+  <a style="position:relative; z-index:1;" [routerLink]="['/register']">{{
     "auth.YouDontHaveAccount" | translate
   }}</a>
 </div>
