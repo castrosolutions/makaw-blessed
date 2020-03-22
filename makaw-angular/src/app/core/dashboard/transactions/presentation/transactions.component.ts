@@ -53,7 +53,7 @@ export class TransactionsComponent implements OnInit {
     this.transaction$ = this.transactionsFacade.getTransactions$();
     this.transactionsLoaded = true;
 
-    console.log("Ooobservable" + this.transaction$);
+    console.log(this.transaction$);
 
     this.transaction$.subscribe(transactions => {
       this.transactions = transactions;

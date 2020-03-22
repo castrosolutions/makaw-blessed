@@ -9,6 +9,7 @@ import { AuthenticationService } from "src/app/auth/authentication.service";
 })
 export class DashboardComponent implements OnInit {
   private user; //TODO match model
+  public dataReady: Boolean = false;
   constructor(
     private userService: UserdatabaseService,
     private authenticationService: AuthenticationService
@@ -24,7 +25,10 @@ export class DashboardComponent implements OnInit {
       .getUserById(userID)
       .valueChanges()
       .subscribe(
-        data => (this.user = data),
+        data => {
+          this.user = data;
+          this.dataReady = true;
+        },
         err => console.log(err)
       );
   }
