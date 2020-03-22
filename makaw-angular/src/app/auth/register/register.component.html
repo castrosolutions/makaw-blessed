@@ -52,7 +52,6 @@
           <div class="row">
             <div class="col cell">
               <!-- email Section -->
-              <!-- <div class="row"> -->
               <span
                 *ngIf="f.email.errors && f.email.value != ''"
                 class="mat-small error"
@@ -63,9 +62,7 @@
                 <mat-label>{{ "auth.email" | translate }}</mat-label>
                 <input matInput formControlName="email" />
               </mat-form-field>
-              <!-- </div> -->
 
-              <!-- <div class="row"> -->
               <!-- Password -->
               <span
                 *ngIf="f.password.errors && f.password.errors.minlength"
@@ -77,10 +74,8 @@
                 <mat-label>{{ "auth.Password" | translate }}</mat-label>
                 <input matInput formControlName="password" type="password" />
               </mat-form-field>
-              <!-- </div> -->
 
               <!-- Repeat Password -->
-              <!-- <div class="row"> -->
               <span
                 *ngIf="f.password.value != f.password2.value"
                 class="mat-small error"
@@ -91,29 +86,22 @@
                 <mat-label>{{ "auth.Password2" | translate }}</mat-label>
                 <input matInput formControlName="password2" type="password" />
               </mat-form-field>
-              <!-- </div> -->
             </div>
 
             <div class="col cell">
-              <!-- <div class="row"> -->
               <!-- First name -->
               <mat-form-field appearance="outline">
                 <mat-label>{{ "auth.FirstName" | translate }}</mat-label>
                 <input matInput formControlName="firstName" />
               </mat-form-field>
-              <!-- </div> -->
 
-              <!-- <div class="row"> -->
               <!-- Last name -->
               <mat-form-field appearance="outline">
                 <mat-label>{{ "auth.LastName" | translate }}</mat-label>
                 <input matInput formControlName="lastName" />
               </mat-form-field>
-              <!-- </div> -->
 
-              <!-- <div class="row"> -->
               <!-- Birhtday -->
-
               <mat-form-field appearance="outline">
                 <input
                   matInput
@@ -128,7 +116,6 @@
                 ></mat-datepicker-toggle>
                 <mat-datepicker #picker></mat-datepicker>
               </mat-form-field>
-              <!-- </div> -->
             </div>
           </div>
         </div>
@@ -137,7 +124,12 @@
         <button
           type="submit"
           [disabled]="!registerForm.valid"
-          class="btn btn-component awesome-text purple-gradient submit-btn"
+          [ngClass]="
+            !registerForm.valid
+              ? 'css-class-1'
+              : 'btn btn-component awesome-text purple-gradient submit-btn'
+          "
+          class=""
         >
           {{ "Register" | translate }}
         </button>
