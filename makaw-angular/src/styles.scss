@@ -8,8 +8,13 @@ $main-theme: linear-gradient(to right, $main-color-1, $main-color-2);
   src: url("./assets/fonts/Roboto-Regular.ttf");
 }
 
-p h1 h2 h3 h4 body {
+p h1 h2 h3 h4 body span button a {
   font-family: "MyFont";
+}
+html {
+  font-family: "MyFont";
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 .background-clip {
   background-image: $main-theme;
