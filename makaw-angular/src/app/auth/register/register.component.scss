@@ -3,6 +3,8 @@
 $color-error: #e41212;
 .makaw-header {
   margin: 10vh 5vh 10vh 10vh;
+  color: #fff;
+  text-transform: uppercase;
 }
 
 .registerCard {
@@ -14,11 +16,6 @@ $color-error: #e41212;
   -webkit-box-shadow: 0px 0px 42px -6px rgba(0, 0, 0, 0.44);
   -moz-box-shadow: 0px 0px 42px -6px rgba(0, 0, 0, 0.44);
   box-shadow: 0px 0px 42px -6px rgba(0, 0, 0, 0.44);
-}
-
-.purple-gradient:hover,
-.purple-gradient {
-  background-image: $purple-color;
 }
 
 .my-entry-container {
@@ -39,10 +36,6 @@ $color-error: #e41212;
 }
 .awesome-text {
   letter-spacing: 2px;
-}
-.heading_primary {
-  color: #fff;
-  text-transform: uppercase;
 }
 
 .heading_primary--main {
@@ -97,4 +90,18 @@ $color-error: #e41212;
 .btn-component {
   color: white;
   cursor: pointer;
+}
+
+@keyframes moveInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  80% {
+    /* transform: translateX(10px); */
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }

@@ -9,7 +9,9 @@
 
   "auth": {
     "Login": "Entra",
+    "LoginGoogle": "Entrar con Google",
     "Register": "Regístrate",
+    "RegisterGoogle": "Regístrate con Google",
     "User": "Usuario",
     "email": "Correo electrónico",
     "Password": "Contraseña",
