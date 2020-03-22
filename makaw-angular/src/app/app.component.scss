@@ -5,14 +5,94 @@ $main-theme: linear-gradient(to right bottom, $main-color-1, $main-color-2);
 //$whiteg-color: linear-gradient(to right bottom, #e0eefc, #b0a7e4);
 $whiteg-color: linear-gradient(
   to bottom,
-  rgb(132, 189, 255),
-  rgba(132, 189, 253, 0.904)
+  rgb(199, 199, 199),
+  rgba(146, 146, 146, 0.904)
 );
 $insta-color: linear-gradient(to right bottom, #c300ff, #ff6600);
 $purple-color: linear-gradient(to right bottom, #3e21c1, #8e42cd);
 $orange-color: linear-gradient(to right bottom, #ff3f05, #ffa600);
 $blue-color: linear-gradient(to right bottom, #6b37be, #29b7e2);
 $green-color: linear-gradient(to right bottom, #59cd42, #12c974);
+
+$color-error: #e41212;
+
+.btn-disabled {
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 10px 30px;
+  display: inline-block;
+  border-radius: 100px;
+}
+.btn {
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 15px 40px;
+  display: inline-block;
+  border-radius: 100px;
+  transition: all 0.2s;
+}
+
+.btn:link,
+.btn:visited {
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 15px 40px;
+  display: inline-block;
+  border-radius: 100px;
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* x,y,blur */
+}
+
+.btn:active,
+.btn:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2); /* x,y,blur */
+  outline: none;
+}
+
+.btn--white {
+  background-color: white;
+  color: #777;
+}
+.btn-component:active,
+.btn-component:visited,
+.btn-component:link,
+.btn-component :hover,
+.btn-component {
+  color: white;
+  cursor: pointer;
+}
+
+.disabled-gradient:hover,
+.disabled-gradient {
+  background-image: $whiteg-color;
+  cursor: not-allowed;
+}
+.main-gradient:hover,
+.main-gradient {
+  background-image: $main-theme;
+}
+
+@keyframes moveInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  80% {
+    /* transform: translateX(10px); */
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.error {
+  color: $color-error;
+}
 
 .svgBlue {
   fill: #2f9dd1;

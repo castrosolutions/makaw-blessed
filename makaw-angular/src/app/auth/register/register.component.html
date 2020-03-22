@@ -1,13 +1,13 @@
 <div class="makaw-header">
   <div class="bootstrap-wrapper">
     <div class="container">
-      <span class="heading_primary--main">
+      <span class="heading-title">
         {{ "auth.Register" | translate }}
       </span>
-      <a [routerLink]="['/login']" class="btn btn-component awesome-text">
+      <a [routerLink]="['/login']" class="btn btn-component let-spacing-1">
         {{ "auth.YouHaveAnAccountSignHere" | translate }}
       </a>
-      <a [routerLink]="['/login']" class="btn btn-component awesome-text">
+      <a [routerLink]="['/login']" class="btn btn-component let-spacing-1">
         <span class="marri20">
           {{ "auth.RegisterGoogle" | translate }}
         </span>
@@ -126,10 +126,10 @@
           [disabled]="!registerForm.valid"
           [ngClass]="
             !registerForm.valid
-              ? 'css-class-1'
-              : 'btn btn-component awesome-text purple-gradient submit-btn'
+              ? 'btn-disabled disabled-gradient'
+              : 'btn btn-component let-spacing-1 main-gradient submit-btn'
           "
-          class=""
+          class="submit-btn"
         >
           {{ "Register" | translate }}
         </button>
