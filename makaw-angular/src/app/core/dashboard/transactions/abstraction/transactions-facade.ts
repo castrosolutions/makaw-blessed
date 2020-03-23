@@ -3,11 +3,15 @@ import { TransactionsJsonServerService } from "../core/services/json_server/tran
 import { TransactionsState } from "../core/state/transactions.state";
 import { Observable } from "rxjs";
 import { Transaction } from "../model/transaction";
+import { TransactionsDatabaseService } from "../core/services/fire-database/transactions-database.service";
+import { TransactionsStoreService } from "../core/services/fire-store/transactions-store.service";
 
 @Injectable()
 export class TransactionsFacade {
   constructor(
     private transactionsAPI: TransactionsJsonServerService,
+    // private transactionsAPI: TransactionsDatabaseService, It returns promises
+    //private transactionsAPI: TransactionsStoreService,
     private transactionsState: TransactionsState
   ) {}
 
