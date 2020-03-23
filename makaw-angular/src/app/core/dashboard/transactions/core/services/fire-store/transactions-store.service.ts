@@ -49,4 +49,11 @@ export class TransactionsStoreService implements OnInit {
       .doc(transaction.id)
       .set(transaction);
   }
+
+  deleteTransaction(transaction) {
+    return this.firestore
+      .collection(`/transactions/${this.currentUserID}/`)
+      .doc(transaction.id)
+      .delete();
+  }
 }

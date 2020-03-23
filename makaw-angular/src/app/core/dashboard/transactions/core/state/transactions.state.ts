@@ -19,7 +19,7 @@ export class TransactionsState {
     return this.transaction$.asObservable();
   }
 
-  setTransactions$(transactions: Transaction[]) {
+  setTransactions$(transactions) {
     this.transaction$.next(transactions);
   }
 
