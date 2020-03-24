@@ -41,7 +41,7 @@ export class TransactionsState {
 
   updateTransactionId(
     transactionToReplace: Transaction,
-    addedTransactionWithId: Transaction
+    addedTransactionWithId
   ) {
     const transactions = this.transaction$.getValue();
     const updatedTransactionIndex = transactions.findIndex(

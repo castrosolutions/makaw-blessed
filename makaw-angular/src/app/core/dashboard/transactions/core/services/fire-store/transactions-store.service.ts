@@ -5,7 +5,8 @@ import {
 } from "@angular/fire/firestore";
 import { Observable } from "rxjs";
 import { Transaction } from "../../../model/transaction";
-import { AuthenticationService } from "src/app/auth/authentication.service";
+import { AuthenticationService } from "src/app/auth/fire-auth/authentication.service";
+import { log } from "util";
 
 @Injectable({
   providedIn: "root"
@@ -13,47 +14,67 @@ import { AuthenticationService } from "src/app/auth/authentication.service";
 export class TransactionsStoreService implements OnInit {
   private currentUserID: string;
   constructor(
-    private firestore: AngularFirestore,
+    private angularFireStore: AngularFirestore,
     private authenticationService: AuthenticationService
-  ) {}
+  ) {
+    console.log("OnInit");
+
+    this.getUser();
+  }
 
   ngOnInit() {
+    console.log("OnInit");
+
     this.getUser();
   }
   getUser() {
+    console.log("getUser");
+
     this.currentUserID = this.authenticationService.currentUserId;
   }
 
+  private getTransactionsFromEveryOne() {
+    return this.angularFireStore.collection(`transactions`).snapshotChanges();
+  }
+
   addTransaction(transaction: Transaction) {
-    return this.firestore
-      .collection(`/transactions/${this.currentUserID}/`)
-      .add(transaction);
+    transaction.tid = this.currentUserID;
+    return this.angularFireStore.collection(`transactions`).add(transaction);
   }
 
   getTransaction(id) {
-    return this.firestore
-      .collection(`/transactions/${this.currentUserID}/`)
+    return this.angularFireStore
+      .collection(`transactions/${this.currentUserID}/`)
       .doc(id)
       .snapshotChanges();
   }
 
   getAllTransactions() {
-    return this.firestore
-      .collection(`/transactions/${this.currentUserID}/`)
-      .snapshotChanges();
+    return this.angularFireStore
+      .collection(`transactions`, ref =>
+        ref.where("tid", "==", this.currentUserID)
+      )
+      .valueChanges();
+
+    // data => {
+    //   data.forEach(function(doc) {
+    //     console.log(doc.data());
+    //   });
+    // }
+
+    // return this.AngularFireStore.collection(`/transactions`).snapshotChanges();
   }
 
   updateTransaction(transaction: Transaction) {
-    return this.firestore
-      .collection(`/transactions/${this.currentUserID}/`)
+    return this.angularFireStore
+      .collection(`transactions`)
       .doc(transaction.id)
       .set(transaction);
   }
 
   deleteTransaction(transaction) {
-    return this.firestore
-      .collection(`/transactions/${this.currentUserID}/`)
-      .doc(transaction.id)
+    return this.angularFireStore
+      .doc(`transactions/${this.currentUserID}/${transaction}`)
       .delete();
   }
 }

@@ -1,8 +1,8 @@
 import { Injectable, OnInit } from "@angular/core";
 import { Transaction } from "../../../model/transaction";
 import { AngularFireDatabase } from "@angular/fire/database";
-import { AuthenticationService } from "src/app/auth/authentication.service";
 import "firebase/database";
+import { AuthenticationService } from "src/app/auth/fire-auth/authentication.service";
 
 @Injectable({
   providedIn: "root"
