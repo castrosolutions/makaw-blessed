@@ -1,12 +1,31 @@
 $color-left: #4268d3;
 $color-right: #584cd1;
+$main-color-1: #4268d3;
+$main-color-2: #584cd1;
+$main-theme: linear-gradient(to right, $main-color-1, $main-color-2);
 @font-face {
   font-family: "MyFont";
   src: url("./assets/fonts/Roboto-Regular.ttf");
 }
 
-p h1 h2 h3 h4 body {
+p h1 h2 h3 h4 body span button a {
   font-family: "MyFont";
+}
+html {
+  font-family: "MyFont";
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+.background-clip {
+  background-image: $main-theme;
+  z-index: -5;
+  position: fixed;
+  top: 0;
+  left: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 26%, 0 44%);
+}
+.logo-container:hover {
+  transform: translateY(-4px);
 }
 .pato30 {
   padding-top: 30px;
@@ -21,6 +40,9 @@ p h1 h2 h3 h4 body {
   margin-bottom: 40px;
 }
 .marri10 {
+  margin-right: 10px;
+}
+.marri20 {
   margin-right: 10px;
 }
 .main-gradient-color {

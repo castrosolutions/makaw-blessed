@@ -9,7 +9,9 @@
 
   "auth": {
     "Login": "Sign In",
+    "LoginGoogle": "Sign In with Google",
     "Register": "Sign Up",
+    "RegisterGoogle": "Sign Up with Google",
     "User": "User",
     "email": "Email",
     "Password": "Password",

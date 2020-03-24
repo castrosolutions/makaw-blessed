@@ -34,8 +34,10 @@
   </div>
 </div>
 <div mat-dialog-actions>
-  <!-- TODO Forgot your pass? -->
-  <a [routerLink]="['/register']">{{
+  <button mat-button (click)="doAction()" mat-raised-button color="primary">
+    {{ "auth.Login" | translate }}
+  </button>
+  <a style="position:relative; z-index:1;" [routerLink]="['/register']">{{
     "auth.YouDontHaveAccount" | translate
   }}</a>
 </div>
