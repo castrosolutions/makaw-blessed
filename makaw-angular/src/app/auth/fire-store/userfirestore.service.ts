@@ -16,7 +16,11 @@ export class UserfirestoreService {
   }
 
   createUser(user) {
-    return this.angularFireStore.collection(`users/${user.id}`).add(user);
+    //return this.angularFireStore.collection(`users`).add(user);
+    return this.angularFireStore
+      .collection(`users`)
+      .doc(`${user.uid}`)
+      .set(user);
   }
 
   editUser(user) {
