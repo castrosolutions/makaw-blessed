@@ -7,7 +7,7 @@ import {
 } from "@angular/core";
 import { MediaMatcher } from "@angular/cdk/layout";
 import { TranslateService } from "@ngx-translate/core";
-import { AuthenticationService } from "src/app/auth/authentication.service";
+import { AuthenticationService } from "src/app/auth/fire-auth/authentication.service";
 import { Router } from "@angular/router";
 
 @Component({

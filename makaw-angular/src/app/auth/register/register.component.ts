@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { AuthenticationService } from "../authentication.service";
+import { AuthenticationService } from "../fire-auth/authentication.service";
 import {
   FormGroup,
   FormControl,
@@ -8,7 +8,7 @@ import {
   AbstractControl
 } from "@angular/forms";
 import { Router } from "@angular/router";
-import { UserdatabaseService } from "../userdatabase.service";
+import { UserdatabaseService } from "../realtime-database/userdatabase.service";
 
 @Component({
   selector: "app-register",

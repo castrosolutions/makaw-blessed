@@ -8,7 +8,7 @@ import { ProfileComponent } from "./components/profile/profile.component";
 import { SettingsComponent } from "./components/settings/settings.component";
 import { SignOutComponent } from "./components/sign-out/sign-out.component";
 import { DashboardComponent } from "./dashboard/dashboard.component";
-import { AuthenticationGuard } from "../auth/authentication.guard";
+import { AuthenticationGuard } from "../auth/guards/authentication.guard";
 
 const routes: Routes = [
   { path: "", component: DashboardComponent },

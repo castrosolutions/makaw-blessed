@@ -1,6 +1,6 @@
 import { Component, OnInit } from "@angular/core";
-import { UserdatabaseService } from "src/app/auth/userdatabase.service";
-import { AuthenticationService } from "src/app/auth/authentication.service";
+import { UserdatabaseService } from "src/app/auth/realtime-database/userdatabase.service";
+import { AuthenticationService } from "src/app/auth/fire-auth/authentication.service";
 
 @Component({
   selector: "app-dashboard",
