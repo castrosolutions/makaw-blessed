@@ -1,6 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { UserdatabaseService } from "src/app/auth/realtime-database/userdatabase.service";
 import { AuthenticationService } from "src/app/auth/fire-auth/authentication.service";
+import { UserfirestoreService } from "src/app/auth/fire-store/userfirestore.service";
 
 @Component({
   selector: "app-dashboard",
@@ -11,7 +12,7 @@ export class DashboardComponent implements OnInit {
   private user; //TODO match model
   public dataReady: Boolean = false;
   constructor(
-    private userService: UserdatabaseService,
+    private userService: UserfirestoreService,
     private authenticationService: AuthenticationService
   ) {}
 

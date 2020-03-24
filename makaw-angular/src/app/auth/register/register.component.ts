@@ -9,6 +9,7 @@ import {
 } from "@angular/forms";
 import { Router } from "@angular/router";
 import { UserdatabaseService } from "../realtime-database/userdatabase.service";
+import { UserfirestoreService } from "../fire-store/userfirestore.service";
 
 @Component({
   selector: "app-register",
@@ -22,7 +23,7 @@ export class RegisterComponent {
     private authenticationService: AuthenticationService,
     private formBuilder: FormBuilder,
     private router: Router,
-    private userService: UserdatabaseService
+    private userService: UserfirestoreService
   ) {
     this.registerForm = formBuilder.group(
       {
