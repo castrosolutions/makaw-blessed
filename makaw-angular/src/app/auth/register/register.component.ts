@@ -95,7 +95,15 @@ export class RegisterComponent {
   // It uses firestore to save aditional user data
   storeUserDetails(data) {
     console.log(this.registerForm.value);
-    let user = { ...this.registerForm.value, uid: data.user.uid };
+    //let user = { ...this.registerForm.value, uid: data.user.uid };
+    // TODO match model
+    let user = {
+      birthday: this.registerForm.value.birthday,
+      email: this.registerForm.value.email,
+      firstName: this.registerForm.value.firstName,
+      lastName: this.registerForm.value.lastName,
+      uid: data.user.uid
+    };
     console.log(user);
 
     this.userService
