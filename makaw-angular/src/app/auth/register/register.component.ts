@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { AuthenticationService } from "../authentication.service";
+import { AuthenticationService } from "../fire-auth/authentication.service";
 import {
   FormGroup,
   FormControl,
@@ -8,7 +8,8 @@ import {
   AbstractControl
 } from "@angular/forms";
 import { Router } from "@angular/router";
-import { UserdatabaseService } from "../userdatabase.service";
+import { UserdatabaseService } from "../realtime-database/userdatabase.service";
+import { UserfirestoreService } from "../fire-store/userfirestore.service";
 
 @Component({
   selector: "app-register",
@@ -22,7 +23,7 @@ export class RegisterComponent {
     private authenticationService: AuthenticationService,
     private formBuilder: FormBuilder,
     private router: Router,
-    private userService: UserdatabaseService
+    private userService: UserfirestoreService
   ) {
     this.registerForm = formBuilder.group(
       {

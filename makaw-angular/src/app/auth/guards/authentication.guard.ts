@@ -12,7 +12,7 @@ import {
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";
 
-import { AuthenticationService } from "./authentication.service";
+import { AuthenticationService } from "../fire-auth/authentication.service";
 
 @Injectable({
   providedIn: "root"
