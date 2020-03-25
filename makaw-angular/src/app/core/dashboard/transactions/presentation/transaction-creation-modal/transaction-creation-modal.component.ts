@@ -71,6 +71,7 @@ export class TransactionCreationModalComponent {
       this.transactionType == "Expense" ? amount * -1 : amount;
 
     console.log(this.transaction);
+    return true;
   }
 
   private emptyFields(): boolean {
