@@ -1,5 +1,6 @@
 import { Component, OnInit, Input } from "@angular/core";
 import { Observable } from "rxjs";
+import { log } from "util";
 
 @Component({
   selector: "app-areachart",
@@ -8,7 +9,7 @@ import { Observable } from "rxjs";
 })
 export class AreachartComponent implements OnInit {
   @Input() transaction$: Observable<any[]>;
-  private transactions;
+  public transactions;
 
   private dates: any[];
   private currentFormatedDate;
@@ -53,9 +54,12 @@ export class AreachartComponent implements OnInit {
   constructor() {}
 
   ngOnInit() {
+    console.log("pieChart");
+
     this.transaction$.subscribe(transactions => {
       console.log(`PieChart! ${transactions}`);
       this.transactions = transactions;
+      this.paintByDay();
     });
   }
 
@@ -87,6 +91,7 @@ export class AreachartComponent implements OnInit {
   }
 
   paintGraph(callback) {
+    debugger;
     let formatedDates = this.transactions.map(transaction =>
       this.datesFormater(transaction.date)
     );
@@ -161,6 +166,7 @@ export class AreachartComponent implements OnInit {
         this.currentAmount = groupedTransactions[i];
       }
     }
+    debugger;
     this.chartReady = true;
   }
 }

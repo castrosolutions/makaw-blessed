@@ -56,6 +56,10 @@
     "Expense": "Gasto"
   },
 
+  "charts": {
+    "lineChart": "Gráfico lineal"
+  },
+
   "Delete": "Eliminar",
   "Cancel": "Cancelar",
   "Create": "Crear",
