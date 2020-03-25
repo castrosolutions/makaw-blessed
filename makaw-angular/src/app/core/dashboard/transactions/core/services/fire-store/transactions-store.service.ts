@@ -1,4 +1,4 @@
-import { Injectable, OnInit } from "@angular/core";
+import { Injectable, OnInit, OnChanges } from "@angular/core";
 import {
   AngularFirestore,
   AngularFirestoreDocument
@@ -12,16 +12,13 @@ import { log } from "util";
   providedIn: "root"
 })
 export class TransactionsStoreService {
-  private currentUserID: string;
   constructor(
     private angularFireStore: AngularFirestore,
     private authenticationService: AuthenticationService
-  ) {
-    this.getUser();
-  }
+  ) {}
 
-  getUser() {
-    this.currentUserID = this.authenticationService.currentUserId;
+  private getUser() {
+    return this.authenticationService.currentUserId;
   }
 
   private getTransactionsFromEveryOne() {
@@ -29,7 +26,7 @@ export class TransactionsStoreService {
   }
 
   addTransaction(transaction: Transaction) {
-    transaction.tid = this.currentUserID;
+    transaction.tid = this.getUser();
     return this.angularFireStore.collection(`transactions`).add(transaction);
   }
 
@@ -42,14 +39,12 @@ export class TransactionsStoreService {
 
   getAllTransactions() {
     return this.angularFireStore
-      .collection(`transactions`, ref =>
-        ref.where("tid", "==", this.currentUserID)
-      )
+      .collection(`transactions`, ref => ref.where("tid", "==", this.getUser()))
       .valueChanges();
   }
 
   updateTransaction(transaction: Transaction) {
-    transaction.tid = this.currentUserID; // It could be improved
+    transaction.tid = this.getUser(); // It could be improved
     return this.angularFireStore
       .collection(`transactions`)
       .doc(transaction.id)
