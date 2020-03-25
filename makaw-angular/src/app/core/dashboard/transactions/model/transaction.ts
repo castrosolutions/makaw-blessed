@@ -1,6 +1,7 @@
 export interface Transaction {
-  id: number;
+  id: string;
   date: Date;
   amount: number;
   description: string;
+  tid: string;
 }

@@ -1,3 +1,11 @@
 {
-  "transactions": []
+  "transactions": [
+    {
+      "description": "sdsds",
+      "category": "sdsds",
+      "amount": 21,
+      "date": 1607727600000,
+      "id": 1
+    }
+  ]
 }
