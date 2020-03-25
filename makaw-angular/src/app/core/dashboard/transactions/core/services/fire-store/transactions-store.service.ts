@@ -11,25 +11,16 @@ import { log } from "util";
 @Injectable({
   providedIn: "root"
 })
-export class TransactionsStoreService implements OnInit {
+export class TransactionsStoreService {
   private currentUserID: string;
   constructor(
     private angularFireStore: AngularFirestore,
     private authenticationService: AuthenticationService
   ) {
-    console.log("OnInit");
-
     this.getUser();
   }
 
-  ngOnInit() {
-    console.log("OnInit");
-
-    this.getUser();
-  }
   getUser() {
-    console.log("getUser");
-
     this.currentUserID = this.authenticationService.currentUserId;
   }
 
@@ -44,7 +35,7 @@ export class TransactionsStoreService implements OnInit {
 
   getTransaction(id) {
     return this.angularFireStore
-      .collection(`transactions/${this.currentUserID}/`)
+      .collection(`transactions`)
       .doc(id)
       .snapshotChanges();
   }
@@ -55,17 +46,10 @@ export class TransactionsStoreService implements OnInit {
         ref.where("tid", "==", this.currentUserID)
       )
       .valueChanges();
-
-    // data => {
-    //   data.forEach(function(doc) {
-    //     console.log(doc.data());
-    //   });
-    // }
-
-    // return this.AngularFireStore.collection(`/transactions`).snapshotChanges();
   }
 
   updateTransaction(transaction: Transaction) {
+    transaction.tid = this.currentUserID; // It could be improved
     return this.angularFireStore
       .collection(`transactions`)
       .doc(transaction.id)
@@ -73,8 +57,6 @@ export class TransactionsStoreService implements OnInit {
   }
 
   deleteTransaction(transaction) {
-    return this.angularFireStore
-      .doc(`transactions/${this.currentUserID}/${transaction}`)
-      .delete();
+    return this.angularFireStore.doc(`transactions/${transaction.id}`).delete();
   }
 }
