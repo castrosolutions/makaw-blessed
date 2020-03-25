@@ -51,12 +51,6 @@ export class TransactionCreationModalComponent {
         : (this.transactionType = "Income");
     }
     console.log(this.transactionType + "Tupo");
-
-    // this.msg = data.msg;
-    // this.action = data.action;
-    // delete data.msg;
-    // delete data.action;
-    // this.local_data = Object.assign({}, data);
   }
 
   doAction() {
@@ -72,21 +66,11 @@ export class TransactionCreationModalComponent {
     if (this.emptyFields()) return false;
     let date = new Date(this.transaction.date);
     this.transaction.date = date.getTime();
-    if (this.transactionType == "Expense")
-      this.transaction.amount = Math.abs(this.transaction.amount) * -1;
-    console.log("true");
+    let amount = Math.abs(this.transaction.amount);
+    this.transaction.amount =
+      this.transactionType == "Expense" ? amount * -1 : amount;
 
-    console.log(
-      "1" +
-        this.transaction.date +
-        "2" +
-        this.transaction.amount +
-        "3" +
-        this.transaction.description +
-        "4" +
-        this.transaction.category
-    );
-    return true;
+    console.log(this.transaction);
   }
 
   private emptyFields(): boolean {
