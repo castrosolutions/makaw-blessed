@@ -91,7 +91,6 @@ export class AreachartComponent implements OnInit {
   }
 
   paintGraph(callback) {
-    debugger;
     let formatedDates = this.transactions.map(transaction =>
       this.datesFormater(transaction.date)
     );

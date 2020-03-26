@@ -53,13 +53,18 @@
     "newTransaction": "Nueva transacción",
     "Type": "Tipo",
     "Income": "Ingreso",
-    "Expense": "Gasto"
+    "Expense": "Gasto",
+    "currentBalance": "Balance actual",
+    "groupByMonth": "Agrupar por mes",
+    "groupByDay": "Agrupar por dia",
+    "groupByYear": "Agrupar por año"
   },
 
   "charts": {
     "lineChart": "Gráfico lineal"
   },
 
+  "view": "Vista",
   "Delete": "Eliminar",
   "Cancel": "Cancelar",
   "Create": "Crear",

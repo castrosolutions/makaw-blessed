@@ -53,13 +53,18 @@
     "newTransaction": "New transaction",
     "Type": "Type",
     "Income": "Income",
-    "Expense": "Expense"
+    "Expense": "Expense",
+    "currentbalance": "Current balance",
+    "groupByMonth": "Group by month",
+    "groupByDay": "Group by day",
+    "groupByYear": "Group by year"
   },
 
   "charts": {
     "LineChart": "Line chart"
   },
 
+  "view": "View",
   "Delete": "Delete",
   "Cancel": "Cancel",
   "Create": "Create",
