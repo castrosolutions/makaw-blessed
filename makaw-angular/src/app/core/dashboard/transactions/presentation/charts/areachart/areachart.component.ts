@@ -1,6 +1,7 @@
 import { Component, OnInit, Input } from "@angular/core";
 import { Observable } from "rxjs";
 import { log } from "util";
+import { DateManagerService } from "src/app/shared/services/date-manager/date-manager.service";
 
 @Component({
   selector: "app-areachart",
@@ -50,8 +51,9 @@ export class AreachartComponent implements OnInit {
   public lineChartPlugins = [];
   public chartReady: boolean = false;
   private datesFormater = date => new Date(date);
+  private sorter = _array => _array.sort();
 
-  constructor() {}
+  constructor(private dateManagerService: DateManagerService) {}
 
   ngOnInit() {
     console.log("pieChart");
@@ -63,37 +65,21 @@ export class AreachartComponent implements OnInit {
     });
   }
 
-  /* Dates formater. TODO Generate a shared service */
-  private datesFormaterByDay = date => {
-    date = this.datesFormater(date);
-    return `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
-  };
-
-  private datesFomraterByMonth = (date: Date) => {
-    date = this.datesFormater(date);
-    return `${date.getMonth() + 1}/${date.getFullYear()}`;
-  };
-
-  private datesFormaterByYear = (date: Date) => {
-    date = this.datesFormater(date);
-    return `${date.getFullYear()}`;
-  };
-
   /* Painting methods */
   paintByYear() {
-    this.paintGraph(this.datesFormaterByYear);
+    this.paintGraph(this.dateManagerService.datesFormaterByYear);
   }
   paintByMonth() {
-    this.paintGraph(this.datesFomraterByMonth);
+    this.paintGraph(this.dateManagerService.datesFomraterByMonth);
   }
   paintByDay() {
-    this.paintGraph(this.datesFormaterByDay);
+    this.paintGraph(this.dateManagerService.datesFormaterByDay);
   }
 
   paintGraph(callback) {
-    let formatedDates = this.transactions.map(transaction =>
-      this.datesFormater(transaction.date)
-    );
+    let datesMaped = this.transactions.map(transaction => transaction.date);
+    let sortedDates = this.sorter(datesMaped);
+    let formatedDates = sortedDates.map(date => this.datesFormater(date));
 
     let selectedFormatDates = formatedDates.map(callback);
 
@@ -165,7 +151,7 @@ export class AreachartComponent implements OnInit {
         this.currentAmount = groupedTransactions[i];
       }
     }
-    debugger;
+
     this.chartReady = true;
   }
 }

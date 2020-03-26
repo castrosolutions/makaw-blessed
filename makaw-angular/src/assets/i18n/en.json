@@ -54,14 +54,14 @@
     "Type": "Type",
     "Income": "Income",
     "Expense": "Expense",
-    "currentbalance": "Current balance",
+    "currentBalance": "Current balance",
     "groupByMonth": "Group by month",
     "groupByDay": "Group by day",
     "groupByYear": "Group by year"
   },
 
   "charts": {
-    "LineChart": "Line chart"
+    "lineChart": "Line chart"
   },
 
   "view": "View",

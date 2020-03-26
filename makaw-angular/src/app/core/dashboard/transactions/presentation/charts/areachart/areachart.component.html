@@ -1,11 +1,17 @@
 <div *ngIf="chartReady">
-  <mat-card>
-    <i class="fas fa-chart-line "> </i>
-    {{ "charts.LineChart" | translate }}
+  <mat-card class="mat-elevation-z8 marto10 marbo10">
     <div>
-      {{ "transactions.currentBalance" | translate }}
-      <span>{{ currentAmount | number: "1.2-2" }}</span>
+      <i class="fas fa-chart-line "> </i>
+      <small> {{ "charts.lineChart" | translate }}</small>
+
+      <div class="float-right">
+        <small>
+          {{ "transactions.currentBalance" | translate }}
+          <span>{{ currentAmount | number: "1.2-2" }}</span></small
+        >
+      </div>
     </div>
+
     <mat-card-content>
       <ng-container>
         <canvas
