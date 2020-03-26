@@ -23,7 +23,7 @@ export class TransactionsService {
    *  The function has not idea how the grouping is performed. It recieves that logic via function (callback)
    *  What this function knows is how to handle the transactions structure to perform the grouping operations
    */
-  groupByDates(dateFormater, transactions) {
+  groupAndFormatByDates(dateFormater, transactions) {
     let groupedDates = [];
 
     let datesMaped = transactions.map(transaction => transaction.date);
@@ -35,7 +35,19 @@ export class TransactionsService {
       (v, i) => selectedFormatDates.indexOf(v) === i
     );
     return groupedDates;
-    let _dates = groupedDates;
+  }
+
+  groupByDates(transactions) {
+    let groupedDates = [];
+
+    let datesMaped = transactions.map(transaction => transaction.date);
+    let sortedDates = this.sorter(datesMaped);
+    let formatedDates = sortedDates.map(date => this.jsFormater(date));
+
+    groupedDates = formatedDates.filter(
+      (v, i) => formatedDates.indexOf(v) === i
+    );
+    return groupedDates;
   }
 
   /**
@@ -56,7 +68,7 @@ export class TransactionsService {
    * }
    *
    */
-  transactionsDateFormater(transactions, dateFormater) {
+  transactionsDateFormater(dateFormater, transactions) {
     const formater = (transaction, dateFormater) => {
       let newTransaction = {
         ...transaction,
@@ -70,37 +82,12 @@ export class TransactionsService {
 
   /**
    *  It recieves: formated dates and transactions
-   *  It returns an array of transactions summed by date* (formatedDates)
+   *  It returns the accumulated amount by date* (formatedDates)
    */
-  groupTransactionsByDates(formatedDates, transactionsFormated) {
+  calculateAcumulatedByDates(formatedDates, transactionsFormated) {
     let groupedTransactions: any[] = [];
     let _dates = formatedDates;
 
-    // This is not necesary anymore but it could be great keep this if its necessary in the future
-    // let groupedExpenses: any[] = [];
-    // let groupedIncomes: any[] = [];
-    // let _arrayExpenses = transactionsFormated.filter(
-    //   transaction => transaction.type == "Expense"
-    // );
-    // let _arrayIncomes = transactionsFormated.filter(
-    //   transaction => transaction.type == "Income"
-    // );
-
-    // for (let i = 0; i < formatedDates.length; i++) {
-    //   groupedExpenses[i] = _arrayExpenses.reduce(
-    //     (sum, record) =>
-    //       record.date !== _dates[i] ? sum : sum + record.amount,
-    //     0
-    //   );
-    // }
-
-    // for (let i = 0; i < formatedDates.length; i++) {
-    //   groupedIncomes[i] = _arrayIncomes.reduce(
-    //     (sum, record) =>
-    //       record.date !== _dates[i] ? sum : sum + record.amount,
-    //     0
-    //   );
-    // }
     var acumulator = 0;
     for (let i = 0; i < formatedDates.length; i++) {
       groupedTransactions[i] = transactionsFormated.reduce(
@@ -114,6 +101,20 @@ export class TransactionsService {
         acumulator
       );
     }
-    this.lineChartData[0].data = groupedTransactions;
+    return groupedTransactions;
+  }
+
+  getBalance(formatedDates, acumulatedByDate) {
+    let currentDate = new Date();
+    let amountAcumulated = -1;
+    for (let i = 0; i < acumulatedByDate.length; i++) {
+      debugger;
+      let formatedDate = new Date(formatedDates[i]);
+      if (currentDate.getTime() > formatedDate.getTime()) {
+        amountAcumulated = acumulatedByDate[i];
+        debugger;
+      }
+    }
+    return amountAcumulated;
   }
 }

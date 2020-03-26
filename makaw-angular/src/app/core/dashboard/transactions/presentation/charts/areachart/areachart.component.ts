@@ -2,6 +2,7 @@ import { Component, OnInit, Input } from "@angular/core";
 import { Observable } from "rxjs";
 import { log } from "util";
 import { DateManagerService } from "src/app/shared/services/date-manager/date-manager.service";
+import { TransactionsService } from "../../../core/functions/transactions.service";
 
 @Component({
   selector: "app-areachart",
@@ -50,10 +51,11 @@ export class AreachartComponent implements OnInit {
   public lineChartType = "line";
   public lineChartPlugins = [];
   public chartReady: boolean = false;
-  private datesFormater = date => new Date(date);
-  private sorter = _array => _array.sort();
 
-  constructor(private dateManagerService: DateManagerService) {}
+  constructor(
+    private dateManagerService: DateManagerService,
+    private transactionService: TransactionsService
+  ) {}
 
   ngOnInit() {
     console.log("pieChart");
@@ -76,81 +78,24 @@ export class AreachartComponent implements OnInit {
     this.paintGraph(this.dateManagerService.datesFormaterByDay);
   }
 
-  paintGraph(callback) {
-    let datesMaped = this.transactions.map(transaction => transaction.date);
-    let sortedDates = this.sorter(datesMaped);
-    let formatedDates = sortedDates.map(date => this.datesFormater(date));
-
-    let selectedFormatDates = formatedDates.map(callback);
-
-    this.dates = selectedFormatDates.filter(
-      (v, i) => selectedFormatDates.indexOf(v) === i
+  paintGraph(dateFormater) {
+    this.dates = this.transactionService.groupAndFormatByDates(
+      dateFormater,
+      this.transactions
     );
-    let _dates = this.dates;
-
-    let groupedExpenses: any[] = [];
-    let groupedIncomes: any[] = [];
-    let groupedTransactions: any[] = [];
-
-    //Dates formated
-    const stringToDate = (transaction, subCallback) => {
-      let newTransaction = {
-        ...transaction,
-        date: subCallback(transaction.date)
-      };
-
-      return newTransaction;
-    };
-    let transactionsFormated = this.transactions.map(transaction =>
-      stringToDate(transaction, callback)
+    let transactionsFormated = this.transactionService.transactionsDateFormater(
+      dateFormater,
+      this.transactions
     );
-    let _arrayExpenses = transactionsFormated.filter(
-      transaction => transaction.type == "Expense"
-    );
-    let _arrayIncomes = transactionsFormated.filter(
-      transaction => transaction.type == "Income"
+    this.lineChartData[0].data = this.transactionService.calculateAcumulatedByDates(
+      this.dates,
+      transactionsFormated
     );
 
-    for (let i = 0; i < this.dates.length; i++) {
-      groupedExpenses[i] = _arrayExpenses.reduce(
-        (sum, record) =>
-          record.date !== _dates[i] ? sum : sum + record.amount,
-        0
-      );
-    }
-
-    for (let i = 0; i < this.dates.length; i++) {
-      groupedIncomes[i] = _arrayIncomes.reduce(
-        (sum, record) =>
-          record.date !== _dates[i] ? sum : sum + record.amount,
-        0
-      );
-    }
-    var acumulator = 0;
-    for (let i = 0; i < this.dates.length; i++) {
-      groupedTransactions[i] = transactionsFormated.reduce(
-        (sum, record) => {
-          if (record.date == _dates[i]) {
-            acumulator = sum + record.amount;
-            return acumulator;
-          } else return sum;
-        },
-
-        acumulator
-      );
-    }
-    this.lineChartData[0].data = groupedTransactions;
-
-    /* CURRENT STATS */
-
-    let currentDate = new Date();
-    this.currentFormatedDate = callback(currentDate);
-
-    for (let i = 0; i < groupedTransactions.length; i++) {
-      if (currentDate.getTime() > formatedDates[i].getTime()) {
-        this.currentAmount = groupedTransactions[i];
-      }
-    }
+    this.currentAmount = this.transactionService.getBalance(
+      this.transactionService.groupByDates(this.transactions),
+      this.lineChartData[0].data
+    );
 
     this.chartReady = true;
   }
