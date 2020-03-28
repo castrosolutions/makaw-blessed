@@ -1,0 +1,77 @@
+import { Component, OnInit, Input } from "@angular/core";
+import { Observable } from "rxjs";
+import { DateManagerService } from "src/app/shared/services/date-manager/date-manager.service";
+import { TransactionsService } from "../../../../core/functions/transactions.service";
+
+@Component({
+  selector: "app-barchart",
+  templateUrl: "./barchart.component.html",
+  styleUrls: ["./barchart.component.scss"]
+})
+export class BarchartComponent implements OnInit {
+  @Input() transaction$: Observable<any[]>;
+  public transactions;
+
+  private dates: any[];
+  public amounts = [
+    { data: [], label: "Expenses" },
+    { data: [], label: "Incomes" }
+  ];
+  public chartReady: boolean = false;
+  public barChartOptions = {
+    scaleShowVerticalLines: false,
+    responsive: true
+  };
+
+  public barChartType = "bar";
+  public barChartLegend = true;
+
+  constructor(
+    private dateManagerService: DateManagerService,
+    private transactionService: TransactionsService
+  ) {}
+
+  ngOnInit() {
+    console.log("BarChart");
+
+    this.transaction$.subscribe(transactions => {
+      console.log(transactions);
+      this.transactions = transactions;
+      this.paintByDay();
+    });
+  }
+
+  paintByYear() {
+    this.paintGraph(this.dateManagerService.datesFormaterByYear);
+  }
+  paintByMonth() {
+    this.paintGraph(this.dateManagerService.datesFomraterByMonth);
+  }
+  paintByDay() {
+    this.paintGraph(this.dateManagerService.datesFormaterByDay);
+  }
+
+  paintGraph(dateFormater) {
+    this.dates = this.transactionService.groupAndFormatByDates(
+      dateFormater,
+      this.transactions
+    );
+
+    let transactionsFormated = this.transactionService.transactionsDateFormater(
+      dateFormater,
+      this.transactions
+    );
+
+    this.amounts[0].data = this.transactionService.calculateExpensesGroupedByDates(
+      this.dates,
+      transactionsFormated
+    );
+
+    this.amounts[1].data = this.transactionService.calculateIncomesGroupedByDates(
+      this.dates,
+      transactionsFormated
+    );
+
+    this.chartReady = true;
+  }
+}

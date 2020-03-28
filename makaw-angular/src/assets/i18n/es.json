@@ -61,7 +61,8 @@
   },
 
   "charts": {
-    "lineChart": "Gráfico lineal"
+    "lineChart": "Gráfico lineal",
+    "barChart": "Gráfico de barras"
   },
 
   "view": "Vista",

@@ -104,15 +104,38 @@ export class TransactionsService {
     return groupedTransactions;
   }
 
+  calculateExpensesGroupedByDates(formatedDates, transactionsFormated) {
+    let _arrayExpenses = transactionsFormated.filter(
+      transaction => transaction.amount < 0
+    );
+    return this.calculateAcumulatedByDates2(formatedDates, _arrayExpenses);
+  }
+
+  calculateIncomesGroupedByDates(formatedDates, transactionsFormated) {
+    let _arrayIncomes = transactionsFormated.filter(
+      transaction => transaction.amount > 0
+    );
+    return this.calculateAcumulatedByDates2(formatedDates, _arrayIncomes);
+  }
+
+  calculateAcumulatedByDates2(formatedDates, groupedTransactions) {
+    let ngTransactions = [];
+    let _dates = formatedDates;
+    for (let i = 0; i < formatedDates.length; i++) {
+      ngTransactions[i] = groupedTransactions.reduce(function(sum, record) {
+        return record.date !== _dates[i] ? sum : sum + record.amount;
+      }, 0);
+    }
+    return ngTransactions;
+  }
+
   getBalance(formatedDates, acumulatedByDate) {
     let currentDate = new Date();
     let amountAcumulated = -1;
     for (let i = 0; i < acumulatedByDate.length; i++) {
-      debugger;
       let formatedDate = new Date(formatedDates[i]);
       if (currentDate.getTime() > formatedDate.getTime()) {
         amountAcumulated = acumulatedByDate[i];
-        debugger;
       }
     }
     return amountAcumulated;

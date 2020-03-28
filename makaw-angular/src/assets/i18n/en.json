@@ -61,7 +61,8 @@
   },
 
   "charts": {
-    "lineChart": "Line chart"
+    "lineChart": "Line chart",
+    "barChart": "Bar Chart"
   },
 
   "view": "View",
