@@ -118,6 +118,22 @@ export class TransactionsService {
     return this.calculateAcumulatedByDates2(formatedDates, _arrayIncomes);
   }
 
+  getIncomes(transactions) {
+    return transactions.filter(transaction => transaction.amount > 0);
+  }
+
+  getExpenses(transactions) {
+    return transactions.filter(transaction => transaction.amount < 0);
+  }
+
+  getAllCategories(transactions) {
+    let allPieChartLabels = transactions.map(
+      transaction => transaction.category
+    );
+    return allPieChartLabels.filter(
+      (v, i) => allPieChartLabels.indexOf(v) === i
+    );
+  }
   calculateAcumulatedByDates2(formatedDates, groupedTransactions) {
     let ngTransactions = [];
     let _dates = formatedDates;

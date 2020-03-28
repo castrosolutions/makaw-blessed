@@ -57,15 +57,24 @@ export class PiechartComponent implements OnInit {
       this.paintBoth();
     });
   }
-  /* Painting methods */
+  /* Types */
 
   paintIncomes() {
-    this.transactionService.this.updateStates("Incomes");
+    this.updateStates("Incomes");
+    let _arrayIncomes = this.transactionService.getIncomes(this.transactions);
     this.paintGraph(this.currentDateFilter, _arrayIncomes);
   }
 
-  paintByMonth() {
-    this.paintGraph(this.dateManagerService.datesFomraterByMonth);
+  paintExpenses() {
+    this.updateStates("Expenses");
+    let _arrayExpenses = this.transactionService.getExpenses(this.transactions);
+    this.paintGraph(this.currentDateFilter, _arrayExpenses);
+  }
+
+  paintBoth() {
+    debugger;
+    this.updateStates("Both");
+    this.paintGraph(this.currentDateFilter, this.transactions);
   }
 
   updateStates(state) {
@@ -94,5 +103,94 @@ export class PiechartComponent implements OnInit {
     }
   }
 
-  paintGraph(paint) {}
+  changeTypeBasedOnTheState() {
+    if (this.incomeState) this.paintIncomes();
+    if (this.expenseState) this.paintExpenses();
+    if (this.bothState) this.paintBoth();
+  }
+
+  /* Dates */
+
+  paintTotal() {
+    this.currentDateFilter = false;
+    this.changeTypeBasedOnTheState();
+  }
+
+  paintByMonth() {
+    this.currentDateFilter = true;
+    this.changeTypeBasedOnTheState();
+  }
+
+  paintGraph(paintByMonth, transactions) {
+    debugger;
+    this.pieChartLabels = this.transactionService.getAllCategories(
+      transactions
+    );
+    debugger;
+    if (paintByMonth) {
+      this.monthlyPieLabels(transactions);
+      this.monthAccounts(transactions);
+      debugger;
+    } else {
+      this.simpleAccounts(transactions);
+      debugger;
+    }
+  }
+
+  simpleAccounts(arrayFiltered) {
+    let pieChartData: any[] = [];
+
+    for (let i = 0; i < this.pieChartLabels.length; i++) {
+      let activityAmount = 0;
+      for (let j = 0; j < arrayFiltered.length; j++) {
+        if (this.pieChartLabels[i] === arrayFiltered[j].category) {
+          activityAmount += arrayFiltered[j].amount;
+          pieChartData[i] = activityAmount;
+        }
+      }
+    }
+    debugger;
+    this.pieChartData = pieChartData;
+    debugger;
+  }
+
+  monthAccounts(arrayFiltered) {
+    let pieChartData: any[] = [];
+    let currentMonth = new Date().getMonth() + 1;
+
+    for (let i = 0; i < this.pieChartLabels.length; i++) {
+      let activityAmount = 0;
+      for (let j = 0; j < arrayFiltered.length; j++) {
+        let monthRecorded = new Date(arrayFiltered[j].date).getMonth() + 1;
+        if (
+          monthRecorded == currentMonth &&
+          this.pieChartLabels[i] === arrayFiltered[j].category
+        ) {
+          activityAmount += arrayFiltered[j].amount;
+          pieChartData[i] = activityAmount;
+        } else {
+          pieChartData[i] = activityAmount;
+        }
+      }
+    }
+    this.pieChartData = pieChartData;
+  }
+
+  monthlyPieLabels(arrayFiltered) {
+    let pieChartLabels: any[] = [];
+    let currentMonth = new Date().getMonth() + 1;
+    for (let i = 0; i < arrayFiltered.length; i++) {
+      let monthRecorded = new Date(arrayFiltered[i].date).getMonth() + 1;
+      for (let j = 0; j < this.pieChartLabels.length; j++) {
+        if (
+          monthRecorded === currentMonth &&
+          !pieChartLabels.includes(arrayFiltered[i].category)
+        ) {
+          pieChartLabels.push(arrayFiltered[i].category);
+        }
+      }
+    }
+
+    this.pieChartLabels = pieChartLabels;
+  }
 }

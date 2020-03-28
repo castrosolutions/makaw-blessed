@@ -1,4 +1,4 @@
-<div *ngIf="chartReady">
+<div>
   <mat-card class="mat-elevation-z8 marto10 marbo10">
     <div>
       <i class="fas fa-chart-pie"> </i>
@@ -21,10 +21,8 @@
       <button mat-button [matMenuTriggerFor]="viewDates">
         {{ "view" | translate }}
       </button>
-    </mat-card-actions>
-    <mat-card-actions>
       <button mat-button [matMenuTriggerFor]="viewType">
-        {{ "transactions.type" | translate }}
+        {{ "transactions.Type" | translate }}
       </button>
     </mat-card-actions>
   </mat-card>
