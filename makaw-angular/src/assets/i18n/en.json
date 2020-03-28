@@ -58,7 +58,9 @@
     "currentBalance": "Current balance",
     "groupByMonth": "Group by month",
     "groupByDay": "Group by day",
-    "groupByYear": "Group by year"
+    "groupByYear": "Group by year",
+    "allFromBegin": "All  (from the beginning)",
+    "currentMonth": "Mes actual"
   },
 
   "charts": {
