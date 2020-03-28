@@ -27,6 +27,7 @@ import { TransactionDeleteModalComponent } from "./dashboard/transactions/presen
 import { ChartsComponent } from "./dashboard/transactions/presentation/charts/charts.component";
 import { AreachartComponent } from "./dashboard/transactions/presentation/charts/areachart/areachart.component";
 import { BarchartComponent } from "./dashboard/transactions/presentation/charts/barchart/barchart.component";
+import { PiechartComponent } from './dashboard/transactions/presentation/charts/piechart/piechart.component';
 
 //Services
 
@@ -45,7 +46,8 @@ import { BarchartComponent } from "./dashboard/transactions/presentation/charts/
     TransactionDeleteModalComponent,
     ChartsComponent,
     AreachartComponent,
-    BarchartComponent
+    BarchartComponent,
+    PiechartComponent
   ],
   imports: [
     CommonModule,

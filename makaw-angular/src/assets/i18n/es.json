@@ -54,15 +54,19 @@
     "Type": "Tipo",
     "Income": "Ingreso",
     "Expense": "Gasto",
+    "both": "Ambos (Gastos e ingresos)",
     "currentBalance": "Balance actual",
     "groupByMonth": "Agrupar por mes",
     "groupByDay": "Agrupar por dia",
-    "groupByYear": "Agrupar por año"
+    "groupByYear": "Agrupar por año",
+    "allFromBegin": "Todas desde el inicio",
+    "currentMonth": "Mes actual"
   },
 
   "charts": {
     "lineChart": "Gráfico lineal",
-    "barChart": "Gráfico de barras"
+    "barChart": "Gráfico de barras",
+    "pieChart": "Gráfico circular"
   },
 
   "view": "Vista",

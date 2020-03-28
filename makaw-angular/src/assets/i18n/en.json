@@ -54,6 +54,7 @@
     "Type": "Type",
     "Income": "Income",
     "Expense": "Expense",
+    "both": "Both",
     "currentBalance": "Current balance",
     "groupByMonth": "Group by month",
     "groupByDay": "Group by day",
@@ -62,7 +63,8 @@
 
   "charts": {
     "lineChart": "Line chart",
-    "barChart": "Bar Chart"
+    "barChart": "Bar Chart",
+    "pieChart": "Pie Chart"
   },
 
   "view": "View",
