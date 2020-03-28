@@ -1,7 +1,7 @@
 import { Component, OnInit, Input } from "@angular/core";
 import { Observable } from "rxjs";
 import { DateManagerService } from "src/app/shared/services/date-manager/date-manager.service";
-import { TransactionsService } from "../../../../core/functions/transactions.service";
+import { TransactionsService } from "../../../core/functions/transactions.service";
 
 @Component({
   selector: "app-barchart",
