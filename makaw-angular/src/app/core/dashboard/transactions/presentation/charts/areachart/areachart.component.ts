@@ -51,6 +51,11 @@ export class AreachartComponent implements OnInit {
   public lineChartType = "line";
   public lineChartPlugins = [];
   public chartReady: boolean = false;
+  public title = {
+    color: "#0000ff",
+    rightSection: "charts.lineChart",
+    leftSection: "transactions.currentBalance"
+  };
 
   constructor(
     private dateManagerService: DateManagerService,
@@ -59,6 +64,7 @@ export class AreachartComponent implements OnInit {
 
   ngOnInit() {
     console.log("pieChart");
+    console.log(this.title);
 
     this.transaction$.subscribe(transactions => {
       console.log(`PieChart! ${transactions}`);

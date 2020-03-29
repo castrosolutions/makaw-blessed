@@ -1,0 +1,14 @@
+<div class="cardComponent mat-elevation-z8 ">
+  <div class="header" [style.background-color]="color">
+    <span>{{ title.leftSection | translate }} </span>
+    <div *ngIf="title.rightSection" class="float-right">
+      <span>{{ title.rightSection | translate }}</span>
+    </div>
+  </div>
+  <div class="content">
+    content
+  </div>
+  <div class="footer">
+    footer
+  </div>
+</div>
