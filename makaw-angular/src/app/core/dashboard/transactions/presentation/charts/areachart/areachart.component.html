@@ -1,41 +1,44 @@
 <div *ngIf="chartReady">
-  <makaw-card [title]="title"> </makaw-card>
-  <mat-card class="mat-elevation-z8 marto10 marbo10">
-    <div>
+  <mat-card class="mat-elevation-z8 marto10 marbo10 reset-padding">
+    <div class="header-card main-gradient">
       <i class="fas fa-chart-line "> </i>
-      <small> {{ "charts.lineChart" | translate }}</small>
+      <span> {{ "charts.lineChart" | translate }}</span>
 
       <div class="float-right">
-        <small>
+        <span>
           {{ "transactions.currentBalance" | translate }}
-          <span>{{ currentAmount | number: "1.2-2" }}</span></small
+          <span>{{ currentAmount | number: "1.2-2" }}</span></span
         >
       </div>
     </div>
-
-    <mat-card-content>
-      <ng-container>
-        <canvas
-          baseChart
-          width="100%"
-          height="29wh"
-          [datasets]="lineChartData"
-          [labels]="dates"
-          [options]="lineChartOptions"
-          [colors]="lineChartColors"
-          [legend]="lineChartLegend"
-          [chartType]="lineChartType"
-          [plugins]="lineChartPlugins"
-        >
-          ></canvas
-        >
-      </ng-container>
-    </mat-card-content>
-    <mat-card-actions>
-      <button mat-button [matMenuTriggerFor]="view">
-        {{ "view" | translate }}
-      </button>
-    </mat-card-actions>
+    <div class="content-card">
+      <mat-card-content>
+        <ng-container>
+          <canvas
+            baseChart
+            width="100%"
+            height="29wh"
+            [datasets]="lineChartData"
+            [labels]="dates"
+            [options]="lineChartOptions"
+            [colors]="lineChartColors"
+            [legend]="lineChartLegend"
+            [chartType]="lineChartType"
+            [plugins]="lineChartPlugins"
+          >
+            ></canvas
+          >
+        </ng-container>
+      </mat-card-content>
+    </div>
+    <div class="footer-card main-gradient">
+      <mat-card-actions>
+        <a [matMenuTriggerFor]="view" class="btn btn-component">
+          {{ "view" | translate }}
+          <i class="fas fa-caret-down"></i>
+        </a>
+      </mat-card-actions>
+    </div>
   </mat-card>
 </div>
 

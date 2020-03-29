@@ -77,6 +77,21 @@ $color-error: #e41212;
   background-image: $main-theme;
 }
 
+.green-gradient:hover,
+.green-gradient {
+  background-image: $green-color;
+}
+
+.purple-gradient:hover,
+.purple-gradient {
+  background-image: $purple-color;
+}
+
+.blue-gradient:hover,
+.blue-gradient {
+  background-image: $blue-color;
+}
+
 @keyframes moveInLeft {
   0% {
     opacity: 0;
