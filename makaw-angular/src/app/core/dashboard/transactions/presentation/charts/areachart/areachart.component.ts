@@ -63,11 +63,10 @@ export class AreachartComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    console.log("pieChart");
-    console.log(this.title);
+    console.log("AreChart");
 
     this.transaction$.subscribe(transactions => {
-      console.log(`PieChart! ${transactions}`);
+      console.log(`AreaChart! ${transactions}`);
       this.transactions = transactions;
       this.paintByDay();
     });
