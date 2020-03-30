@@ -2,7 +2,7 @@
   <mat-card class="mat-elevation-z8 marto10 marbo10 reset-padding">
     <div class="header-card main-gradient">
       <i class="fas fa-chart-line "> </i>
-      <span> {{ "charts.lineChart" | translate }}</span>
+      <span class="mat-body-strong"> {{ "charts.lineChart" | translate }}</span>
 
       <div class="float-right">
         <span>
@@ -33,7 +33,7 @@
     </div>
     <div class="footer-card main-gradient">
       <mat-card-actions>
-        <a [matMenuTriggerFor]="view" class="btn btn-component">
+        <a [matMenuTriggerFor]="view" class="btn-small btn-component">
           {{ "view" | translate }}
           <i class="fas fa-caret-down"></i>
         </a>
