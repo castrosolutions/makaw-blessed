@@ -118,6 +118,23 @@ export class TransactionsService {
     return this.calculateAcumulatedByDates2(formatedDates, _arrayIncomes);
   }
 
+  getIncomes(transactions) {
+    return transactions.filter(transaction => transaction.amount > 0);
+  }
+
+  getExpenses(transactions) {
+    return transactions.filter(transaction => transaction.amount < 0);
+  }
+
+  getAllCategories(transactions) {
+    let allPieChartLabels = transactions.map(
+      transaction => transaction.category
+    );
+    return allPieChartLabels.filter(
+      (v, i) => allPieChartLabels.indexOf(v) === i
+    );
+  }
+
   calculateAcumulatedByDates2(formatedDates, groupedTransactions) {
     let ngTransactions = [];
     let _dates = formatedDates;
@@ -127,6 +144,60 @@ export class TransactionsService {
       }, 0);
     }
     return ngTransactions;
+  }
+
+  calculateAcumulatedByCategoires(categories, transactions) {
+    let amountAcomulated: any[] = [];
+
+    for (let i = 0; i < categories.length; i++) {
+      let activityAmount = 0;
+      for (let j = 0; j < transactions.length; j++) {
+        if (categories[i] === transactions[j].category) {
+          activityAmount += transactions[j].amount;
+          amountAcomulated[i] = activityAmount;
+        }
+      }
+    }
+    return amountAcomulated;
+  }
+
+  getCategoriesOfThisMonth(categories, transactions) {
+    let pieChartLabels: any[] = [];
+    let currentMonth = new Date().getMonth() + 1;
+    for (let i = 0; i < transactions.length; i++) {
+      let monthRecorded = new Date(transactions[i].date).getMonth() + 1;
+      for (let j = 0; j < categories.length; j++) {
+        if (
+          monthRecorded === currentMonth &&
+          !pieChartLabels.includes(transactions[i].category)
+        ) {
+          pieChartLabels.push(transactions[i].category);
+        }
+      }
+    }
+    return pieChartLabels;
+  }
+
+  calculateAcumulatedByCategoriesOfThisMonth(categories, transactions) {
+    let pieChartData: any[] = [];
+    let currentMonth = new Date().getMonth() + 1;
+
+    for (let i = 0; i < categories.length; i++) {
+      let activityAmount = 0;
+      for (let j = 0; j < transactions.length; j++) {
+        let monthRecorded = new Date(transactions[j].date).getMonth() + 1;
+        if (
+          monthRecorded == currentMonth &&
+          categories[i] === transactions[j].category
+        ) {
+          activityAmount += transactions[j].amount;
+          pieChartData[i] = activityAmount;
+        } else {
+          pieChartData[i] = activityAmount;
+        }
+      }
+    }
+    return pieChartData;
   }
 
   getBalance(formatedDates, acumulatedByDate) {
