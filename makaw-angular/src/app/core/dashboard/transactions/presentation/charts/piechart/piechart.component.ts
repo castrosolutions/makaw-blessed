@@ -68,7 +68,6 @@ export class PiechartComponent implements OnInit {
   }
 
   paintBoth() {
-    debugger;
     this.updateStates("Both");
     this.paintGraph(this.currentMonthView, this.transactions);
   }

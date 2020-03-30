@@ -35,7 +35,6 @@ export class TransactionsFacade {
   // 1. update UI state
   // 2. call API
   addTransaction(transaction: Transaction) {
-    debugger;
     this.transactionsState.addTransaction(transaction);
 
     this.transactionsAPI.addTransaction(transaction).then(

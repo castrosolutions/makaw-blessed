@@ -33,7 +33,11 @@
     </div>
     <div class="footer-card main-gradient">
       <mat-card-actions>
-        <a [matMenuTriggerFor]="view" class="btn-small btn-component">
+        <a
+          mat-button
+          [matMenuTriggerFor]="view"
+          class="btn-small btn-component"
+        >
           {{ "view" | translate }}
           <i class="fas fa-caret-down"></i>
         </a>
