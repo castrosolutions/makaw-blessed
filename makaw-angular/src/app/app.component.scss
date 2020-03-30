@@ -78,10 +78,9 @@ $color-error: #e41212;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* x,y,blur */
 }
 
-.btn-small:active,
-.btn-small:focus {
+.btn-small:active {
   transform: translateY(-1px);
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2); /* x,y,blur */
+  box-shadow: 0 5px 10px rgb(98, 0, 255, 0.2); /* x,y,blur */
   outline: none;
 }
 
