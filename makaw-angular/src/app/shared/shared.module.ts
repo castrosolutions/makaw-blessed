@@ -29,15 +29,9 @@ import { DialogBoxComponent } from "./components/dialog-box/dialog-box.component
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NavbartopComponent } from "./components/navbartop/navbartop.component";
 import { NavbarComponent } from "./components/navbar/navbar.component";
-import { CardComponent } from "./components/card/card.component";
 
 @NgModule({
-  declarations: [
-    TableComponent,
-    DialogBoxComponent,
-    NavbartopComponent,
-    CardComponent
-  ],
+  declarations: [TableComponent, DialogBoxComponent, NavbartopComponent],
   imports: [
     CommonModule,
     MatTableModule,
@@ -98,8 +92,7 @@ import { CardComponent } from "./components/card/card.component";
     MatToolbarModule,
     MatListModule,
     MatCardModule,
-    NavbartopComponent,
-    CardComponent
+    NavbartopComponent
   ]
 })
 export class SharedModule {}
