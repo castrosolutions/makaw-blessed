@@ -1,113 +1,83 @@
-<div mat-dialog-content>
-  <div class="bootstrap-wrapper">
-    <div class="container">
-      <p class="mat-h1">
-        {{ msg | translate }}
-      </p>
-      <div *ngIf="emptyValues" class="mat-title error">
-        {{ emptyMgs | translate }}
+<form [formGroup]="entryForm" (ngSubmit)="onSubmit()">
+  <div mat-dialog-content>
+    <div class="bootstrap-wrapper">
+      <div class="container">
+        <p class="mat-h1">
+          {{ msg | translate }}
+        </p>
+        <div *ngIf="emptyValues" class="mat-title error">
+          {{ emptyMgs | translate }}
+        </div>
+        <div *ngIf="invalidDate" class="mat-title error">
+          {{ invalidDateMgs | translate }}
+        </div>
+        <div class="my-entry-container">
+          <mat-button-toggle-group
+            #group="matButtonToggleGroup"
+            class="toggle-button-style"
+            formControlName="type"
+          >
+            <mat-button-toggle value="Income" class="main-color-radio">
+              {{ "transactions.Income" | translate }}
+            </mat-button-toggle>
+            <mat-button-toggle value="Expense" class="main-color-radio">
+              {{ "transactions.Expense" | translate }}
+            </mat-button-toggle>
+          </mat-button-toggle-group>
+
+          <mat-form-field appearance="outline" class="marto20">
+            <mat-label>{{ dscMgs | translate }}</mat-label>
+            <input matInput formControlName="description" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ ctgMgs | translate }}</mat-label>
+            <input matInput formControlName="category" />
+          </mat-form-field>
+
+          <!-- AMOUNT -->
+          <mat-form-field appearance="outline">
+            <mat-label>{{ amntMgs | translate }}</mat-label>
+            <input
+              matInput
+              placeholder="{{ amntPholder }}"
+              type="number"
+              formControlName="amount"
+            />
+            <span matSuffix>€&nbsp;</span>
+          </mat-form-field>
+
+          <!-- DATE -->
+          <mat-form-field appearance="outline">
+            <input matInput [matDatepicker]="picker" formControlName="date" />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <!-- </mat-card> -->
       </div>
-      <div *ngIf="invalidDate" class="mat-title error">
-        {{ invalidDateMgs | translate }}
-      </div>
-
-      <!-- BODY -->
-
-      <!-- TRANSACTION TYPE -->
-
-      <div class="my-entry-container">
-        <!-- <mat-chip-list class="marbo20 mat-body" style="margin: auto">
-          <div class="marbo20" aria-label="Fish selection">
-            <mat-chip color="primary" selected style="padding: 0 10px">{{
-              "transactions.Income" | translate
-            }}</mat-chip>
-            <mat-chip color="accent" selected>{{
-              "transactions.Expense" | translate
-            }}</mat-chip>
-          </div>
-        </mat-chip-list> -->
-        <mat-button-toggle-group
-          #group="matButtonToggleGroup"
-          class="toggle-button-style"
-          [(ngModel)]="transactionType"
-        >
-          <mat-button-toggle value="Income" class="main-color-radio">
-            {{ "transactions.Income" | translate }}
-          </mat-button-toggle>
-          <mat-button-toggle value="Expense" class="main-color-radio">
-            {{ "transactions.Expense" | translate }}
-          </mat-button-toggle>
-        </mat-button-toggle-group>
-
-        <!-- DESCRIPTION -->
-        <mat-form-field appearance="outline" class="marto20">
-          <mat-label>{{ dscMgs | translate }}</mat-label>
-          <input
-            matInput
-            placeholder="{{ dscPholder | translate }}"
-            [(ngModel)]="transaction.description"
-          />
-        </mat-form-field>
-
-        <!-- CATEGORY -->
-        <mat-form-field appearance="outline">
-          <mat-label>{{ ctgMgs | translate }}</mat-label>
-          <input
-            placeholder="{{ ctgPholder | translate }}"
-            matInput
-            [(ngModel)]="transaction.category"
-          />
-        </mat-form-field>
-
-        <!-- AMOUNT -->
-        <mat-form-field appearance="outline">
-          <mat-label>{{ amntMgs | translate }}</mat-label>
-          <input
-            matInput
-            placeholder="{{ amntPholder }}"
-            type="number"
-            [(ngModel)]="transaction.amount"
-          />
-          <span matSuffix>€&nbsp;</span>
-        </mat-form-field>
-
-        <!-- DATE -->
-        <mat-form-field appearance="outline">
-          <input
-            matInput
-            [matDatepicker]="picker"
-            placeholder="{{ transaction.date | date: 'shortDate' }} mm/dd/yyyy"
-            [(ngModel)]="transaction.date"
-          />
-          <mat-datepicker-toggle
-            matSuffix
-            [for]="picker"
-          ></mat-datepicker-toggle>
-          <mat-datepicker #picker></mat-datepicker>
-        </mat-form-field>
-
-        <!-- <mat-chip-list style="margin: auto">
-          <div class="marbo20 mat-body">
-            <mat-chip color="primary" selected>{{
-              "Punctual" | translate
-            }}</mat-chip>
-            <mat-chip class="main-gradient-color " selected>{{
-              "Monthly" | translate
-            }}</mat-chip>
-            <mat-chip color="primary">{{ "Annual" | translate }}</mat-chip>
-          </div>
-        </mat-chip-list> -->
-      </div>
-
-      <!-- </mat-card> -->
     </div>
   </div>
-</div>
-<div mat-dialog-actions>
-  <button mat-button (click)="closeDialog()" mat-raised-button color="accent">
-    {{ "Cancel" | translate }}
-  </button>
-  <button mat-button (click)="doAction()" mat-raised-button color="primary">
-    {{ action | translate }}
-  </button>
-</div>
+  <div mat-dialog-actions>
+    <button mat-button (click)="closeDialog()" mat-raised-button color="accent">
+      {{ "Cancel" | translate }}
+    </button>
+
+    <button
+      type="submit"
+      [disabled]="!entryForm.valid"
+      [ngClass]="
+        !entryForm.valid
+          ? 'btn-disabled disabled-gradient'
+          : 'btn btn-component let-spacing-1 main-gradient submit-btn'
+      "
+      class="submit-btn"
+    >
+      {{ action | translate }}
+    </button>
+  </div>
+</form>

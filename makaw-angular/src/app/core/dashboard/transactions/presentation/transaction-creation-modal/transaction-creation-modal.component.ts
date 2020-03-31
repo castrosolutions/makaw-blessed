@@ -1,5 +1,11 @@
 import { Component, OnInit, Optional, Inject } from "@angular/core";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
+import {
+  FormBuilder,
+  FormGroup,
+  FormControl,
+  Validators
+} from "@angular/forms";
 
 @Component({
   selector: "app-transaction-creation-modal",
@@ -7,6 +13,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
   styleUrls: ["./transaction-creation-modal.component.scss"]
 })
 export class TransactionCreationModalComponent {
+  private entryForm: FormGroup;
   // Modal stuff
   public action: string;
   public local_data: any;
@@ -36,8 +43,31 @@ export class TransactionCreationModalComponent {
   constructor(
     public dialogRef: MatDialogRef<TransactionCreationModalComponent>,
     //@Optional() is used to prevent error if no data is passed
-    @Optional() @Inject(MAT_DIALOG_DATA) public data: any
+    @Optional() @Inject(MAT_DIALOG_DATA) public data: any,
+    private formBuilder: FormBuilder
   ) {
+    this.entryForm = formBuilder.group({
+      type: new FormControl(
+        "",
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      ),
+      description: new FormControl(
+        "",
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      ),
+      category: new FormControl(
+        "",
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      ),
+      amount: new FormControl(
+        "",
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      ),
+      date: new FormControl(
+        "",
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      )
+    });
     this.msg = data.msg;
     this.action = data.action;
     if (data.loaded) {
@@ -50,9 +80,13 @@ export class TransactionCreationModalComponent {
         ? (this.transactionType = "Expense")
         : (this.transactionType = "Income");
     }
-    console.log(this.transactionType + "Tupo");
   }
-
+  get f() {
+    return this.entryForm.controls;
+  }
+  public onSubmit() {
+    console.log("nonada");
+  }
   doAction() {
     if (this.validateData())
       this.dialogRef.close({ event: this.action, data: this.transaction });
