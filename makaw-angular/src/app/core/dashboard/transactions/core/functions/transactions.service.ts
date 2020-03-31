@@ -130,9 +130,10 @@ export class TransactionsService {
     let allPieChartLabels = transactions.map(
       transaction => transaction.category
     );
-    return allPieChartLabels.filter(
+    let labels = allPieChartLabels.filter(
       (v, i) => allPieChartLabels.indexOf(v) === i
     );
+    return labels;
   }
 
   calculateAcumulatedByDates2(formatedDates, groupedTransactions) {
