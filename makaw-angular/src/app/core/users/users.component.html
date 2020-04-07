@@ -1,0 +1,27 @@
+<div *ngIf="users$ | async as users">
+  <input
+    class="form-control"
+    type="text"
+    placeholder="Find contact"
+    [(ngModel)]="inputVar"
+  />
+  <div class="cont">
+    <mat-card
+      class="mat-elevation-z8 marto10 marbo10 reset-padding card1"
+      *ngFor="let user of users"
+    >
+      <div class="content-card">
+        <mat-card-content>
+          <ng-container>
+            <div class="card">
+              <b>{{ user.firstName }} {{ user.lastName }}</b>
+              <small class="marginleft10">{{ user.email }}</small>
+            </div>
+            <br />
+          </ng-container>
+        </mat-card-content>
+      </div>
+      <div class="footer-card main-gradient"></div>
+    </mat-card>
+  </div>
+</div>

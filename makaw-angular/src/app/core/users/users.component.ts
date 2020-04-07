@@ -1,0 +1,25 @@
+import { Component, OnInit } from "@angular/core";
+import { UserfirestoreService } from "src/app/auth/fire-store/userfirestore.service";
+import { catchError } from "rxjs/operators";
+import { EMPTY, Subject } from "rxjs";
+
+@Component({
+  selector: "app-users",
+  templateUrl: "./users.component.html",
+  styleUrls: ["./users.component.scss"]
+})
+export class UsersComponent implements OnInit {
+  users$ = this.userFireStoreService.users$.pipe(
+    catchError(err => {
+      this.errorMessageSubject.next(err);
+      return EMPTY;
+    })
+  );
+
+  private errorMessageSubject = new Subject<string>();
+  errorMessage$ = this.errorMessageSubject.asObservable();
+
+  constructor(private userFireStoreService: UserfirestoreService) {}
+
+  ngOnInit() {}
+}

@@ -1,0 +1,11 @@
+@import "../../app.component.scss";
+
+.cont {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.card1 {
+  margin: 1rem;
+  width: 19rem;
+}

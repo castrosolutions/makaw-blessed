@@ -11,7 +11,7 @@ import { HomeComponent } from "./components/home/home.component";
 import { MatCardModule } from "@angular/material/card";
 import { FeedComponent } from "./components/feed/feed.component";
 import { ChatComponent } from "./components/chat/chat.component";
-import { UsersComponent } from "./components/users/users.component";
+import { UsersComponent } from "./users/users.component";
 import { ProfileComponent } from "./components/profile/profile.component";
 import { SettingsComponent } from "./components/settings/settings.component";
 import { SignOutComponent } from "./components/sign-out/sign-out.component";
@@ -27,7 +27,7 @@ import { TransactionDeleteModalComponent } from "./dashboard/transactions/presen
 import { ChartsComponent } from "./dashboard/transactions/presentation/charts/charts.component";
 import { AreachartComponent } from "./dashboard/transactions/presentation/charts/areachart/areachart.component";
 import { BarchartComponent } from "./dashboard/transactions/presentation/charts/barchart/barchart.component";
-import { PiechartComponent } from './dashboard/transactions/presentation/charts/piechart/piechart.component';
+import { PiechartComponent } from "./dashboard/transactions/presentation/charts/piechart/piechart.component";
 
 //Services
 
