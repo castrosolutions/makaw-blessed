@@ -88,6 +88,13 @@ html {
   background-image: linear-gradient(to right, #ff0266, #ff4081);
   color: white;
 }
+.color-white {
+  color: white;
+}
+
+.color-black {
+  color: black;
+}
 
 .mat-radio-button.mat-accent .mat-radio-inner-circle {
   background-color: $color-right !important; /*inner circle color change*/

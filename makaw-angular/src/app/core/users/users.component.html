@@ -7,21 +7,35 @@
   />
   <div class="cont">
     <mat-card
-      class="mat-elevation-z8 marto10 marbo10 reset-padding card1"
+      class="mat-elevation-z8 marto10 marbo10 card1"
       *ngFor="let user of users"
     >
+      <mat-card-header class="header-card">
+        <div
+          mat-card-avatar
+          class="header-image"
+          [ngStyle]="{
+            'background-image':
+              'url(' +
+              'https://material.angular.io/assets/img/examples/shiba1.jpg' +
+              ')'
+          }"
+        ></div>
+        <mat-card-title class="color-black"
+          >{{ user.firstName }} {{ user.lastName }}</mat-card-title
+        >
+        <mat-card-subtitle>{{ user.email }}</mat-card-subtitle>
+      </mat-card-header>
       <div class="content-card">
         <mat-card-content>
           <ng-container>
             <div class="card">
-              <b>{{ user.firstName }} {{ user.lastName }}</b>
-              <small class="marginleft10">{{ user.email }}</small>
+              <small class="marginleft10">{{ user.description }}</small>
             </div>
             <br />
           </ng-container>
         </mat-card-content>
       </div>
-      <div class="footer-card main-gradient"></div>
     </mat-card>
   </div>
 </div>
