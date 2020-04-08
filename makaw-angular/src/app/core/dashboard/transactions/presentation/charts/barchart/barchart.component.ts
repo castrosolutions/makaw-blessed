@@ -2,11 +2,12 @@ import { Component, OnInit, Input } from "@angular/core";
 import { Observable } from "rxjs";
 import { DateManagerService } from "src/app/shared/services/date-manager/date-manager.service";
 import { TransactionsService } from "../../../core/functions/transactions.service";
+import * as AOS from "aos";
 
 @Component({
   selector: "app-barchart",
   templateUrl: "./barchart.component.html",
-  styleUrls: ["./barchart.component.scss"]
+  styleUrls: ["./barchart.component.scss"],
 })
 export class BarchartComponent implements OnInit {
   @Input() transaction$: Observable<any[]>;
@@ -15,12 +16,12 @@ export class BarchartComponent implements OnInit {
   private dates: any[];
   public amounts = [
     { data: [], label: "Expenses" },
-    { data: [], label: "Incomes" }
+    { data: [], label: "Incomes" },
   ];
   public chartReady: boolean = false;
   public barChartOptions = {
     scaleShowVerticalLines: false,
-    responsive: true
+    responsive: true,
   };
 
   public barChartType = "bar";
@@ -34,7 +35,7 @@ export class BarchartComponent implements OnInit {
   ngOnInit() {
     console.log("BarChart");
 
-    this.transaction$.subscribe(transactions => {
+    this.transaction$.subscribe((transactions) => {
       console.log(transactions);
       this.transactions = transactions;
       this.paintByDay();
@@ -71,7 +72,7 @@ export class BarchartComponent implements OnInit {
       this.dates,
       transactionsFormated
     );
-
+    AOS.init();
     this.chartReady = true;
   }
 }

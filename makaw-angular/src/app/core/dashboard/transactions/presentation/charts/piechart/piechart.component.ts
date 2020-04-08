@@ -1,11 +1,12 @@
 import { Component, OnInit, Input } from "@angular/core";
 import { Observable } from "rxjs";
 import { TransactionsService } from "../../../core/functions/transactions.service";
+import * as AOS from "aos";
 
 @Component({
   selector: "app-piechart",
   templateUrl: "./piechart.component.html",
-  styleUrls: ["./piechart.component.scss"]
+  styleUrls: ["./piechart.component.scss"],
 })
 export class PiechartComponent implements OnInit {
   @Input() transaction$: Observable<any[]>;
@@ -19,7 +20,7 @@ export class PiechartComponent implements OnInit {
     "Learning",
     "Party",
     "Car",
-    "Market"
+    "Market",
   ];
   public pieChartData: number[] = [1, 2, 3, 4, 5, 6, 7];
   public pieChartType = "pie";
@@ -34,9 +35,9 @@ export class PiechartComponent implements OnInit {
         "rgba(255,115,0,0.3)",
         "rgba(255,115,0,0.3)",
         "rgba(255,0,255,0.3)",
-        "rgba(100,0,255,0.3)"
-      ]
-    }
+        "rgba(100,0,255,0.3)",
+      ],
+    },
   ];
   private currentMonthView = false;
   private incomeState = false;
@@ -48,11 +49,16 @@ export class PiechartComponent implements OnInit {
   ngOnInit() {
     console.log("PieChart");
 
-    this.transaction$.subscribe(transactions => {
+    this.transaction$.subscribe((transactions) => {
       this.transactions = transactions;
       this.paintBoth();
+      AOS.refresh();
     });
   }
+
+  // ngAfterViewInit() {
+  //   AOS.init();
+  // }
   /* Types */
 
   paintIncomes() {

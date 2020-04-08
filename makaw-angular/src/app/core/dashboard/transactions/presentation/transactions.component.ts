@@ -7,13 +7,15 @@ import { Router } from "@angular/router";
 import { MatDialog } from "@angular/material";
 import { TransactionCreationModalComponent } from "./transaction-creation-modal/transaction-creation-modal.component";
 import { TransactionDeleteModalComponent } from "./transaction-delete-modal/transaction-delete-modal.component";
+import * as AOS from "aos";
 
 @Component({
   selector: "app-transactions",
   templateUrl: "./transactions.component.html",
-  styleUrls: ["./transactions.component.scss"]
+  styleUrls: ["./transactions.component.scss"],
 })
 export class TransactionsComponent implements OnInit {
+  private aos: any;
   public loading: boolean = false;
   public ready: boolean = false;
   public transactionsLoaded = false;
@@ -25,18 +27,18 @@ export class TransactionsComponent implements OnInit {
     {
       name: "date",
       displayName: "Date",
-      type: "date"
+      type: "date",
     },
     {
       name: "description",
       displayName: "Description",
-      type: "string"
+      type: "string",
     },
     {
       name: "amount",
       displayName: "Amount",
-      type: "number"
-    }
+      type: "number",
+    },
   ];
 
   constructor(
@@ -55,13 +57,19 @@ export class TransactionsComponent implements OnInit {
 
     console.log(this.transaction$);
 
-    this.transaction$.subscribe(transactions => {
+    this.transaction$.subscribe((transactions) => {
       this.transactions = transactions;
       console.log("Transactions " + this.transactions.length);
       this.ready = true;
       this.loading = false;
+      AOS.init();
+      // this.ngAfterViewInit();
     });
   }
+
+  // ngAfterViewInit() {
+  //   AOS.init();
+  // }
 
   deleteTransaction(transaction: Transaction) {
     let data = JSON.parse(JSON.stringify(transaction));
@@ -69,9 +77,9 @@ export class TransactionsComponent implements OnInit {
     data.action = "Delete";
     const dialogRef = this.dialog.open(TransactionDeleteModalComponent, {
       width: "500px",
-      data: data
+      data: data,
     });
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result.event == "Delete") {
         console.log(`${result.data}`);
         this.transactionsFacade.deleteTransaction(result.data);
@@ -89,10 +97,10 @@ export class TransactionsComponent implements OnInit {
 
     const dialogRef = this.dialog.open(TransactionCreationModalComponent, {
       width: "500px",
-      data: data
+      data: data,
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result.event == "Edit") {
         console.log(result.data);
 
@@ -107,10 +115,10 @@ export class TransactionsComponent implements OnInit {
     newtransaction.loaded = false;
     const dialogRef = this.dialog.open(TransactionCreationModalComponent, {
       width: "500px",
-      data: newtransaction
+      data: newtransaction,
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result.event == "Create") {
         this.transactionsFacade.addTransaction(result.data);
       }
