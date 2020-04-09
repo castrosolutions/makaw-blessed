@@ -1,9 +1,8 @@
-import { Component, OnInit, Input } from "@angular/core";
+import { Component, OnInit, Input, AfterViewInit } from "@angular/core";
 import { Observable } from "rxjs";
 import { log } from "util";
 import { DateManagerService } from "src/app/shared/services/date-manager/date-manager.service";
 import { TransactionsService } from "../../../core/functions/transactions.service";
-
 @Component({
   selector: "app-areachart",
   templateUrl: "./areachart.component.html",
@@ -64,11 +63,13 @@ export class AreachartComponent implements OnInit {
 
   ngOnInit() {
     console.log("AreChart");
+    console.log(new Date());
 
     this.transaction$.subscribe((transactions) => {
       console.log(`AreaChart! ${transactions}`);
       this.transactions = transactions;
       this.paintByDay();
+      console.log(new Date());
     });
   }
 

@@ -3,17 +3,32 @@ import {
   OnInit,
   Input,
   ChangeDetectorRef,
-  OnDestroy
+  OnDestroy,
+  HostListener,
+  HostBinding,
 } from "@angular/core";
 import { MediaMatcher } from "@angular/cdk/layout";
 import { TranslateService } from "@ngx-translate/core";
 import { AuthenticationService } from "src/app/auth/fire-auth/authentication.service";
 import { Router } from "@angular/router";
+import { fromEvent } from "rxjs";
+import {
+  throttleTime,
+  map,
+  pairwise,
+  distinctUntilChanged,
+  share,
+  filter,
+} from "rxjs/operators";
 
+enum Direction {
+  Up = "Up",
+  Down = "Down",
+}
 @Component({
   selector: "app-navbar",
   templateUrl: "./navbar.component.html",
-  styleUrls: ["./navbar.component.scss"]
+  styleUrls: ["./navbar.component.scss"],
 })
 export class NavbarComponent implements OnInit, OnDestroy {
   @Input() menuItems: any[];
@@ -46,6 +61,34 @@ export class NavbarComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.fillerNav = this.menuItems;
   }
+
+  ngAfterViewInit() {
+    const scroll$ = fromEvent(window, "scroll").pipe(
+      throttleTime(10),
+      map(() => window.pageYOffset),
+      pairwise(),
+      map(([y1, y2]): Direction => (y2 < y1 ? Direction.Up : Direction.Down)),
+      distinctUntilChanged(),
+      share()
+    );
+
+    const scrollUp$ = scroll$.pipe(
+      filter((direction) => direction === Direction.Up)
+    );
+
+    const scrollDown = scroll$.pipe(
+      filter((direction) => direction === Direction.Down)
+    );
+
+    scrollUp$.subscribe(() => console.log("scrolling up"));
+    scrollDown.subscribe(() => console.log("scrolling down"));
+  }
+
+  @HostListener("window:scroll", ["$event"]) onScrollEvent($event) {
+    // console.log($event['Window']);
+    console.log("scrolling1");
+  }
+
   ngOnDestroy(): void {
     this.mobileQuery.removeListener(this._mobileQueryListener);
   }
@@ -57,8 +100,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
   logout() {
     this.authenticationService
       .logOut()
-      .then(data => this.successLogOut(data))
-      .catch(data => this.errorLogOut(data));
+      .then((data) => this.successLogOut(data))
+      .catch((data) => this.errorLogOut(data));
   }
 
   successLogOut(data) {

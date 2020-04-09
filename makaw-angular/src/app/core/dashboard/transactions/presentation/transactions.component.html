@@ -9,12 +9,7 @@
     <div class="col-md-12">
       <app-charts [transaction$]="transaction$"> </app-charts>
 
-      <div
-        data-aos="flip-up"
-        data-aos-once="true"
-        data-aos-duration="800"
-        data-aos-easing="ease-in-out"
-      >
+      <div data-aos="zoom-in">
         <app-table
           [receivedColumns]="tableHeaders3"
           [receivedRows]="transaction$"
@@ -25,14 +20,4 @@
       </div>
     </div>
   </div>
-</div>
-
-<div
-  class="col-md-2"
-  data-aos="flip-up"
-  data-aos-duration="800"
-  data-aos-once="true"
-  data-aos-easing="ease-in-out"
->
-  nunca se deja veeeeeeeeeeeeeeeer
 </div>
