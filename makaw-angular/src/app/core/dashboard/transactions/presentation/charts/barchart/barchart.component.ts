@@ -1,8 +1,14 @@
-import { Component, OnInit, Input } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  Input,
+  AfterViewInit,
+  Inject,
+  HostListener,
+} from "@angular/core";
 import { Observable } from "rxjs";
 import { DateManagerService } from "src/app/shared/services/date-manager/date-manager.service";
 import { TransactionsService } from "../../../core/functions/transactions.service";
-import * as AOS from "aos";
 
 @Component({
   selector: "app-barchart",
@@ -42,6 +48,8 @@ export class BarchartComponent implements OnInit {
     });
   }
 
+  ngAfterViewInit() {}
+
   paintByYear() {
     this.paintGraph(this.dateManagerService.datesFormaterByYear);
   }
@@ -72,7 +80,7 @@ export class BarchartComponent implements OnInit {
       this.dates,
       transactionsFormated
     );
-    AOS.init();
+
     this.chartReady = true;
   }
 }

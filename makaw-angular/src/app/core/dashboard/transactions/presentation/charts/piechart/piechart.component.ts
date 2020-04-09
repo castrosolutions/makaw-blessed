@@ -1,7 +1,6 @@
 import { Component, OnInit, Input } from "@angular/core";
 import { Observable } from "rxjs";
 import { TransactionsService } from "../../../core/functions/transactions.service";
-import * as AOS from "aos";
 
 @Component({
   selector: "app-piechart",
@@ -52,13 +51,10 @@ export class PiechartComponent implements OnInit {
     this.transaction$.subscribe((transactions) => {
       this.transactions = transactions;
       this.paintBoth();
-      AOS.refresh();
     });
   }
 
-  // ngAfterViewInit() {
-  //   AOS.init();
-  // }
+  ngAfterViewInit() {}
   /* Types */
 
   paintIncomes() {

@@ -7,7 +7,6 @@ import { Router } from "@angular/router";
 import { MatDialog } from "@angular/material";
 import { TransactionCreationModalComponent } from "./transaction-creation-modal/transaction-creation-modal.component";
 import { TransactionDeleteModalComponent } from "./transaction-delete-modal/transaction-delete-modal.component";
-import * as AOS from "aos";
 
 @Component({
   selector: "app-transactions",
@@ -15,7 +14,6 @@ import * as AOS from "aos";
   styleUrls: ["./transactions.component.scss"],
 })
 export class TransactionsComponent implements OnInit {
-  private aos: any;
   public loading: boolean = false;
   public ready: boolean = false;
   public transactionsLoaded = false;
@@ -62,14 +60,10 @@ export class TransactionsComponent implements OnInit {
       console.log("Transactions " + this.transactions.length);
       this.ready = true;
       this.loading = false;
-      AOS.init();
-      // this.ngAfterViewInit();
     });
   }
 
-  // ngAfterViewInit() {
-  //   AOS.init();
-  // }
+  ngAfterViewInit() {}
 
   deleteTransaction(transaction: Transaction) {
     let data = JSON.parse(JSON.stringify(transaction));
