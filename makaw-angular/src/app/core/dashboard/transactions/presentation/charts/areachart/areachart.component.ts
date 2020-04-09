@@ -1,13 +1,12 @@
-import { Component, OnInit, Input } from "@angular/core";
+import { Component, OnInit, Input, AfterViewInit } from "@angular/core";
 import { Observable } from "rxjs";
 import { log } from "util";
 import { DateManagerService } from "src/app/shared/services/date-manager/date-manager.service";
 import { TransactionsService } from "../../../core/functions/transactions.service";
-
 @Component({
   selector: "app-areachart",
   templateUrl: "./areachart.component.html",
-  styleUrls: ["./areachart.component.scss"]
+  styleUrls: ["./areachart.component.scss"],
 })
 export class AreachartComponent implements OnInit {
   @Input() transaction$: Observable<any[]>;
@@ -35,17 +34,17 @@ export class AreachartComponent implements OnInit {
           label: {
             enabled: true,
             fontColor: "orange",
-            content: "LineAnno"
-          }
-        }
-      ]
-    }
+            content: "LineAnno",
+          },
+        },
+      ],
+    },
   };
   public lineChartColors = [
     {
       borderColor: "blue",
-      backgroundColor: "rgba(0,0,255,0.3)"
-    }
+      backgroundColor: "rgba(0,0,255,0.3)",
+    },
   ];
   public lineChartLegend = true;
   public lineChartType = "line";
@@ -54,7 +53,7 @@ export class AreachartComponent implements OnInit {
   public title = {
     color: "#0000ff",
     rightSection: "charts.lineChart",
-    leftSection: "transactions.currentBalance"
+    leftSection: "transactions.currentBalance",
   };
 
   constructor(
@@ -64,11 +63,13 @@ export class AreachartComponent implements OnInit {
 
   ngOnInit() {
     console.log("AreChart");
+    console.log(new Date());
 
-    this.transaction$.subscribe(transactions => {
+    this.transaction$.subscribe((transactions) => {
       console.log(`AreaChart! ${transactions}`);
       this.transactions = transactions;
       this.paintByDay();
+      console.log(new Date());
     });
   }
 

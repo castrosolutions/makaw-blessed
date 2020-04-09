@@ -8,14 +8,16 @@
   <div class="row">
     <div class="col-md-12">
       <app-charts [transaction$]="transaction$"> </app-charts>
-      <app-table
-        [receivedColumns]="tableHeaders3"
-        [receivedRows]="transaction$"
-        (deletedRow)="deleteTransaction($event)"
-        (updatedRow)="updateTransaction($event)"
-        (newRow)="createTransaction($event)"
-      ></app-table>
+
+      <div data-aos="zoom-in">
+        <app-table
+          [receivedColumns]="tableHeaders3"
+          [receivedRows]="transaction$"
+          (deletedRow)="deleteTransaction($event)"
+          (updatedRow)="updateTransaction($event)"
+          (newRow)="createTransaction($event)"
+        ></app-table>
+      </div>
     </div>
-    <div class="col-md-2"></div>
   </div>
 </div>

@@ -28,7 +28,7 @@ import { ChartsComponent } from "./dashboard/transactions/presentation/charts/ch
 import { AreachartComponent } from "./dashboard/transactions/presentation/charts/areachart/areachart.component";
 import { BarchartComponent } from "./dashboard/transactions/presentation/charts/barchart/barchart.component";
 import { PiechartComponent } from "./dashboard/transactions/presentation/charts/piechart/piechart.component";
-
+import { AosToken, aos } from "./aos";
 //Services
 
 @NgModule({
@@ -47,7 +47,7 @@ import { PiechartComponent } from "./dashboard/transactions/presentation/charts/
     ChartsComponent,
     AreachartComponent,
     BarchartComponent,
-    PiechartComponent
+    PiechartComponent,
   ],
   imports: [
     CommonModule,
@@ -57,16 +57,17 @@ import { PiechartComponent } from "./dashboard/transactions/presentation/charts/
     NgxLoadingModule.forRoot({}),
     ChartsModule,
     MatCardModule,
-    SharedModule
+    SharedModule,
   ],
   providers: [
     TransactionsJsonServerService,
     TransactionsFacade,
-    TransactionsState
+    TransactionsState,
+    { provide: AosToken, useValue: aos },
   ],
   entryComponents: [
     TransactionCreationModalComponent,
-    TransactionDeleteModalComponent
-  ]
+    TransactionDeleteModalComponent,
+  ],
 })
 export class CoreModule {}
