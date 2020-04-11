@@ -10,7 +10,7 @@ import { HttpClientModule } from "@angular/common/http";
 import { HomeComponent } from "./components/home/home.component";
 import { MatCardModule } from "@angular/material/card";
 import { FeedComponent } from "./components/feed/feed.component";
-import { ChatComponent } from "./components/chat/chat.component";
+
 import { UsersComponent } from "./users/users.component";
 import { ProfileComponent } from "./components/profile/profile.component";
 import { SettingsComponent } from "./components/settings/settings.component";
@@ -29,6 +29,7 @@ import { AreachartComponent } from "./dashboard/transactions/presentation/charts
 import { BarchartComponent } from "./dashboard/transactions/presentation/charts/barchart/barchart.component";
 import { PiechartComponent } from "./dashboard/transactions/presentation/charts/piechart/piechart.component";
 import { AosToken, aos } from "./aos";
+import { ChatComponent } from "./chat/component/chat.component";
 //Services
 
 @NgModule({
