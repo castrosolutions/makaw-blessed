@@ -12,11 +12,16 @@ import { SharedModule } from "../shared/shared.module";
 import { AngularFireAuthModule } from "@angular/fire/auth";
 import { ReactiveFormsModule } from "@angular/forms";
 import { AngularFireDatabaseModule } from "@angular/fire/database";
-import { NotfoundComponent } from './notfound/notfound.component';
-import { NotauthorizedComponent } from './notauthorized/notauthorized.component';
+import { NotfoundComponent } from "./notfound/notfound.component";
+import { NotauthorizedComponent } from "./notauthorized/notauthorized.component";
 
 @NgModule({
-  declarations: [LoginComponent, RegisterComponent, NotfoundComponent, NotauthorizedComponent],
+  declarations: [
+    LoginComponent,
+    RegisterComponent,
+    NotfoundComponent,
+    NotauthorizedComponent,
+  ],
   imports: [
     // Framework
     ReactiveFormsModule,
@@ -30,7 +35,7 @@ import { NotauthorizedComponent } from './notauthorized/notauthorized.component'
     NgxLoadingModule.forRoot({}),
     MatCardModule,
     AngularFireAuthModule,
-    AngularFireDatabaseModule
-  ]
+    AngularFireDatabaseModule,
+  ],
 })
 export class AuthModule {}

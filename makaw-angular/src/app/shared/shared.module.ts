@@ -30,6 +30,7 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NavbartopComponent } from "./components/navbartop/navbartop.component";
 import { NavbarComponent } from "./components/navbar/navbar.component";
 import { SearchPipe } from "./pipes/search";
+import { NotFoundComponent } from "./components/not-found/not-found.component";
 
 @NgModule({
   declarations: [
@@ -37,6 +38,7 @@ import { SearchPipe } from "./pipes/search";
     DialogBoxComponent,
     NavbartopComponent,
     SearchPipe,
+    NotFoundComponent,
   ],
   imports: [
     CommonModule,
@@ -71,6 +73,7 @@ import { SearchPipe } from "./pipes/search";
   ],
   entryComponents: [DialogBoxComponent],
   exports: [
+    NotFoundComponent,
     TableComponent,
     MatFormFieldModule,
     FormsModule,

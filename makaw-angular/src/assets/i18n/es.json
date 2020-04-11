@@ -69,6 +69,10 @@
     "pieChart": "Gráfico circular"
   },
 
+  "users": {
+    "find": "Encuentra a un amigo",
+    "plcholder": "Escribe un nombre, su usuario o una ciudad"
+  },
   "view": "Vista",
   "Delete": "Eliminar",
   "Cancel": "Cancelar",

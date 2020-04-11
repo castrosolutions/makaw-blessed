@@ -1,10 +1,14 @@
-<input
-  class="form-control"
-  type="text"
-  placeholder="Find contact"
-  [(ngModel)]="inputVar"
-/>
-
+<mat-form-field class="mat-elevation-z8 searcher">
+  <mat-label>{{ "users.find" | translate }}</mat-label>
+  <mat-icon matPrefix>search</mat-icon>
+  <input
+    matInput
+    placeholder="{{ 'users.plcholder' | translate }}"
+    [(ngModel)]="inputVar"
+    autofocus
+  />
+</mat-form-field>
+<hr />
 <div *ngIf="users$ | Search: inputVar | async as users">
   <div class="cont">
     <mat-card
@@ -37,7 +41,7 @@
                 >{{ user.description }} Una descripccion</span
               >
               <div>
-                <button mat-button>
+                <button mat-button routerLink="/conversation/{{ user.uid }}">
                   <span class="material-icons"> chat </span>CHAT
                 </button>
                 <button mat-button>

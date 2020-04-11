@@ -69,6 +69,11 @@
     "pieChart": "Pie Chart"
   },
 
+  "users": {
+    "find": "Find a friend",
+    "plcholder": "Type a name an user or a city"
+  },
+
   "view": "View",
   "Delete": "Delete",
   "Cancel": "Cancel",

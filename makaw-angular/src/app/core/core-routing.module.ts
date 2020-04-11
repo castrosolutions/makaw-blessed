@@ -9,24 +9,26 @@ import { SettingsComponent } from "./components/settings/settings.component";
 import { SignOutComponent } from "./components/sign-out/sign-out.component";
 import { DashboardComponent } from "./dashboard/dashboard.component";
 import { AuthenticationGuard } from "../auth/guards/authentication.guard";
+import { NotFoundComponent } from "../shared/components/not-found/not-found.component";
 
 const routes: Routes = [
   { path: "", component: DashboardComponent },
   {
     path: "dashboard",
     component: DashboardComponent,
-    canActivate: [AuthenticationGuard]
+    canActivate: [AuthenticationGuard],
   },
   { path: "feed", component: FeedComponent },
   { path: "chat", component: ChatComponent },
   { path: "people", component: UsersComponent },
   { path: "profile", component: ProfileComponent },
   { path: "settings", component: SettingsComponent },
-  { path: "sign-out", component: SignOutComponent }
+  { path: "sign-out", component: SignOutComponent },
+  { path: "**", component: NotFoundComponent },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
 export class CoreRoutingModule {}

@@ -25,3 +25,25 @@
   padding: 0.5rem;
   color: #3f51b5;
 }
+
+.searcher {
+  background-color: white;
+  border-radius: 20px;
+  width: 100%;
+  font-size: 1em;
+}
+
+::ng-deep .mat-form-field-appearance-legacy .mat-form-field-wrapper {
+  padding-bottom: 1px;
+}
+
+::ng-deep .mat-form-field-wrapper {
+  padding-bottom: 1px;
+}
+::ng-deep .mat-form-field-underline {
+  display: none;
+}
+
+hr {
+  margin-top: 1em;
+}
