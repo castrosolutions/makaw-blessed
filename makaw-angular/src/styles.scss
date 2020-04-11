@@ -103,3 +103,22 @@ html {
 .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
   border-color: $color-right !important; /*outer ring color change*/
 }
+.abstract-btn {
+  display: inline-block;
+  transition: all 0.2s;
+}
+
+.abstract-btn:link,
+.abstract-btn:visited {
+  display: inline-block;
+  transition: all 0.2s;
+}
+
+.abstract-btn:hover {
+  transform: translateY(-3px);
+}
+
+.abstract-btn:active,
+.abstract-btn:focus {
+  transform: translateY(-1px);
+}

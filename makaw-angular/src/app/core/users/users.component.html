@@ -1,14 +1,16 @@
-<div *ngIf="users$ | async as users">
-  <input
-    class="form-control"
-    type="text"
-    placeholder="Find contact"
-    [(ngModel)]="inputVar"
-  />
+<input
+  class="form-control"
+  type="text"
+  placeholder="Find contact"
+  [(ngModel)]="inputVar"
+/>
+
+<div *ngIf="users$ | Search: inputVar | async as users">
   <div class="cont">
     <mat-card
-      class="mat-elevation-z8 marto10 marbo10 card1"
+      class="mat-elevation-z8 marto10 marbo10 card1 reset-padding abstract-btn"
       *ngFor="let user of users"
+      data-aos="fade-right"
     >
       <mat-card-header class="header-card">
         <div
@@ -22,7 +24,8 @@
           }"
         ></div>
         <mat-card-title class="color-black"
-          >{{ user.firstName }} {{ user.lastName }}</mat-card-title
+          >{{ user.firstName | slice: 0:12 }}
+          {{ user.lastName | slice: 0:6 }}</mat-card-title
         >
         <mat-card-subtitle>{{ user.email }}</mat-card-subtitle>
       </mat-card-header>
@@ -30,7 +33,17 @@
         <mat-card-content>
           <ng-container>
             <div class="card">
-              <small class="marginleft10">{{ user.description }}</small>
+              <span class="marginleft10 mat-body-2"
+                >{{ user.description }} Una descripccion</span
+              >
+              <div>
+                <button mat-button>
+                  <span class="material-icons"> chat </span>CHAT
+                </button>
+                <button mat-button>
+                  <span class="material-icons"> group_add </span>ADD
+                </button>
+              </div>
             </div>
             <br />
           </ng-container>

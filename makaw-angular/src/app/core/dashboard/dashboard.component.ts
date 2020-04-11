@@ -26,11 +26,11 @@ export class DashboardComponent implements OnInit {
     });
   }
 
-  @HostListener("scroll", ["$event"])
-  doSomethingOnScroll($event: Event) {
-    //let scrollOffset = $event.srcElement;
-    console.log("scroll: ");
-  }
+  // @HostListener("scroll", ["$event"])
+  // doSomethingOnScroll($event: Event) {
+  //   //let scrollOffset = $event.srcElement;
+  //   console.log("scroll: ");
+  // }
 
   ngAfterViewInit() {}
   getUser() {

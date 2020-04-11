@@ -2,15 +2,18 @@ import { Component, OnInit } from "@angular/core";
 import { UserfirestoreService } from "src/app/auth/fire-store/userfirestore.service";
 import { catchError } from "rxjs/operators";
 import { EMPTY, Subject } from "rxjs";
+import * as AOS from "aos";
 
 @Component({
   selector: "app-users",
   templateUrl: "./users.component.html",
-  styleUrls: ["./users.component.scss"]
+  styleUrls: ["./users.component.scss"],
 })
 export class UsersComponent implements OnInit {
+  inputVar: string = "";
+
   users$ = this.userFireStoreService.users$.pipe(
-    catchError(err => {
+    catchError((err) => {
       this.errorMessageSubject.next(err);
       return EMPTY;
     })
@@ -21,5 +24,10 @@ export class UsersComponent implements OnInit {
 
   constructor(private userFireStoreService: UserfirestoreService) {}
 
-  ngOnInit() {}
+  ngOnInit() {
+    AOS.init({
+      duration: 800,
+      easing: "ease-in-out",
+    });
+  }
 }

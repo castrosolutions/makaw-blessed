@@ -168,3 +168,28 @@ $color-error: #e41212;
 .svgBlue {
   fill: #2f9dd1;
 }
+
+.abstract-btn {
+  display: inline-block;
+  transition: all 0.2s;
+}
+
+.abstract-btn:link,
+.abstract-btn:visited {
+  display: inline-block;
+  transition: all 0.2s;
+  transition-duration: 0.2s !important;
+}
+
+.abstract-btn:hover {
+  transform: translateY(-3px);
+  transition-duration: 0.2s !important;
+  box-shadow: 0px 10px 60px rgba(0, 0, 0, 0.4); /* x,y,blur */
+}
+
+.abstract-btn:active,
+.abstract-btn:focus {
+  transform: translateY(-1px);
+  transition-duration: 0.2s !important;
+  box-shadow: 0 55px 100px rgba(0, 0, 0, 0.2); /* x,y,blur */
+}

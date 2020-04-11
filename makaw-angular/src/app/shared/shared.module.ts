@@ -22,16 +22,22 @@ import {
   MatMenuModule,
   MatSidenavModule,
   MatListModule,
-  MatCardModule
+  MatCardModule,
 } from "@angular/material";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { DialogBoxComponent } from "./components/dialog-box/dialog-box.component";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NavbartopComponent } from "./components/navbartop/navbartop.component";
 import { NavbarComponent } from "./components/navbar/navbar.component";
+import { SearchPipe } from "./pipes/search";
 
 @NgModule({
-  declarations: [TableComponent, DialogBoxComponent, NavbartopComponent],
+  declarations: [
+    TableComponent,
+    DialogBoxComponent,
+    NavbartopComponent,
+    SearchPipe,
+  ],
   imports: [
     CommonModule,
     MatTableModule,
@@ -61,7 +67,7 @@ import { NavbarComponent } from "./components/navbar/navbar.component";
     HttpClientModule,
     MatPaginatorModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
   ],
   entryComponents: [DialogBoxComponent],
   exports: [
@@ -92,7 +98,8 @@ import { NavbarComponent } from "./components/navbar/navbar.component";
     MatToolbarModule,
     MatListModule,
     MatCardModule,
-    NavbartopComponent
-  ]
+    NavbartopComponent,
+    SearchPipe,
+  ],
 })
 export class SharedModule {}
