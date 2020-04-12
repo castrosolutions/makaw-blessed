@@ -4,7 +4,7 @@ import { HomeComponent } from "./components/home/home.component";
 import { FeedComponent } from "./components/feed/feed.component";
 import { ChatComponent } from "./components/chat/chat.component";
 import { UsersComponent } from "./users/users.component";
-import { ProfileComponent } from "./components/profile/profile.component";
+import { ProfileComponent } from "./profile/profile.component";
 import { SettingsComponent } from "./components/settings/settings.component";
 import { SignOutComponent } from "./components/sign-out/sign-out.component";
 import { DashboardComponent } from "./dashboard/dashboard.component";

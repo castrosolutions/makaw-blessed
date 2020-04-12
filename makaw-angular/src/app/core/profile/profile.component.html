@@ -1,0 +1,85 @@
+<div class="profileContainer"></div>
+<mat-card class="mat-elevation-z8">
+  <div class="cover-page">
+    <div class="profile_page">
+      <img
+        src="assets/img/generic_avatar.png"
+        alt="logo"
+        class="profile_page-picture"
+      />
+    </div>
+  </div>
+  <div class="lower_filler"></div>
+</mat-card>
+<!-- 
+<div id="homeContainer">
+  <div class="container paddingtop45">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="avatarFrameOnline">
+          <img
+            *ngIf="!croppedImage"
+            src="assets/img/generic_avatar.png"
+            alt="Profile Image"
+            class="avatarImage image-fluid"
+          />
+
+          <img
+            *ngIf="croppedImage"
+            [src]="croppedImage"
+            alt="Profile Image"
+            class="avatarImage image-fluid"
+          />
+        </div>
+        <hr />
+
+        <div *ngIf="!croppedImage">
+          <span>Change photo</span> <br />
+          <label class="custom-file-upload">
+            <input type="file" (change)="fileChangeEvent($event)" />Upload file
+          </label>
+        </div>
+
+        <div *ngIf="croppedImage">
+          <a (click)="updatePhoto()" class="btn btn-primary btn-block"
+            >Save new photo</a
+          >
+        </div>
+      </div>
+
+      <div class="col-md-9" *ngIf="user">
+        <div>
+          <label fixed>First Name</label>
+          <input
+            [(ngModel)]="user.firstName"
+            type="text"
+            class="form-control"
+          />
+        </div>
+
+        <div>
+          <label fixed>Last Name</label>
+          <input [(ngModel)]="user.lastName" type="text" class="form-control" />
+        </div>
+
+        <div>
+          <label fixed>Email</label>
+          <input [(ngModel)]="user.email" type="email" class="form-control" />
+        </div>
+
+        <div>
+          <label fixed>Status</label>
+          <select [(ngModel)]="user.status" class="form-control">
+            <option value="online">Online</option>
+            <option value="away">Away</option>
+            <option value="busy">Busy</option>
+            <option value="appear_offline">Offline</option>
+          </select>
+        </div>
+        <hr />
+
+        <a (click)="saveSettings()" class="btn btn-primary btn-block">Save</a>
+      </div>
+    </div>
+  </div>
+</div> -->
