@@ -1,3 +1,5 @@
+@import "../../app.component.scss";
+
 .cover-page {
   height: 30vh;
   width: 100%;
@@ -7,7 +9,7 @@
 .lower_filler {
   height: 19vh;
   width: 100%;
-  background-color: rgb(209, 209, 209);
+  background-color: #ffffff;
 }
 
 .profile_page {
@@ -24,4 +26,14 @@
   border-style: solid;
   border-width: 5px;
   border-color: white;
+}
+
+.information {
+  background-color: yellow;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+.name {
+  text-transform: uppercase;
 }

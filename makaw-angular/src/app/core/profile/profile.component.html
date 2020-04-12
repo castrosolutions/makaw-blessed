@@ -1,5 +1,5 @@
 <div class="profileContainer"></div>
-<mat-card class="mat-elevation-z8">
+<mat-card *ngIf="dataReady" class="mat-elevation-z8 reset-padding">
   <div class="cover-page">
     <div class="profile_page">
       <img
@@ -10,6 +10,11 @@
     </div>
   </div>
   <div class="lower_filler"></div>
+  <section class="information">
+    <span class="mat-h1 name">{{ user.firstName }} {{ user.lastName }}</span>
+    <span class="mat-h2 user">@juanpablo</span>
+    <span class="mat-h2 description">This is my wondeful description</span>
+  </section>
 </mat-card>
 <!-- 
 <div id="homeContainer">
