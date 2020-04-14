@@ -74,6 +74,11 @@
     "plcholder": "Type a name an user or a city"
   },
 
+  "profile": {
+    "edit": "Edit Profile",
+    "plcholder": "Type a name an user or a city"
+  },
+
   "view": "View",
   "Delete": "Delete",
   "Cancel": "Cancel",

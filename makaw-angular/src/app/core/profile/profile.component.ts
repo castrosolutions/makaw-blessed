@@ -2,6 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { UserfirestoreService } from "src/app/auth/fire-store/userfirestore.service";
 import { AuthenticationService } from "src/app/auth/fire-auth/authentication.service";
 import { ImageCroppedEvent } from "ngx-image-cropper";
+import * as AOS from "aos";
 
 import { ProfileService } from "./profile.service";
 @Component({
@@ -24,7 +25,12 @@ export class ProfileComponent implements OnInit {
   croppedImage: any = "";
   pictureURL: any = "";
 
-  ngOnInit() {}
+  ngOnInit() {
+    AOS.init({
+      duration: 800,
+      easing: "ease-in-out",
+    });
+  }
 
   getUser() {
     // TODO change double subscribe

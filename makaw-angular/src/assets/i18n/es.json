@@ -73,6 +73,12 @@
     "find": "Encuentra a un amigo",
     "plcholder": "Escribe un nombre, su usuario o una ciudad"
   },
+
+  "profile": {
+    "edit": "Editar Perfil",
+    "plcholder": "Type a name an user or a city"
+  },
+
   "view": "Vista",
   "Delete": "Eliminar",
   "Cancel": "Cancelar",
