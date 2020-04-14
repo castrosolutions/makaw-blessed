@@ -1,7 +1,9 @@
 import { Component, OnInit } from "@angular/core";
 import { UserfirestoreService } from "src/app/auth/fire-store/userfirestore.service";
 import { AuthenticationService } from "src/app/auth/fire-auth/authentication.service";
+import { ImageCroppedEvent } from "ngx-image-cropper";
 
+import { ProfileService } from "./profile.service";
 @Component({
   selector: "app-profile",
   templateUrl: "./profile.component.html",
@@ -13,10 +15,14 @@ export class ProfileComponent implements OnInit {
 
   constructor(
     private userService: UserfirestoreService,
-    private authenticationService: AuthenticationService
+    private authenticationService: AuthenticationService,
+    private profileService: ProfileService
   ) {
     this.getUser();
   }
+  imageChangedEvent: any = "";
+  croppedImage: any = "";
+  pictureURL: any = "";
 
   ngOnInit() {}
 
@@ -35,5 +41,18 @@ export class ProfileComponent implements OnInit {
         );
     });
     // let userID: string = this.authenticationService.currentUserId;
+  }
+
+  updatePhoto() {
+    this.profileService.updatePhoto(this.user.uid);
+  }
+
+  fileChangeEvent(event: any): void {
+    this.imageChangedEvent = event;
+    this.profileService.fileChangeEvent(event);
+  }
+  imageCropped(event: ImageCroppedEvent) {
+    this.croppedImage = event.base64;
+    this.profileService.imageCropped(event);
   }
 }

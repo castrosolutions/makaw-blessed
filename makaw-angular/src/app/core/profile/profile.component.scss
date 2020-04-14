@@ -3,18 +3,24 @@
 .cover-page {
   height: 30vh;
   width: 100%;
-  background-color: red;
-  position: relative;
+  border-style: solid;
+  border-color: white;
+  overflow: hidden;
+}
+.cover-page__image {
+  height: 30vh;
+  background-size: cover;
 }
 .lower_filler {
-  height: 19vh;
+  position: relative;
+  height: 13vh;
   width: 100%;
   background-color: #ffffff;
 }
 
 .profile_page {
   position: absolute;
-  top: 100%;
+  bottom: 100%;
   left: 50%;
   height: 40px;
 }
@@ -29,11 +35,11 @@
 }
 
 .information {
-  background-color: yellow;
+  //background-color: yellow;
   display: flex;
   flex-direction: column;
   text-align: center;
 }
 .name {
-  text-transform: uppercase;
+  font-size: 2.4rem;
 }

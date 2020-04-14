@@ -4,7 +4,7 @@ import { catchError } from "rxjs/operators";
 import { throwError } from "rxjs";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class UserfirestoreService {
   // All products
@@ -38,6 +38,12 @@ export class UserfirestoreService {
 
   deleteUser(user) {
     return this.angularFireStore.doc(`users/${user.id}`).delete();
+  }
+
+  setAvatar(avatar, uid) {
+    return this.angularFireStore.collection(`users`).doc(`${uid}`).update({
+      avatar: avatar,
+    });
   }
 
   private handleError(err: any) {

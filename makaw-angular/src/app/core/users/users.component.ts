@@ -11,7 +11,6 @@ import * as AOS from "aos";
 })
 export class UsersComponent implements OnInit {
   inputVar: string = "";
-
   users$ = this.userFireStoreService.users$.pipe(
     catchError((err) => {
       this.errorMessageSubject.next(err);

@@ -29,6 +29,10 @@ import { AreachartComponent } from "./dashboard/transactions/presentation/charts
 import { BarchartComponent } from "./dashboard/transactions/presentation/charts/barchart/barchart.component";
 import { PiechartComponent } from "./dashboard/transactions/presentation/charts/piechart/piechart.component";
 import { AosToken, aos } from "./aos";
+import { ImageCropperModule } from "ngx-image-cropper";
+import { AngularFireModule } from "@angular/fire";
+import { AngularFireStorageModule } from "@angular/fire/storage";
+import { environment } from "src/environments/environment";
 //Services
 
 @NgModule({
@@ -58,6 +62,9 @@ import { AosToken, aos } from "./aos";
     ChartsModule,
     MatCardModule,
     SharedModule,
+    ImageCropperModule,
+    AngularFireModule.initializeApp(environment.firebase),
+    AngularFireStorageModule,
   ],
   providers: [
     TransactionsJsonServerService,
