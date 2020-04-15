@@ -40,8 +40,23 @@
   flex-direction: column;
   text-align: center;
 }
-.name {
+.username {
   font-size: 2.4rem;
+}
+
+.username-section {
+  display: flex;
+  justify-content: center;
+}
+
+.follow-data {
+  display: flex;
+  justify-content: center;
+  .item {
+    margin: 0 1em;
+    text-transform: uppercase;
+    font-weight: bold;
+  }
 }
 
 .user {

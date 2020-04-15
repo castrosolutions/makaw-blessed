@@ -77,7 +77,9 @@
   "profile": {
     "edit": "Edit Profile",
     "publications": "Publications",
-    "media": "Posts"
+    "media": "Posts",
+    "following": "Following",
+    "followers": "Followers"
   },
 
   "view": "View",

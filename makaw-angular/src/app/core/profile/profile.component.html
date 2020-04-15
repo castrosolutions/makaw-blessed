@@ -20,13 +20,28 @@
     </div>
   </div>
   <section class="information">
-    <span class="mat-h1 name">{{ user.firstName }} {{ user.lastName }}</span>
-    <div class="inline-section">
-      <span class="mat-h2 user">@{{ user.userName }}</span>
-      <button mat-button class="btn-small">
-        {{ "profile.edit" | translate }}
-      </button>
+    <div class="username-section">
+      <span class="mat-h1 username">@{{ user.userName }}</span>
     </div>
+
+    <span class="mat-h3 follow-data"
+      ><span class="item">
+        {{ "profile.following" | translate }}
+        {{ " " }}
+        {{ user.following }}
+        {{ "2 " }}
+      </span>
+      <span class="item">
+        {{ "profile.followers" | translate }}
+        {{ " " }}
+        {{ user.following }}
+        {{ "3" }}
+      </span>
+      <span class="item">
+        SEGUIR
+      </span>
+    </span>
+    <span class="mat-h2 user"> {{ user.firstName }} {{ user.lastName }}</span>
     <span class="mat-h2 description"
       >{{ user.description || "This is my wondeful description" }}
     </span>
