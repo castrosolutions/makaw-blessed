@@ -1,30 +1,51 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { AuthenticationService } from "src/app/auth/fire-auth/authentication.service";
-import { ChatService } from "../services/chat.service";
+import { ChatService } from "../../services/chat.service";
 import { UserfirestoreService } from "src/app/auth/fire-store/userfirestore.service";
+import { MediaMatcher } from "@angular/cdk/layout";
 
 @Component({
   selector: "app-chat",
   templateUrl: "./chat.component.html",
   styleUrls: ["./chat.component.scss"],
 })
-export class ChatComponent implements OnInit {
+export class ChatComponent implements OnInit, OnDestroy {
   me: any;
   users;
   user;
   conversationID: string;
   textMessage: string;
   textsFromDB: any[];
-
   myname: any;
+
+  mobileQuery: MediaQueryList;
+
+  fillerNav = Array.from({ length: 50 }, (_, i) => `Nav Item ${i + 1}`);
+
+  fillerContent = Array.from(
+    { length: 50 },
+    () =>
+      `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+       labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+       laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+       voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+       cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.`
+  );
+
+  private _mobileQueryListener: () => void;
 
   constructor(
     private activatedRoute: ActivatedRoute,
     private userService: UserfirestoreService,
     private chatService: ChatService,
-    private authenticationService: AuthenticationService
+    private authenticationService: AuthenticationService,
+    private changeDetectorRef: ChangeDetectorRef,
+    private media: MediaMatcher
   ) {
+    this.mobileQuery = media.matchMedia("(max-width: 600px)");
+    this._mobileQueryListener = () => changeDetectorRef.detectChanges();
+    this.mobileQuery.addListener(this._mobileQueryListener);
     // this.user = activatedRoute.snapshot.params["uid"];
     // this.userService
     //   .getUserById(this.user)
@@ -37,6 +58,9 @@ export class ChatComponent implements OnInit {
 
   ngOnInit() {
     // this.updateScroll();
+  }
+  ngOnDestroy(): void {
+    this.mobileQuery.removeListener(this._mobileQueryListener);
   }
 
   setThings(data) {

@@ -70,8 +70,13 @@
   },
 
   "users": {
+    "search": "Search",
     "find": "Find a friend",
     "plcholder": "Type a name an user or a city"
+  },
+
+  "chat": {
+    "search": "Search"
   },
 
   "view": "View",

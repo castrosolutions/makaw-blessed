@@ -2,7 +2,7 @@ import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { HomeComponent } from "./components/home/home.component";
 import { FeedComponent } from "./components/feed/feed.component";
-import { ChatComponent } from "./chat/component/chat.component";
+import { ChatComponent } from "./chat/components/chat/chat.component";
 import { UsersComponent } from "./users/users.component";
 import { ProfileComponent } from "./components/profile/profile.component";
 import { SettingsComponent } from "./components/settings/settings.component";

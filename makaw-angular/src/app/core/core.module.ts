@@ -29,7 +29,9 @@ import { AreachartComponent } from "./dashboard/transactions/presentation/charts
 import { BarchartComponent } from "./dashboard/transactions/presentation/charts/barchart/barchart.component";
 import { PiechartComponent } from "./dashboard/transactions/presentation/charts/piechart/piechart.component";
 import { AosToken, aos } from "./aos";
-import { ChatComponent } from "./chat/component/chat.component";
+import { ChatComponent } from "./chat/components/chat/chat.component";
+import { SideListComponent } from "./chat/components/side-list/side-list.component";
+import { ChatDetailComponent } from "./chat/components/chat-detail/chat-detail.component";
 //Services
 
 @NgModule({
@@ -49,6 +51,8 @@ import { ChatComponent } from "./chat/component/chat.component";
     AreachartComponent,
     BarchartComponent,
     PiechartComponent,
+    SideListComponent,
+    ChatDetailComponent,
   ],
   imports: [
     CommonModule,
