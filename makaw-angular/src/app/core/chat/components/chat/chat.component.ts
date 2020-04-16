@@ -4,6 +4,8 @@ import { AuthenticationService } from "src/app/auth/fire-auth/authentication.ser
 import { ChatService } from "../../services/chat.service";
 import { UserfirestoreService } from "src/app/auth/fire-store/userfirestore.service";
 import { MediaMatcher } from "@angular/cdk/layout";
+import { catchError } from "rxjs/operators";
+import { EMPTY, Subject } from "rxjs";
 
 @Component({
   selector: "app-chat",
@@ -33,6 +35,18 @@ export class ChatComponent implements OnInit, OnDestroy {
        cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.`
   );
 
+  searchString: string = "";
+
+  users$ = this.userFireStoreService.users$.pipe(
+    catchError((err) => {
+      this.errorMessageSubject.next(err);
+      return EMPTY;
+    })
+  );
+
+  private errorMessageSubject = new Subject<string>();
+  errorMessage$ = this.errorMessageSubject.asObservable();
+
   private _mobileQueryListener: () => void;
 
   constructor(
@@ -41,7 +55,8 @@ export class ChatComponent implements OnInit, OnDestroy {
     private chatService: ChatService,
     private authenticationService: AuthenticationService,
     private changeDetectorRef: ChangeDetectorRef,
-    private media: MediaMatcher
+    private media: MediaMatcher,
+    private userFireStoreService: UserfirestoreService
   ) {
     this.mobileQuery = media.matchMedia("(max-width: 600px)");
     this._mobileQueryListener = () => changeDetectorRef.detectChanges();
