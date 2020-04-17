@@ -19,7 +19,7 @@ const routes: Routes = [
     canActivate: [AuthenticationGuard],
   },
   { path: "feed", component: FeedComponent },
-  { path: "chat", component: ChatComponent },
+  { path: "chat/:id", component: ChatComponent },
   { path: "people", component: UsersComponent },
   { path: "profile", component: ProfileComponent },
   { path: "settings", component: SettingsComponent },

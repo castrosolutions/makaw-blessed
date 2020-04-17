@@ -6,6 +6,7 @@ import { UserfirestoreService } from "src/app/auth/fire-store/userfirestore.serv
 import { MediaMatcher } from "@angular/cdk/layout";
 import { catchError } from "rxjs/operators";
 import { EMPTY, Subject } from "rxjs";
+import { log } from "util";
 
 @Component({
   selector: "app-chat",
@@ -13,6 +14,7 @@ import { EMPTY, Subject } from "rxjs";
   styleUrls: ["./chat.component.scss"],
 })
 export class ChatComponent implements OnInit, OnDestroy {
+  startConvesation: Boolean = true;
   me: any;
   users;
   user;
@@ -36,8 +38,8 @@ export class ChatComponent implements OnInit, OnDestroy {
   );
 
   searchString: string = "";
-
-  users$ = this.userFireStoreService.users$.pipe(
+  dataReady: boolean = true;
+  users$ = this.userService.users$.pipe(
     catchError((err) => {
       this.errorMessageSubject.next(err);
       return EMPTY;
@@ -55,20 +57,28 @@ export class ChatComponent implements OnInit, OnDestroy {
     private chatService: ChatService,
     private authenticationService: AuthenticationService,
     private changeDetectorRef: ChangeDetectorRef,
-    private media: MediaMatcher,
-    private userFireStoreService: UserfirestoreService
+    private media: MediaMatcher
   ) {
     this.mobileQuery = media.matchMedia("(max-width: 600px)");
     this._mobileQueryListener = () => changeDetectorRef.detectChanges();
     this.mobileQuery.addListener(this._mobileQueryListener);
-    // this.user = activatedRoute.snapshot.params["uid"];
-    // this.userService
-    //   .getUserById(this.user)
-    //   .valueChanges()
-    //   .subscribe(
-    //     (data) => this.setThings(data),
-    //     (err) => console.log(err)
-    //   );
+
+    this.activatedRoute.params.subscribe((params) => {
+      // undefined
+      if (params.id !== "start-conversation") {
+        this.userService
+          .getUserById(params.id)
+          .valueChanges()
+          .subscribe(
+            (data) => this.setThings(data),
+            (err) => console.log(err) // TODO HANDLE ERROR
+          );
+      } else {
+        this.user = {
+          firstName: "Start a conversation",
+        };
+      }
+    });
   }
 
   ngOnInit() {
@@ -78,8 +88,27 @@ export class ChatComponent implements OnInit, OnDestroy {
     this.mobileQuery.removeListener(this._mobileQueryListener);
   }
 
+  getUser() {
+    // TODO change double subscribe
+    this.authenticationService.getStatus().subscribe((status) => {
+      this.userService
+        .getUserById(status.uid)
+        .valueChanges()
+        .subscribe(
+          (data) => {
+            this.user = data;
+            this.dataReady = true;
+          },
+          (err) => console.log(err)
+        );
+    });
+    // let userID: string = this.authenticationService.currentUserId;
+  }
+
   setThings(data) {
-    // this.user = data; // The other one dude
+    this.user = data; // The other one dude
+    console.log(this.user);
+
     // const myIDString = this.authenticationService.currentUserId; // Me UID from auth
     // const ids = [myIDString, this.user.uid].sort();
     // this.conversationID = ids.join("|"); //ToString

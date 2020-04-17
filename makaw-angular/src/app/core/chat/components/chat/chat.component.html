@@ -24,9 +24,12 @@
             </mat-form-field>
           </div>
           <div *ngIf="users$ | Search: searchString | async as users">
-            <a mat-list-item routerLink="." *ngFor="let user of users">{{
-              user.firstName
-            }}</a>
+            <a
+              mat-list-item
+              routerLink="/chat/{{ user.uid }}"
+              *ngFor="let user of users"
+              >{{ user.firstName }}</a
+            >
           </div>
         </mat-nav-list>
       </mat-sidenav>
@@ -39,7 +42,8 @@
           <h1 class="example-app-name">Chat</h1>
         </mat-toolbar>
 
-        <p *ngFor="let content of fillerContent">{{ content }}</p>
+        <!-- <p *ngFor="let content of fillerContent">{{ content }}</p> -->
+        <p>{{ user.firstName }}</p>
       </mat-sidenav-content>
     </mat-sidenav-container>
   </div>
