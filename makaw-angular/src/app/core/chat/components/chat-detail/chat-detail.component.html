@@ -1,1 +1,48 @@
-<p>chat-detail works!</p>
+<div class="">
+  <div class="vh55 overscroll pabo10" id="messageArea">
+    <div id="messagesGroup">
+      <div>
+        <div class="msg">
+          <div class="bubble">
+            <div class="txt">
+              <span class="name">{{ "Jorge Alberto" }}</span>
+              <span class="timestamp">10:20 pm</span>
+              <span class="message">
+                {{ "Message" }}
+              </span>
+            </div>
+            <div class="bubble-arrow"></div>
+          </div>
+        </div>
+      </div>
+      <!-- receptor -->
+
+      <div>
+        <div class="msg">
+          <div class="bubble alt">
+            <div class="txt">
+              <span class="name alt">{{ "Yo" }}</span>
+              <span class="timestamp">10:20 pm</span>
+              <span class="message">
+                {{ "Que mas?" }}
+              </span>
+            </div>
+            <div class="bubble-arrow alt"></div>
+          </div>
+        </div>
+      </div>
+      <!-- emisor -->
+    </div>
+    <!-- for -->
+  </div>
+  <!-- message textbox -->
+
+  <div class="_messageControlsContainer">
+    <textarea class="form-control" rows="2"></textarea>
+
+    <div id="messageToolBar">
+      <a class="btn btn-primary btn-sm marri10 float-right">Send</a>
+    </div>
+  </div>
+</div>
+<!-- col sm-9 -->

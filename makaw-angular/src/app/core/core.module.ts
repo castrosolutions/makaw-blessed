@@ -32,6 +32,7 @@ import { AosToken, aos } from "./aos";
 import { ChatComponent } from "./chat/components/chat/chat.component";
 import { SideListComponent } from "./chat/components/side-list/side-list.component";
 import { ChatDetailComponent } from "./chat/components/chat-detail/chat-detail.component";
+import { StartConversationComponent } from './chat/components/start-conversation/start-conversation.component';
 //Services
 
 @NgModule({
@@ -53,6 +54,7 @@ import { ChatDetailComponent } from "./chat/components/chat-detail/chat-detail.c
     PiechartComponent,
     SideListComponent,
     ChatDetailComponent,
+    StartConversationComponent,
   ],
   imports: [
     CommonModule,

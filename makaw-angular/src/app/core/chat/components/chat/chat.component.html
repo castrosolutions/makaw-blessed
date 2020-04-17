@@ -39,11 +39,17 @@
           <button mat-icon-button (click)="snav.toggle()">
             <mat-icon>search</mat-icon>
           </button>
-          <h1 class="example-app-name">Chat</h1>
+          <h1 *ngIf="startConvesation" class="example-app-name">Chat</h1>
+          <h1 *ngIf="!startConvesation" class="example-app-name">
+            {{ userSelected.firstName }} {{ userSelected.lastName }}
+          </h1>
         </mat-toolbar>
 
-        <!-- <p *ngFor="let content of fillerContent">{{ content }}</p> -->
-        <p>{{ user.firstName }}</p>
+        <chat-detail *ngIf="!startConvesation"></chat-detail>
+
+        <chat-start-conversation
+          *ngIf="startConvesation"
+        ></chat-start-conversation>
       </mat-sidenav-content>
     </mat-sidenav-container>
   </div>

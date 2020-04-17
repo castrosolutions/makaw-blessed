@@ -4,8 +4,8 @@ import { AuthenticationService } from "src/app/auth/fire-auth/authentication.ser
 import { ChatService } from "../../services/chat.service";
 import { UserfirestoreService } from "src/app/auth/fire-store/userfirestore.service";
 import { MediaMatcher } from "@angular/cdk/layout";
-import { catchError } from "rxjs/operators";
-import { EMPTY, Subject } from "rxjs";
+import { catchError, switchMap } from "rxjs/operators";
+import { EMPTY, Subject, throwError } from "rxjs";
 import { log } from "util";
 
 @Component({
@@ -15,27 +15,16 @@ import { log } from "util";
 })
 export class ChatComponent implements OnInit, OnDestroy {
   startConvesation: Boolean = true;
+  subscription;
   me: any;
   users;
-  user;
+  userSelected;
   conversationID: string;
   textMessage: string;
   textsFromDB: any[];
   myname: any;
 
   mobileQuery: MediaQueryList;
-
-  fillerNav = Array.from({ length: 50 }, (_, i) => `Nav Item ${i + 1}`);
-
-  fillerContent = Array.from(
-    { length: 50 },
-    () =>
-      `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-       labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
-       laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
-       voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-       cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.`
-  );
 
   searchString: string = "";
   dataReady: boolean = true;
@@ -59,55 +48,81 @@ export class ChatComponent implements OnInit, OnDestroy {
     private changeDetectorRef: ChangeDetectorRef,
     private media: MediaMatcher
   ) {
+    console.log("constructor");
+
+    // @mediaQueries
     this.mobileQuery = media.matchMedia("(max-width: 600px)");
     this._mobileQueryListener = () => changeDetectorRef.detectChanges();
     this.mobileQuery.addListener(this._mobileQueryListener);
 
-    this.activatedRoute.params.subscribe((params) => {
-      // undefined
-      if (params.id !== "start-conversation") {
-        this.userService
-          .getUserById(params.id)
-          .valueChanges()
-          .subscribe(
-            (data) => this.setThings(data),
-            (err) => console.log(err) // TODO HANDLE ERROR
-          );
-      } else {
-        this.user = {
-          firstName: "Start a conversation",
-        };
-      }
-    });
+    // 1. Recupero mi propio usuario
+    //  1.1 Recupero mi id del servicio de authSession
+    //  1.2 Busco mi usuario en bbdd utilizando el id recuperado
+
+    // 2. Recuperar solo a la gente que sigo (Filtrado por web)
+    //  2.1  buscar en la base de datos la coleccion user following
+    //  2.2  following = arrayId.map((id) => users.find(user => user.id == id)
+
+    // 3. Recuperar una conversacion
+    //  3.1 Recupero el id de la ruta
+    //  3.2 Recupero el usuario de l bbbdd mediante el id
   }
 
   ngOnInit() {
-    // this.updateScroll();
+    this.subscription = this.authenticationService
+      .getStatus()
+      .pipe(
+        switchMap((status) =>
+          this.userService.getUserById(status.uid).valueChanges()
+        ),
+        switchMap((user: any) => {
+          this.me = user;
+          return this.activatedRoute.params;
+        }),
+        switchMap((params) => {
+          if (params.id !== "start-conversation") {
+            return this.userService.getUserById(params.id).valueChanges();
+          } else {
+            this.startConvesation = true;
+            return EMPTY;
+          }
+        })
+      )
+      .subscribe(
+        (data) => {
+          this.setThings(data);
+          this.startConvesation = false;
+        },
+        (err) => console.log(err) // TODO HANDLE ERROR
+      );
   }
+
   ngOnDestroy(): void {
     this.mobileQuery.removeListener(this._mobileQueryListener);
+    if (this.subscription) this.subscription.unsubscribe();
   }
 
   getUser() {
-    // TODO change double subscribe
-    this.authenticationService.getStatus().subscribe((status) => {
-      this.userService
-        .getUserById(status.uid)
-        .valueChanges()
-        .subscribe(
-          (data) => {
-            this.user = data;
-            this.dataReady = true;
-          },
-          (err) => console.log(err)
-        );
-    });
-    // let userID: string = this.authenticationService.currentUserId;
+    this.authenticationService
+      .getStatus()
+      .pipe(
+        switchMap((status) =>
+          this.userService.getUserById(status.uid).valueChanges()
+        )
+      )
+      .subscribe(
+        (data) => {
+          this.me = data;
+          this.dataReady = true;
+        },
+        (err) => console.log(err)
+      );
   }
 
   setThings(data) {
-    this.user = data; // The other one dude
-    console.log(this.user);
+    console.log(data);
+
+    this.userSelected = data; // The other one dude
 
     // const myIDString = this.authenticationService.currentUserId; // Me UID from auth
     // const ids = [myIDString, this.user.uid].sort();
