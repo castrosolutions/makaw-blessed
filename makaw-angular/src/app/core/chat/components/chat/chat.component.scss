@@ -11,6 +11,7 @@
 .example-is-mobile .example-toolbar {
   position: fixed;
   /* Make sure the toolbar will stay on top of the content as it scrolls past. */
+  background-image: linear-gradient(to right, #4268d3, #584cd1);
   z-index: 2;
 }
 

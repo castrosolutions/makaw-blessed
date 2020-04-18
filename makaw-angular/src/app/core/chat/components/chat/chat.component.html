@@ -3,10 +3,7 @@
     class="example-container"
     [class.example-is-mobile]="mobileQuery.matches"
   >
-    <mat-sidenav-container
-      class="example-sidenav-container"
-      [style.marginTop.px]="mobileQuery.matches ? 56 : 0"
-    >
+    <mat-sidenav-container class="example-sidenav-container">
       <mat-sidenav
         #snav
         [mode]="mobileQuery.matches ? 'over' : 'side'"
@@ -44,12 +41,13 @@
             {{ userSelected.firstName }} {{ userSelected.lastName }}
           </h1>
         </mat-toolbar>
+        <div [style.marginTop.px]="mobileQuery.matches ? 56 : 0">
+          <chat-detail *ngIf="!startConvesation"></chat-detail>
 
-        <chat-detail *ngIf="!startConvesation"></chat-detail>
-
-        <chat-start-conversation
-          *ngIf="startConvesation"
-        ></chat-start-conversation>
+          <chat-start-conversation
+            *ngIf="startConvesation"
+          ></chat-start-conversation>
+        </div>
       </mat-sidenav-content>
     </mat-sidenav-container>
   </div>
