@@ -8,9 +8,19 @@
   right: 0;
 }
 
+.styled-navbar {
+  background-color: #584cd1;
+  border: solid;
+  border-width: 1px 0;
+  border-color: black;
+  color: white;
+  z-index: 5000;
+}
+
 .example-is-mobile .example-toolbar {
   position: fixed;
   /* Make sure the toolbar will stay on top of the content as it scrolls past. */
+  border: none;
   background-image: linear-gradient(to right, #4268d3, #584cd1);
   z-index: 2;
 }

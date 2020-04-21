@@ -1,21 +1,5 @@
 <div class="vh70 overscroll pabo10" id="messageArea">
   <div id="messagesGroup">
-    <div>
-      <div class="msg">
-        <div class="bubble">
-          <div class="txt">
-            <span class="name">{{ receiver.firstName }}</span>
-            <span class="timestamp">10:20 pm</span>
-            <span class="message">
-              {{ "Message" }}
-            </span>
-          </div>
-          <div class="bubble-arrow"></div>
-        </div>
-      </div>
-    </div>
-    <!-- receptor -->
-
     <div *ngFor="let message of conversation">
       <div class="msg">
         <div class="bubble" [ngClass]="{ alt: message.sender == sender.uid }">
@@ -40,12 +24,8 @@
         </div>
       </div>
     </div>
-
-    <!-- emisor -->
   </div>
-  <!-- for -->
 </div>
-<!-- message textbox -->
 
 <div class="container">
   <div class="messageArea">

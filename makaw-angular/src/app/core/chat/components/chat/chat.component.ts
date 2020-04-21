@@ -1,4 +1,10 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  ChangeDetectorRef,
+  ViewChild,
+} from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { AuthenticationService } from "src/app/auth/fire-auth/authentication.service";
 import { ChatService } from "../../services/chat.service";
@@ -7,6 +13,7 @@ import { MediaMatcher } from "@angular/cdk/layout";
 import { catchError, switchMap } from "rxjs/operators";
 import { EMPTY, Subject, throwError } from "rxjs";
 import { log } from "util";
+import { ChatDetailComponent } from "../chat-detail/chat-detail.component";
 
 @Component({
   selector: "app-chat",
@@ -14,6 +21,9 @@ import { log } from "util";
   styleUrls: ["./chat.component.scss"],
 })
 export class ChatComponent implements OnInit, OnDestroy {
+  @ViewChild(ChatDetailComponent, { static: false })
+  private childComponent: ChatDetailComponent;
+
   startConvesation: Boolean = true;
   subscription;
   me: any;
@@ -128,17 +138,7 @@ export class ChatComponent implements OnInit, OnDestroy {
     };
     this.chatService.createConversation(message).then(() => {
       this.textMessage = "";
-      this.updateScroll();
+      this.childComponent.updateScroll();
     });
-  }
-
-  getlocutor(id) {
-    // if (id === this.user.uid) return this.user.firstName;
-    // else return this.me.firstName;
-  }
-
-  updateScroll() {
-    // var element = document.getElementById("messageArea");
-    // element.scrollTop = element.scrollHeight;
   }
 }
