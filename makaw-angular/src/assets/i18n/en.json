@@ -76,7 +76,8 @@
   },
 
   "chat": {
-    "search": "Search"
+    "search": "Search",
+    "start": "Start a conversation"
   },
 
   "view": "View",

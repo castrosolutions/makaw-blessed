@@ -76,7 +76,8 @@
   },
 
   "chat": {
-    "search": "Buscar"
+    "search": "Buscar",
+    "start": "Comienza una conversación"
   },
 
   "view": "Vista",
