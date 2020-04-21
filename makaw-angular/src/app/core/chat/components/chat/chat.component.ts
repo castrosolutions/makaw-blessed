@@ -54,18 +54,6 @@ export class ChatComponent implements OnInit, OnDestroy {
     this.mobileQuery = media.matchMedia("(max-width: 600px)");
     this._mobileQueryListener = () => changeDetectorRef.detectChanges();
     this.mobileQuery.addListener(this._mobileQueryListener);
-
-    // 1. Recupero mi propio usuario
-    //  1.1 Recupero mi id del servicio de authSession
-    //  1.2 Busco mi usuario en bbdd utilizando el id recuperado
-
-    // 2. Recuperar solo a la gente que sigo (Filtrado por web)
-    //  2.1  buscar en la base de datos la coleccion user following
-    //  2.2  following = arrayId.map((id) => users.find(user => user.id == id)
-
-    // 3. Recuperar una conversacion
-    //  3.1 Recupero el id de la ruta
-    //  3.2 Recupero el usuario de l bbbdd mediante el id
   }
 
   ngOnInit() {
@@ -90,8 +78,12 @@ export class ChatComponent implements OnInit, OnDestroy {
       )
       .subscribe(
         (data) => {
-          this.setThings(data);
-          this.startConvesation = false;
+          if (!data) this.startConvesation = true;
+          else {
+            this.generateChatId(data);
+            this.getChatById();
+            this.startConvesation = false;
+          }
         },
         (err) => console.log(err) // TODO HANDLE ERROR
       );
@@ -102,72 +94,42 @@ export class ChatComponent implements OnInit, OnDestroy {
     if (this.subscription) this.subscription.unsubscribe();
   }
 
-  getUser() {
-    this.authenticationService
-      .getStatus()
-      .pipe(
-        switchMap((status) =>
-          this.userService.getUserById(status.uid).valueChanges()
-        )
-      )
-      .subscribe(
-        (data) => {
-          this.me = data;
-          this.dataReady = true;
-        },
-        (err) => console.log(err)
-      );
+  generateChatId(data) {
+    this.userSelected = data; // Receptor
+    const myIDString = this.me.uid;
+    const ids = [myIDString, this.userSelected.uid].sort();
+    this.conversationID = ids.join("|");
   }
 
-  setThings(data) {
-    console.log(data);
+  getChatById() {
+    this.chatService.getConversation(this.conversationID).subscribe(
+      (data) => {
+        console.log(data);
+        this.textsFromDB = data;
+      },
+      (error) => {
+        console.log(error);
+      }
+    );
+  }
 
-    this.userSelected = data; // The other one dude
-
-    // const myIDString = this.authenticationService.currentUserId; // Me UID from auth
-    // const ids = [myIDString, this.user.uid].sort();
-    // this.conversationID = ids.join("|"); //ToString
-    // this.getUserLogged(); // search on DB through my UID
-    // this.getConversation();
+  receiveMessageFromChild($event) {
+    this.textMessage = $event;
+    this.sendMessage();
   }
 
   sendMessage() {
-    // const message = {
-    //   id: this.conversationID,
-    //   timestamp: Date.now(),
-    //   text: this.textMessage,
-    //   sender: this.authenticationService.currentUserId,
-    //   receiver: this.user.uid,
-    // };
-    // this.chatService.createConversation(message).then(() => {
-    //   this.textMessage = "";
-    //   this.updateScroll();
-    // });
-  }
-
-  getConversation() {
-    // this.chatService
-    //   .getConversation(this.conversationID)
-    //   .valueChanges()
-    //   .subscribe(
-    //     (data) => {
-    //       this.textsFromDB = data;
-    //     },
-    //     (error) => {
-    //       console.log(error);
-    //     }
-    //   );
-  }
-
-  getUserLogged() {
-    // let userID = this.authenticationService.currentUserId;
-    // this.userService
-    //   .getUserById(userID)
-    //   .valueChanges()
-    //   .subscribe(
-    //     (data) => (this.me = data),
-    //     (err) => console.log(err)
-    //   );
+    const message = {
+      chatId: this.conversationID,
+      timestamp: Date.now(),
+      text: this.textMessage,
+      sender: this.me.uid,
+      receiver: this.userSelected.uid,
+    };
+    this.chatService.createConversation(message).then(() => {
+      this.textMessage = "";
+      this.updateScroll();
+    });
   }
 
   getlocutor(id) {

@@ -4,7 +4,7 @@
       <div class="msg">
         <div class="bubble">
           <div class="txt">
-            <span class="name">{{ "Jorge Alberto" }}</span>
+            <span class="name">{{ receiver.firstName }}</span>
             <span class="timestamp">10:20 pm</span>
             <span class="message">
               {{ "Message" }}
@@ -16,30 +16,47 @@
     </div>
     <!-- receptor -->
 
-    <div>
+    <div *ngFor="let message of conversation">
       <div class="msg">
-        <div class="bubble alt">
+        <div class="bubble" [ngClass]="{ alt: message.sender == sender.uid }">
           <div class="txt">
-            <span class="name alt">{{ "Yo" }}</span>
-            <span class="timestamp">10:20 pm</span>
+            <span *ngIf="message.sender == receiver.uid" class="name">{{
+              receiver.firstName
+            }}</span>
+            <span *ngIf="message.sender == sender.uid" class="name alt">{{
+              sender.firstName
+            }}</span>
+            <span class="timestamp">{{
+              message.timestamp | date: "shortTime"
+            }}</span>
             <span class="message">
-              {{ "Que mas?" }}
+              {{ message.text }}
             </span>
           </div>
-          <div class="bubble-arrow alt"></div>
+          <div
+            class="bubble-arrow"
+            [ngClass]="{ alt: message.sender == sender.uid }"
+          ></div>
         </div>
       </div>
     </div>
+
     <!-- emisor -->
   </div>
   <!-- for -->
 </div>
 <!-- message textbox -->
 
-<div class="_messageControlsContainer">
-  <textarea class="form-control" rows="2"></textarea>
-
-  <div id="messageToolBar">
-    <a class="btn btn-primary btn-sm marri10 float-right">Send</a>
+<div class="container">
+  <div class="messageArea">
+    <textarea
+      [(ngModel)]="textMessage"
+      class="messageInput"
+      rows="2"
+      (keyup.enter)="sendMessage()"
+    ></textarea>
+    <button mat-fab color="primary" (click)="sendMessage()">
+      <mat-icon>send</mat-icon>
+    </button>
   </div>
 </div>

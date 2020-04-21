@@ -42,7 +42,13 @@
           </h1>
         </mat-toolbar>
         <div [style.marginTop.px]="mobileQuery.matches ? 56 : 0">
-          <chat-detail *ngIf="!startConvesation"></chat-detail>
+          <chat-detail
+            *ngIf="!startConvesation"
+            [sender]="me"
+            [receiver]="userSelected"
+            [conversation]="textsFromDB"
+            (messageEvent)="receiveMessageFromChild($event)"
+          ></chat-detail>
 
           <chat-start-conversation
             *ngIf="startConvesation"

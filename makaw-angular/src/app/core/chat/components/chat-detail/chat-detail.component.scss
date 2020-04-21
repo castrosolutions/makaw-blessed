@@ -102,7 +102,25 @@
     #fff9f9 100%
   ); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
   filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#fff9f9',GradientType=0 ); /* IE6-9 */
+
 }
+.messageArea{
+  display: flex;
+  flex-direction: row;
+}
+
+.messageInput{
+  width: 70vw;
+  margin-right: 1em;
+  border-radius: 1.5em;
+  font-size: 1em;
+  padding: 1em;
+}
+
+textarea:focus {
+  outline: none;
+}
+
 #messageToolBar > .item {
   display: inline-block;
   margin-right: 8px;
@@ -127,13 +145,6 @@ img.conversationPicture {
 }
 .pabo10 {
   padding-bottom: 10px;
-}
-
-body {
-  /*I ripped this image from the WhatsApp apk*/
-  /*This is WhatsApp's official BK color*/
-  background: #ece5dd;
-  font-family: "Helvetica Neue", Helvetica;
 }
 
 .container {

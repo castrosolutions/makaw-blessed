@@ -9,12 +9,14 @@ export class ChatService {
 
   createConversation(chat) {
     return this.angularFireStore
-      .collection(`chats/${chat.id}`)
+      .collection(`chats/${chat.chatId}/messages`)
       .doc(`${chat.timestamp}`)
       .set(chat);
   }
 
   getConversation(id) {
-    return this.angularFireStore.collection(`chats/${id}`);
+    return this.angularFireStore
+      .collection(`/chats/${id}/messages`)
+      .valueChanges();
   }
 }
