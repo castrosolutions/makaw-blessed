@@ -34,9 +34,46 @@
 
 .heading-title {
   display: block;
-  font-size: 60px;
+  font-size: 3.75em;
   font-weight: 400;
   letter-spacing: 35px;
+}
+
+@media (max-width: 1024px) {
+  .makaw-header {
+    margin: 11vh 1vh 1vh 1vh;
+    color: #fff;
+    text-transform: uppercase;
+  }
+
+  .heading-title {
+    display: block;
+    font-size: 3em;
+    font-weight: 400;
+    letter-spacing: 0.4em;
+  }
+  .registerCard {
+    margin: 0 5vh;
+  }
+}
+
+@media (max-width: 599px) {
+  .makaw-header {
+    margin: 11vh 1vh 1vh 1vh;
+    color: #fff;
+    text-transform: uppercase;
+    animation: none;
+  }
+
+  .heading-title {
+    display: block;
+    font-size: 2em;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+  }
+  .registerCard {
+    margin: 0 0;
+  }
 }
 
 .submit-btn {
