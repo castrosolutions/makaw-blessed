@@ -4,7 +4,7 @@ import { catchError } from "rxjs/operators";
 import { throwError } from "rxjs";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class UserfirestoreService {
   // All products

@@ -2,7 +2,7 @@ import { NgModule } from "@angular/core";
 import { Routes, RouterModule } from "@angular/router";
 import { HomeComponent } from "./components/home/home.component";
 import { FeedComponent } from "./components/feed/feed.component";
-import { ChatComponent } from "./components/chat/chat.component";
+import { ChatComponent } from "./chat/components/chat/chat.component";
 import { UsersComponent } from "./users/users.component";
 import { ProfileComponent } from "./components/profile/profile.component";
 import { SettingsComponent } from "./components/settings/settings.component";
@@ -19,7 +19,7 @@ const routes: Routes = [
     canActivate: [AuthenticationGuard],
   },
   { path: "feed", component: FeedComponent },
-  { path: "chat", component: ChatComponent },
+  { path: "chat/:id", component: ChatComponent },
   { path: "people", component: UsersComponent },
   { path: "profile", component: ProfileComponent },
   { path: "settings", component: SettingsComponent },

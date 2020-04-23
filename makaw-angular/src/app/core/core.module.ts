@@ -10,7 +10,7 @@ import { HttpClientModule } from "@angular/common/http";
 import { HomeComponent } from "./components/home/home.component";
 import { MatCardModule } from "@angular/material/card";
 import { FeedComponent } from "./components/feed/feed.component";
-import { ChatComponent } from "./components/chat/chat.component";
+
 import { UsersComponent } from "./users/users.component";
 import { ProfileComponent } from "./components/profile/profile.component";
 import { SettingsComponent } from "./components/settings/settings.component";
@@ -29,6 +29,10 @@ import { AreachartComponent } from "./dashboard/transactions/presentation/charts
 import { BarchartComponent } from "./dashboard/transactions/presentation/charts/barchart/barchart.component";
 import { PiechartComponent } from "./dashboard/transactions/presentation/charts/piechart/piechart.component";
 import { AosToken, aos } from "./aos";
+import { ChatComponent } from "./chat/components/chat/chat.component";
+import { SideListComponent } from "./chat/components/side-list/side-list.component";
+import { ChatDetailComponent } from "./chat/components/chat-detail/chat-detail.component";
+import { StartConversationComponent } from './chat/components/start-conversation/start-conversation.component';
 //Services
 
 @NgModule({
@@ -48,6 +52,9 @@ import { AosToken, aos } from "./aos";
     AreachartComponent,
     BarchartComponent,
     PiechartComponent,
+    SideListComponent,
+    ChatDetailComponent,
+    StartConversationComponent,
   ],
   imports: [
     CommonModule,
