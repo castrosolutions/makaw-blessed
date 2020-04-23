@@ -19,8 +19,9 @@
   <div class="cont">
     <mat-card
       class="mat-elevation-z8 marto10 marbo10 card1 reset-padding abstract-btn"
-      *ngFor="let user of users"
-      data-aos="fade-right"
+      *ngFor="let user of users; let i = index"
+      [attr.data-aos]="'zoom-out-right'"
+      [attr.data-aos-delay]="200 * i"
     >
       <mat-card-header class="header-card">
         <div

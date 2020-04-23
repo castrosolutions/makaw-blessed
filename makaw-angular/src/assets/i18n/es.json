@@ -70,6 +70,7 @@
   },
 
   "users": {
+    "search": "Buscar",
     "find": "Encuentra a un amigo",
     "plcholder": "Escribe un nombre, su usuario o una ciudad"
   },
@@ -80,6 +81,11 @@
     "media": "Posts",
     "following": "Siguiendo",
     "followers": "Seguidores"
+  },
+
+  "chat": {
+    "search": "Buscar",
+    "start": "Comienza una conversación"
   },
 
   "view": "Vista",

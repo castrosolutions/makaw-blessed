@@ -70,6 +70,7 @@
   },
 
   "users": {
+    "search": "Search",
     "find": "Find a friend",
     "plcholder": "Type a name an user or a city"
   },
@@ -80,6 +81,11 @@
     "media": "Posts",
     "following": "Following",
     "followers": "Followers"
+  },
+
+  "chat": {
+    "search": "Search",
+    "start": "Start a conversation"
   },
 
   "view": "View",

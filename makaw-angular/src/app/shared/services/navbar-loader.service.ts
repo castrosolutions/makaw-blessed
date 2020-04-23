@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { ItemNavbar } from "../models/item-navbar";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class NavbarLoaderService {
   itemsNavbar: ItemNavbar[];
@@ -11,43 +11,43 @@ export class NavbarLoaderService {
     let dashboard: ItemNavbar = {
       label: "Dashboard",
       logo: "dashboard",
-      route: "dashboard"
+      route: "dashboard",
     };
 
     let feed: ItemNavbar = {
       label: "Feed",
       logo: "home",
-      route: "feed"
+      route: "feed",
     };
 
     let chat: ItemNavbar = {
       label: "Chat",
       logo: "chat_bubble_outline",
-      route: "chat"
+      route: "chat/start-conversation",
     };
 
     let users: ItemNavbar = {
       label: "Users",
       logo: "people_alt",
-      route: "people"
+      route: "people",
     };
 
     let profile: ItemNavbar = {
       label: "Profile",
       logo: "account_circle",
-      route: "profile"
+      route: "profile",
     };
 
     let settings: ItemNavbar = {
       label: "Settings",
       logo: "build",
-      route: "settings"
+      route: "settings",
     };
 
     let signOut: ItemNavbar = {
       label: "Sign Out",
       logo: "meeting_room",
-      route: "sign-out"
+      route: "sign-out",
     };
 
     this.itemsNavbar = [
@@ -57,7 +57,7 @@ export class NavbarLoaderService {
       users,
       profile,
       settings,
-      signOut
+      signOut,
     ];
   }
 

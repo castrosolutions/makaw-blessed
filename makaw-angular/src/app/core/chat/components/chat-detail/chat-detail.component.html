@@ -1,0 +1,49 @@
+<div class="vh70 overscroll pabo10" id="messageArea">
+  <div id="messagesGroup">
+    <div *ngFor="let message of conversation">
+      <div class="msg">
+        <div class="bubble" [ngClass]="{ alt: message.sender == sender.uid }">
+          <div class="txt">
+            <span
+              *ngIf="message.sender == sender.uid || sender.uid == receiver.uid"
+              class="name alt"
+              >{{ sender.firstName }}</span
+            >
+            <span
+              *ngIf="
+                message.sender == receiver.uid && sender.uid != receiver.uid
+              "
+              class="name"
+              >{{ receiver.firstName }}</span
+            >
+
+            <span class="timestamp">{{
+              message.timestamp | date: "shortTime"
+            }}</span>
+            <span class="message">
+              {{ message.text }}
+            </span>
+          </div>
+          <div
+            class="bubble-arrow"
+            [ngClass]="{ alt: message.sender == sender.uid }"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="messageArea">
+    <textarea
+      [(ngModel)]="textMessage"
+      class="messageInput"
+      rows="2"
+      (keyup.enter)="sendMessage()"
+    ></textarea>
+    <button mat-fab color="primary" (click)="sendMessage()">
+      <mat-icon>send</mat-icon>
+    </button>
+  </div>
+</div>
