@@ -24,7 +24,7 @@
       <span class="mat-h1 username">@{{ user.userName }}</span>
     </div>
 
-    <span class="mat-h3 follow-data"
+    <!-- <span class="mat-h3 follow-data"
       ><span class="item">
         {{ "profile.following" | translate }}
         {{ " " }}
@@ -40,7 +40,7 @@
       <span class="item">
         SEGUIR
       </span>
-    </span>
+    </span> -->
     <span class="mat-h2 user"> {{ user.firstName }} {{ user.lastName }}</span>
     <span class="mat-h2 description"
       >{{ user.description || "This is my wondeful description" }}
@@ -58,7 +58,7 @@
     </mat-tab-group>
   </section>
 
-  <div *ngIf="!croppedImage">
+  <!-- <div *ngIf="!croppedImage">
     <span>Change photo</span> <br />
     <label class="custom-file-upload">
       <input type="file" (change)="fileChangeEvent($event)" />Upload file
@@ -80,5 +80,5 @@
     (imageLoaded)="imageLoaded()"
     (cropperReady)="cropperReady()"
     (loadImageFailed)="loadImageFailed()"
-  ></image-cropper>
+  ></image-cropper> -->
 </mat-card>
