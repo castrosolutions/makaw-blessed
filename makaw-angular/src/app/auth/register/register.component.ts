@@ -5,7 +5,7 @@ import {
   FormControl,
   Validators,
   FormBuilder,
-  AbstractControl
+  AbstractControl,
 } from "@angular/forms";
 import { Router } from "@angular/router";
 import { UserdatabaseService } from "../realtime-database/userdatabase.service";
@@ -14,11 +14,16 @@ import { UserfirestoreService } from "../fire-store/userfirestore.service";
 @Component({
   selector: "app-register",
   templateUrl: "./register.component.html",
-  styleUrls: ["./register.component.scss"]
+  styleUrls: ["./register.component.scss"],
 })
 export class RegisterComponent {
   private registerForm: FormGroup;
 
+  public genders = [
+    { value: "male", viewValue: "Male" },
+    { value: "female", viewValue: "Female" },
+    { value: "other", viewValue: "Other" },
+  ];
   constructor(
     private authenticationService: AuthenticationService,
     private formBuilder: FormBuilder,
@@ -32,7 +37,7 @@ export class RegisterComponent {
           Validators.compose([
             Validators.required,
             Validators.email,
-            Validators.maxLength(32)
+            Validators.maxLength(32),
           ])
         ),
         password: new FormControl(
@@ -40,7 +45,7 @@ export class RegisterComponent {
           Validators.compose([
             Validators.required,
             Validators.maxLength(32),
-            Validators.minLength(6)
+            Validators.minLength(6),
           ])
         ),
         password2: new FormControl(
@@ -55,7 +60,19 @@ export class RegisterComponent {
           "",
           Validators.compose([Validators.required])
         ),
-        birthday: new FormControl("", Validators.compose([Validators.required]))
+        birthday: new FormControl(
+          "",
+          Validators.compose([Validators.required])
+        ),
+        username: new FormControl(
+          "",
+          Validators.compose([Validators.required])
+        ),
+        city: new FormControl(""),
+        zip: new FormControl(""),
+        country: new FormControl("", Validators.compose([Validators.required])),
+        gender: new FormControl(""),
+        proffession: new FormControl(""),
       },
       { validator: this.passwordConfirming }
     );
@@ -83,10 +100,10 @@ export class RegisterComponent {
         this.registerForm.value.email,
         this.registerForm.value.password
       )
-      .then(data => {
+      .then((data) => {
         this.storeUserDetails(data);
       })
-      .catch(err => {
+      .catch((err) => {
         alert(`An error has occured when registering: ${err}`);
         this.registerForm.reset();
       });
@@ -98,11 +115,22 @@ export class RegisterComponent {
     //let user = { ...this.registerForm.value, uid: data.user.uid };
     // TODO match model
     let user = {
-      birthday: this.registerForm.value.birthday,
       email: this.registerForm.value.email,
+      uid: data.user.uid,
       firstName: this.registerForm.value.firstName,
       lastName: this.registerForm.value.lastName,
-      uid: data.user.uid
+      birthday: this.registerForm.value.birthday,
+      city: this.registerForm.value.city
+        ? this.registerForm.value.city
+        : "null",
+      zip: this.registerForm.value.zip ? this.registerForm.value.zip : 0,
+      country: this.registerForm.value.country,
+      gender: this.registerForm.value.gender
+        ? this.registerForm.value.gender
+        : "null",
+      proffession: this.registerForm.value.proffession
+        ? this.registerForm.value.proffession
+        : "null",
     };
     console.log(user);
 
@@ -112,7 +140,7 @@ export class RegisterComponent {
         alert(`Register was succesful`);
         this.router.navigate(["login"]);
       })
-      .catch(err => {
+      .catch((err) => {
         alert(`An error has occurred when storing: ${err}`);
         this.registerForm.reset();
       });

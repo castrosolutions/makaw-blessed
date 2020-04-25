@@ -63,6 +63,11 @@
                 <input matInput formControlName="email" />
               </mat-form-field>
 
+              <mat-form-field appearance="outline">
+                <mat-label>{{ "auth.username" | translate }}</mat-label>
+                <input matInput formControlName="username" />
+              </mat-form-field>
+
               <!-- Password -->
               <span
                 *ngIf="f.password.errors && f.password.errors.minlength"
@@ -86,9 +91,7 @@
                 <mat-label>{{ "auth.Password2" | translate }}</mat-label>
                 <input matInput formControlName="password2" type="password" />
               </mat-form-field>
-            </div>
 
-            <div class="col cell">
               <!-- First name -->
               <mat-form-field appearance="outline">
                 <mat-label>{{ "auth.FirstName" | translate }}</mat-label>
@@ -100,7 +103,9 @@
                 <mat-label>{{ "auth.LastName" | translate }}</mat-label>
                 <input matInput formControlName="lastName" />
               </mat-form-field>
+            </div>
 
+            <div class="col cell">
               <!-- Birhtday -->
               <mat-form-field appearance="outline">
                 <input
@@ -115,6 +120,38 @@
                   [for]="picker"
                 ></mat-datepicker-toggle>
                 <mat-datepicker #picker></mat-datepicker>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>{{ "auth.City" | translate }}</mat-label>
+                <input matInput formControlName="city" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>{{ "auth.Zip" | translate }}</mat-label>
+                <input matInput formControlName="zip" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>{{ "auth.Country" | translate }}</mat-label>
+                <input matInput formControlName="country" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>{{ "auth.Gender" | translate }}</mat-label>
+                <mat-select>
+                  <mat-option
+                    *ngFor="let gender of genders"
+                    [value]="gender.value"
+                  >
+                    {{ gender.viewValue }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>{{ "auth.Proffession" | translate }}</mat-label>
+                <input matInput formControlName="proffession" />
               </mat-form-field>
             </div>
           </div>
