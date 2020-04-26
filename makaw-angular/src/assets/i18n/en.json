@@ -34,7 +34,8 @@
     "YouHaveAnAccountSignHere": "You already have an account? Sign In here",
     "YouDontHaveAccount": "You don't have an account yet? Sign Up here",
     "ErrorLogin": "The user or password is incorrect",
-    "SuccsessLogin": "Login succesful!"
+    "SuccsessLogin": "Login succesful!",
+    "mandatoryFields": "Fields marked with an asterisk * are required"
   },
 
   "dashboard": {

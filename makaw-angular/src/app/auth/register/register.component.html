@@ -49,6 +49,7 @@
       <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
         <br />
         <div class="container">
+          <p>{{ "auth.mandatoryFields" | translate }}</p>
           <div class="row">
             <div class="col cell">
               <!-- email Section -->
@@ -59,12 +60,16 @@
                 {{ "auth.errorEmail" | translate }}
               </span>
               <mat-form-field appearance="outline">
-                <mat-label>{{ "auth.email" | translate }}</mat-label>
+                <mat-label
+                  >{{ "auth.email" | translate }}<small>*</small></mat-label
+                >
                 <input matInput formControlName="email" />
               </mat-form-field>
 
               <mat-form-field appearance="outline">
-                <mat-label>{{ "auth.username" | translate }}</mat-label>
+                <mat-label
+                  >{{ "auth.username" | translate }}<small>*</small></mat-label
+                >
                 <input matInput formControlName="username" />
               </mat-form-field>
 
@@ -76,7 +81,9 @@
                 {{ "auth.errorPass" | translate }}
               </span>
               <mat-form-field appearance="outline">
-                <mat-label>{{ "auth.Password" | translate }}</mat-label>
+                <mat-label
+                  >{{ "auth.Password" | translate }}<small>*</small></mat-label
+                >
                 <input
                   matInput
                   formControlName="password"
@@ -97,7 +104,7 @@
                 *ngIf="f.password.value != f.password2.value"
                 class="mat-small error"
               >
-                {{ "auth.errorPass2" | translate }}
+                {{ "auth.errorPass2" | translate }}<small>*</small>
               </span>
               <mat-form-field appearance="outline">
                 <mat-label>{{ "auth.Password2" | translate }}</mat-label>
@@ -111,13 +118,17 @@
 
               <!-- First name -->
               <mat-form-field appearance="outline">
-                <mat-label>{{ "auth.FirstName" | translate }}</mat-label>
+                <mat-label
+                  >{{ "auth.FirstName" | translate }}<small>*</small></mat-label
+                >
                 <input matInput formControlName="firstName" />
               </mat-form-field>
 
               <!-- Last name -->
               <mat-form-field appearance="outline">
-                <mat-label>{{ "auth.LastName" | translate }}</mat-label>
+                <mat-label
+                  >{{ "auth.LastName" | translate }}<small>*</small></mat-label
+                >
                 <input matInput formControlName="lastName" />
               </mat-form-field>
             </div>
@@ -131,7 +142,9 @@
                   [matDatepicker]="picker"
                   placeholder="MM/dd/YYYY"
                 />
-                <mat-label>{{ "auth.Birthday" | translate }}</mat-label>
+                <mat-label
+                  >{{ "auth.Birthday" | translate }}<small>*</small></mat-label
+                >
                 <mat-datepicker-toggle
                   matSuffix
                   [for]="picker"
@@ -140,7 +153,9 @@
               </mat-form-field>
 
               <mat-form-field appearance="outline">
-                <mat-label>{{ "auth.Country" | translate }}</mat-label>
+                <mat-label
+                  >{{ "auth.Country" | translate }}<small>*</small></mat-label
+                >
                 <mat-select formControlName="country">
                   <mat-option
                     *ngFor="let country of countries"

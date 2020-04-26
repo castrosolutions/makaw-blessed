@@ -34,7 +34,8 @@
     "YouHaveAnAccountSignHere": "Ya tienes una cuenta? Entra aquí",
     "YouDontHaveAccount": "No tienes cuenta todavia? Regístrate aqui",
     "ErrorLogin": "El usuario o la contraseña que has introducido son incorrectos",
-    "SuccsessLogin": "Logueado con éxito!"
+    "SuccsessLogin": "Logueado con éxito!",
+    "mandatoryFields": "Los campos marcados con asterísco * son obligatorios"
   },
 
   "dashboard": {
