@@ -76,6 +76,14 @@
     "plcholder": "Escribe un nombre, su usuario o una ciudad"
   },
 
+  "profile": {
+    "edit": "Editar Perfil",
+    "publications": "Publicaciones",
+    "media": "Posts",
+    "following": "Siguiendo",
+    "followers": "Seguidores"
+  },
+
   "chat": {
     "search": "Buscar",
     "start": "Comienza una conversación"

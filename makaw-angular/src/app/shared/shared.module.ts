@@ -24,6 +24,7 @@ import {
   MatListModule,
   MatCardModule,
   MatSelectModule,
+  MatTabsModule,
 } from "@angular/material";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { DialogBoxComponent } from "./components/dialog-box/dialog-box.component";
@@ -68,6 +69,7 @@ import { NotFoundComponent } from "./components/not-found/not-found.component";
     MatCardModule,
     MatPaginatorModule,
     MatSelectModule,
+    MatTabsModule,
     TranslateModule,
     HttpClientModule,
     FormsModule,
@@ -104,6 +106,7 @@ import { NotFoundComponent } from "./components/not-found/not-found.component";
     MatListModule,
     MatCardModule,
     MatSelectModule,
+    MatTabsModule,
     NavbartopComponent,
     SearchPipe,
   ],

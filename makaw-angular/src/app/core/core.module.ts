@@ -12,7 +12,7 @@ import { MatCardModule } from "@angular/material/card";
 import { FeedComponent } from "./components/feed/feed.component";
 
 import { UsersComponent } from "./users/users.component";
-import { ProfileComponent } from "./components/profile/profile.component";
+import { ProfileComponent } from "./profile/profile.component";
 import { SettingsComponent } from "./components/settings/settings.component";
 import { SignOutComponent } from "./components/sign-out/sign-out.component";
 import { SharedModule } from "../shared/shared.module";
@@ -29,10 +29,14 @@ import { AreachartComponent } from "./dashboard/transactions/presentation/charts
 import { BarchartComponent } from "./dashboard/transactions/presentation/charts/barchart/barchart.component";
 import { PiechartComponent } from "./dashboard/transactions/presentation/charts/piechart/piechart.component";
 import { AosToken, aos } from "./aos";
+import { ImageCropperModule } from "ngx-image-cropper";
+import { AngularFireModule } from "@angular/fire";
+import { AngularFireStorageModule } from "@angular/fire/storage";
+import { environment } from "src/environments/environment";
 import { ChatComponent } from "./chat/components/chat/chat.component";
 import { SideListComponent } from "./chat/components/side-list/side-list.component";
 import { ChatDetailComponent } from "./chat/components/chat-detail/chat-detail.component";
-import { StartConversationComponent } from './chat/components/start-conversation/start-conversation.component';
+import { StartConversationComponent } from "./chat/components/start-conversation/start-conversation.component";
 //Services
 
 @NgModule({
@@ -65,6 +69,9 @@ import { StartConversationComponent } from './chat/components/start-conversation
     ChartsModule,
     MatCardModule,
     SharedModule,
+    ImageCropperModule,
+    AngularFireModule.initializeApp(environment.firebase),
+    AngularFireStorageModule,
   ],
   providers: [
     TransactionsJsonServerService,

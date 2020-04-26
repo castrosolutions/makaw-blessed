@@ -2,12 +2,12 @@ import { Injectable } from "@angular/core";
 import { AngularFireAuth } from "@angular/fire/auth";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class AuthenticationService {
   authState: any = null;
   constructor(private angularFireAuth: AngularFireAuth) {
-    this.angularFireAuth.authState.subscribe(auth => (this.authState = auth));
+    this.angularFireAuth.authState.subscribe((auth) => (this.authState = auth));
   }
 
   loginWithEmail(email: string, password: string) {
@@ -23,6 +23,7 @@ export class AuthenticationService {
   }
 
   getStatus() {
+    this.angularFireAuth.authState.subscribe((auth) => (this.authState = auth));
     return this.angularFireAuth.authState;
   }
 

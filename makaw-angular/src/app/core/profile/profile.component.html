@@ -1,0 +1,84 @@
+<div class="profileContainer"></div>
+<mat-card
+  *ngIf="dataReady"
+  class="mat-elevation-z8 reset-padding"
+  data-aos="fade-right"
+>
+  <div class="cover-page">
+    <img
+      [src]="user.cover || 'assets/img/coverl2.png'"
+      alt="Cover page"
+      class="cover-page__image"
+    />
+  </div>
+  <div class="lower_filler">
+    <div class="profile_page">
+      <img
+        [src]="croppedImage || user.avatar || 'assets/img/generic_avatar.png'"
+        class="profile_page-picture"
+      />
+    </div>
+  </div>
+  <section class="information">
+    <div class="username-section">
+      <span class="mat-h1 username">@{{ user.userName }}</span>
+    </div>
+
+    <!-- <span class="mat-h3 follow-data"
+      ><span class="item">
+        {{ "profile.following" | translate }}
+        {{ " " }}
+        {{ user.following }}
+        {{ "2 " }}
+      </span>
+      <span class="item">
+        {{ "profile.followers" | translate }}
+        {{ " " }}
+        {{ user.following }}
+        {{ "3" }}
+      </span>
+      <span class="item">
+        SEGUIR
+      </span>
+    </span> -->
+    <span class="mat-h2 user"> {{ user.firstName }} {{ user.lastName }}</span>
+    <span class="mat-h2 description"
+      >{{ user.description || "This is my wondeful description" }}
+    </span>
+  </section>
+  <section class="content">
+    <mat-tab-group mat-align-tabs="center">
+      <mat-tab label="{{ 'profile.media' | translate }}">
+        {{ "profile.media" | translate }}
+      </mat-tab>
+      <mat-tab label="{{ 'profile.publications' | translate }}">
+        {{ "profile.publications" | translate }}
+      </mat-tab>
+      <!-- <mat-tab label="Third"> {{"profile."}} </mat-tab> -->
+    </mat-tab-group>
+  </section>
+
+  <!-- <div *ngIf="!croppedImage">
+    <span>Change photo</span> <br />
+    <label class="custom-file-upload">
+      <input type="file" (change)="fileChangeEvent($event)" />Upload file
+    </label>
+  </div>
+
+  <div *ngIf="croppedImage">
+    <a (click)="updatePhoto()" class="btn btn-primary btn-block"
+      >Save new photo</a
+    >
+  </div>
+
+  <image-cropper
+    [imageChangedEvent]="imageChangedEvent"
+    [maintainAspectRatio]="true"
+    [aspectRatio]="1 / 1"
+    format="png"
+    (imageCropped)="imageCropped($event)"
+    (imageLoaded)="imageLoaded()"
+    (cropperReady)="cropperReady()"
+    (loadImageFailed)="loadImageFailed()"
+  ></image-cropper> -->
+</mat-card>
