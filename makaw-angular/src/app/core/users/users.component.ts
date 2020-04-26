@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, AfterViewChecked } from "@angular/core";
 import { UserfirestoreService } from "src/app/auth/fire-store/userfirestore.service";
 import { catchError } from "rxjs/operators";
 import { EMPTY, Subject } from "rxjs";
@@ -10,6 +10,7 @@ import * as AOS from "aos";
   styleUrls: ["./users.component.scss"],
 })
 export class UsersComponent implements OnInit {
+  hover: boolean = false;
   inputVar: string = "";
   users$ = this.userFireStoreService.users$.pipe(
     catchError((err) => {
@@ -28,5 +29,9 @@ export class UsersComponent implements OnInit {
       duration: 800,
       easing: "ease-in-out",
     });
+  }
+
+  restartDelay() {
+    this.hover = true;
   }
 }

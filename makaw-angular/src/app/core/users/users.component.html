@@ -21,7 +21,8 @@
       class="mat-elevation-z8 marto10 marbo10 card1 reset-padding abstract-btn"
       *ngFor="let user of users; let i = index"
       [attr.data-aos]="'zoom-out-right'"
-      [attr.data-aos-delay]="200 * i"
+      [attr.data-aos-delay]="hover ? 0 : 200 * i"
+      (mouseenter)="restartDelay()"
     >
       <mat-card-header class="header-card">
         <div
