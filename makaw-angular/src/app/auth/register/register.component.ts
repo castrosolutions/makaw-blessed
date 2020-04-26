@@ -118,6 +118,7 @@ export class RegisterComponent {
     // TODO match model
     let user = {
       email: this.registerForm.value.email,
+      userName: this.registerForm.value.username,
       uid: data.user.uid,
       firstName: this.registerForm.value.firstName,
       lastName: this.registerForm.value.lastName,
