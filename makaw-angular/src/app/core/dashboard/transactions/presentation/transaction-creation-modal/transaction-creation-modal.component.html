@@ -16,16 +16,6 @@
       <!-- TRANSACTION TYPE -->
 
       <div class="my-entry-container">
-        <!-- <mat-chip-list class="marbo20 mat-body" style="margin: auto">
-          <div class="marbo20" aria-label="Fish selection">
-            <mat-chip color="primary" selected style="padding: 0 10px">{{
-              "transactions.Income" | translate
-            }}</mat-chip>
-            <mat-chip color="accent" selected>{{
-              "transactions.Expense" | translate
-            }}</mat-chip>
-          </div>
-        </mat-chip-list> -->
         <mat-button-toggle-group
           #group="matButtonToggleGroup"
           class="toggle-button-style"
@@ -76,7 +66,7 @@
           <input
             matInput
             [matDatepicker]="picker"
-            placeholder="{{ transaction.date | date: 'shortDate' }} mm/dd/yyyy"
+            placeholder="{{ transaction.date | date: 'shortDate' }} dd/mm/yyyy"
             [(ngModel)]="transaction.date"
           />
           <mat-datepicker-toggle

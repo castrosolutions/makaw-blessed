@@ -1,7 +1,7 @@
 import { Injectable, OnInit, OnChanges } from "@angular/core";
 import {
   AngularFirestore,
-  AngularFirestoreDocument
+  AngularFirestoreDocument,
 } from "@angular/fire/firestore";
 import { Observable } from "rxjs";
 import { Transaction } from "../../../model/transaction";
@@ -9,7 +9,7 @@ import { AuthenticationService } from "src/app/auth/fire-auth/authentication.ser
 import { log } from "util";
 
 @Injectable({
-  providedIn: "root"
+  providedIn: "root",
 })
 export class TransactionsStoreService {
   constructor(
@@ -39,7 +39,9 @@ export class TransactionsStoreService {
 
   getAllTransactions() {
     return this.angularFireStore
-      .collection(`transactions`, ref => ref.where("tid", "==", this.getUser()))
+      .collection(`transactions`, (ref) =>
+        ref.where("tid", "==", this.getUser())
+      )
       .valueChanges();
   }
 

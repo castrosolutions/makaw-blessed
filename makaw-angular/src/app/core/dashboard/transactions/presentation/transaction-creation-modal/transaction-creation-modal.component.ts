@@ -4,7 +4,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material";
 @Component({
   selector: "app-transaction-creation-modal",
   templateUrl: "./transaction-creation-modal.component.html",
-  styleUrls: ["./transaction-creation-modal.component.scss"]
+  styleUrls: ["./transaction-creation-modal.component.scss"],
 })
 export class TransactionCreationModalComponent {
   // Modal stuff
@@ -64,6 +64,7 @@ export class TransactionCreationModalComponent {
 
   private validateData() {
     if (this.emptyFields()) return false;
+    console.log("date", this.transaction.date);
     let date = new Date(this.transaction.date);
     this.transaction.date = date.getTime();
     let amount = Math.abs(this.transaction.amount);

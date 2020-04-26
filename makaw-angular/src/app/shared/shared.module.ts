@@ -25,6 +25,7 @@ import {
   MatCardModule,
   MatSelectModule,
   MatTabsModule,
+  MAT_DATE_LOCALE,
 } from "@angular/material";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { DialogBoxComponent } from "./components/dialog-box/dialog-box.component";
@@ -75,6 +76,7 @@ import { NotFoundComponent } from "./components/not-found/not-found.component";
     FormsModule,
     ReactiveFormsModule,
   ],
+  providers: [{ provide: MAT_DATE_LOCALE, useValue: "en-GB" }],
   entryComponents: [DialogBoxComponent],
   exports: [
     NotFoundComponent,
