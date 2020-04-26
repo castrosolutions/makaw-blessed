@@ -10,6 +10,7 @@ import {
 import { Router } from "@angular/router";
 import { UserdatabaseService } from "../realtime-database/userdatabase.service";
 import { UserfirestoreService } from "../fire-store/userfirestore.service";
+import { ProfileModelData } from "src/app/models/profile.model";
 
 @Component({
   selector: "app-register",
@@ -18,18 +19,19 @@ import { UserfirestoreService } from "../fire-store/userfirestore.service";
 })
 export class RegisterComponent {
   private registerForm: FormGroup;
+  public genders;
+  public countries;
+  public jobs;
+  public hide = true;
 
-  public genders = [
-    { value: "male", viewValue: "Male" },
-    { value: "female", viewValue: "Female" },
-    { value: "other", viewValue: "Other" },
-  ];
   constructor(
     private authenticationService: AuthenticationService,
     private formBuilder: FormBuilder,
     private router: Router,
-    private userService: UserfirestoreService
+    private userService: UserfirestoreService,
+    private modelData: ProfileModelData
   ) {
+    this.loadModelData();
     this.registerForm = formBuilder.group(
       {
         email: new FormControl(
@@ -144,5 +146,10 @@ export class RegisterComponent {
         alert(`An error has occurred when storing: ${err}`);
         this.registerForm.reset();
       });
+  }
+
+  loadModelData() {
+    this.genders = this.modelData.genders;
+    this.countries = this.modelData.countries;
   }
 }

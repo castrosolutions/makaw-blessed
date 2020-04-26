@@ -77,7 +77,19 @@
               </span>
               <mat-form-field appearance="outline">
                 <mat-label>{{ "auth.Password" | translate }}</mat-label>
-                <input matInput formControlName="password" type="password" />
+                <input
+                  matInput
+                  formControlName="password"
+                  [type]="hide ? 'password' : 'text'"
+                  (cut)="$event.preventDefault()"
+                  (copy)="$event.preventDefault()"
+                />
+                <mat-icon
+                  matSuffix
+                  (click)="hide = !hide"
+                  style="cursor: pointer;"
+                  >{{ hide ? "visibility_off" : "visibility" }}</mat-icon
+                >
               </mat-form-field>
 
               <!-- Repeat Password -->
@@ -89,7 +101,12 @@
               </span>
               <mat-form-field appearance="outline">
                 <mat-label>{{ "auth.Password2" | translate }}</mat-label>
-                <input matInput formControlName="password2" type="password" />
+                <input
+                  matInput
+                  formControlName="password2"
+                  type="password"
+                  (paste)="$event.preventDefault()"
+                />
               </mat-form-field>
 
               <!-- First name -->
@@ -123,6 +140,22 @@
               </mat-form-field>
 
               <mat-form-field appearance="outline">
+                <mat-label>{{ "auth.Country" | translate }}</mat-label>
+                <mat-select formControlName="country">
+                  <mat-option
+                    *ngFor="let country of countries"
+                    [value]="country.name"
+                  >
+                    <span
+                      class="flag-icon flag-icon-{{ country.id | lowercase }}"
+                    >
+                    </span>
+                    {{ country.name | titlecase }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
                 <mat-label>{{ "auth.City" | translate }}</mat-label>
                 <input matInput formControlName="city" />
               </mat-form-field>
@@ -133,18 +166,13 @@
               </mat-form-field>
 
               <mat-form-field appearance="outline">
-                <mat-label>{{ "auth.Country" | translate }}</mat-label>
-                <input matInput formControlName="country" />
-              </mat-form-field>
-
-              <mat-form-field appearance="outline">
                 <mat-label>{{ "auth.Gender" | translate }}</mat-label>
-                <mat-select>
+                <mat-select formControlName="gender">
                   <mat-option
                     *ngFor="let gender of genders"
                     [value]="gender.value"
                   >
-                    {{ gender.viewValue }}
+                    {{ gender.value | titlecase }}
                   </mat-option>
                 </mat-select>
               </mat-form-field>
