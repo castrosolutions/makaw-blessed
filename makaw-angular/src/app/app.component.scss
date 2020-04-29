@@ -54,6 +54,36 @@ $color-error: #e41212;
   outline: none;
 }
 
+.btn-small {
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 6px 28px;
+  display: inline-block;
+  border-radius: 100px;
+  transition: all 0.2s;
+}
+
+.btn-small:link,
+.btn-small:visited {
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 15px 40px;
+  display: inline-block;
+  border-radius: 100px;
+  transition: all 0.2s;
+}
+
+.btn-small:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* x,y,blur */
+}
+
+.btn-small:active {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 10px rgb(98, 0, 255, 0.2); /* x,y,blur */
+  outline: none;
+}
+
 .btn--white {
   background-color: white;
   color: #777;
@@ -77,6 +107,47 @@ $color-error: #e41212;
   background-image: $main-theme;
 }
 
+.green-gradient:hover,
+.green-gradient {
+  background-image: $green-color;
+}
+
+.purple-gradient:hover,
+.purple-gradient {
+  background-image: $purple-color;
+}
+
+.blue-gradient:hover,
+.blue-gradient {
+  background-image: $blue-color;
+}
+
+/* Card Style*/
+.float-right {
+  float: right;
+}
+
+.reset-padding.mat-card {
+  padding: 0;
+}
+.header-card {
+  color: white;
+  border-style: solid;
+  border-width: 0px 0px 0.2px 0px;
+  padding: 0.5em;
+}
+.content-card {
+  padding: 0 16px;
+}
+
+.footer-card {
+  background-color: #efefef;
+  border-style: solid;
+  border-width: 0px 0px 0.2px 0px;
+  padding: 0 1em;
+  max-height: 4em;
+}
+
 @keyframes moveInLeft {
   0% {
     opacity: 0;
@@ -96,4 +167,29 @@ $color-error: #e41212;
 
 .svgBlue {
   fill: #2f9dd1;
+}
+
+.abstract-btn {
+  display: inline-block;
+  transition: all 0.2s;
+}
+
+.abstract-btn:link,
+.abstract-btn:visited {
+  display: inline-block;
+  transition: all 0.2s;
+  transition-duration: 0.2s !important;
+}
+
+.abstract-btn:hover {
+  transform: translateY(-3px);
+  transition-duration: 0.2s !important;
+  box-shadow: 0px 10px 60px rgba(0, 0, 0, 0.4); /* x,y,blur */
+}
+
+.abstract-btn:active,
+.abstract-btn:focus {
+  transform: translateY(-1px);
+  transition-duration: 0.2s !important;
+  box-shadow: 0 55px 100px rgba(0, 0, 0, 0.2); /* x,y,blur */
 }

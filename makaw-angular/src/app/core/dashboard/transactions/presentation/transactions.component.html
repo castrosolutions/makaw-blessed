@@ -6,15 +6,18 @@
 
 <div *ngIf="ready" class="bootstrap-wrapper">
   <div class="row">
-    <div class="col-md-8">
-      <app-table
-        [receivedColumns]="tableHeaders3"
-        [receivedRows]="transaction$"
-        (deletedRow)="deleteTransaction($event)"
-        (updatedRow)="updateTransaction($event)"
-        (newRow)="createTransaction($event)"
-      ></app-table>
+    <div class="col-md-12">
+      <app-charts [transaction$]="transaction$"> </app-charts>
+
+      <div data-aos="zoom-in">
+        <app-table
+          [receivedColumns]="tableHeaders3"
+          [receivedRows]="transaction$"
+          (deletedRow)="deleteTransaction($event)"
+          (updatedRow)="updateTransaction($event)"
+          (newRow)="createTransaction($event)"
+        ></app-table>
+      </div>
     </div>
-    <div class="col-md-4"></div>
   </div>
 </div>

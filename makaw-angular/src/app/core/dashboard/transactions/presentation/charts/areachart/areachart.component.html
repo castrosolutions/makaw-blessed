@@ -1,0 +1,62 @@
+<div *ngIf="chartReady">
+  <mat-card
+    class="mat-elevation-z8 marto10 marbo10 reset-padding"
+    data-aos="zoom-in"
+  >
+    <div class="header-card main-gradient">
+      <i class="fas fa-chart-line"> </i>
+      <span class="mat-body-strong"> {{ "charts.lineChart" | translate }}</span>
+
+      <div class="float-right">
+        <span>
+          {{ "transactions.currentBalance" | translate }}
+          <span>{{ currentAmount | number: "1.2-2" }}</span></span
+        >
+      </div>
+    </div>
+    <div class="content-card">
+      <mat-card-content>
+        <ng-container>
+          <canvas
+            baseChart
+            width="100%"
+            height="29wh"
+            [datasets]="lineChartData"
+            [labels]="dates"
+            [options]="lineChartOptions"
+            [colors]="lineChartColors"
+            [legend]="lineChartLegend"
+            [chartType]="lineChartType"
+            [plugins]="lineChartPlugins"
+          >
+            ></canvas
+          >
+        </ng-container>
+      </mat-card-content>
+    </div>
+    <div class="footer-card main-gradient">
+      <mat-card-actions>
+        <button
+          mat-button
+          [matMenuTriggerFor]="view"
+          class="btn-small btn-component"
+        >
+          {{ "view" | translate }}
+          <i class="fas fa-caret-down"></i>
+        </button>
+      </mat-card-actions>
+    </div>
+  </mat-card>
+</div>
+
+<mat-menu #view="matMenu">
+  <button mat-menu-item (click)="paintByDay()">
+    {{ "transactions.groupByDay" | translate }}
+  </button>
+  <button mat-menu-item (click)="paintByMonth()">
+    {{ "transactions.groupByMonth" | translate }}
+  </button>
+  <button mat-menu-item (click)="paintByYear()">
+    {{ "transactions.groupByYear" | translate }}
+  </button>
+</mat-menu>

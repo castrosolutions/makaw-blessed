@@ -13,6 +13,7 @@
     "Register": "Regístrate",
     "RegisterGoogle": "Regístrate con Google",
     "User": "Usuario",
+    "username": "Nombre de usuario",
     "email": "Correo electrónico",
     "Password": "Contraseña",
     "Password2": "Repite la contraseña",
@@ -33,7 +34,8 @@
     "YouHaveAnAccountSignHere": "Ya tienes una cuenta? Entra aquí",
     "YouDontHaveAccount": "No tienes cuenta todavia? Regístrate aqui",
     "ErrorLogin": "El usuario o la contraseña que has introducido son incorrectos",
-    "SuccsessLogin": "Logueado con éxito!"
+    "SuccsessLogin": "Logueado con éxito!",
+    "mandatoryFields": "Los campos marcados con asterísco * son obligatorios"
   },
 
   "dashboard": {
@@ -53,9 +55,42 @@
     "newTransaction": "Nueva transacción",
     "Type": "Tipo",
     "Income": "Ingreso",
-    "Expense": "Gasto"
+    "Expense": "Gasto",
+    "both": "Ambos (Gastos e ingresos)",
+    "currentBalance": "Balance actual",
+    "groupByMonth": "Agrupar por mes",
+    "groupByDay": "Agrupar por dia",
+    "groupByYear": "Agrupar por año",
+    "allFromBegin": "Todas (desde el inicio)",
+    "currentMonth": "Mes actual"
   },
 
+  "charts": {
+    "lineChart": "Gráfico lineal",
+    "barChart": "Gráfico de barras",
+    "pieChart": "Gráfico circular"
+  },
+
+  "users": {
+    "search": "Buscar",
+    "find": "Encuentra a un amigo",
+    "plcholder": "Escribe un nombre, su usuario o una ciudad"
+  },
+
+  "profile": {
+    "edit": "Editar Perfil",
+    "publications": "Publicaciones",
+    "media": "Posts",
+    "following": "Siguiendo",
+    "followers": "Seguidores"
+  },
+
+  "chat": {
+    "search": "Buscar",
+    "start": "Comienza una conversación"
+  },
+
+  "view": "Vista",
   "Delete": "Eliminar",
   "Cancel": "Cancelar",
   "Create": "Crear",

@@ -13,6 +13,7 @@
     "Register": "Sign Up",
     "RegisterGoogle": "Sign Up with Google",
     "User": "User",
+    "username": "User name",
     "email": "Email",
     "Password": "Password",
     "Password2": "Repeat password",
@@ -33,7 +34,8 @@
     "YouHaveAnAccountSignHere": "You already have an account? Sign In here",
     "YouDontHaveAccount": "You don't have an account yet? Sign Up here",
     "ErrorLogin": "The user or password is incorrect",
-    "SuccsessLogin": "Login succesful!"
+    "SuccsessLogin": "Login succesful!",
+    "mandatoryFields": "Fields marked with an asterisk * are required"
   },
 
   "dashboard": {
@@ -53,9 +55,42 @@
     "newTransaction": "New transaction",
     "Type": "Type",
     "Income": "Income",
-    "Expense": "Expense"
+    "Expense": "Expense",
+    "both": "Both",
+    "currentBalance": "Current balance",
+    "groupByMonth": "Group by month",
+    "groupByDay": "Group by day",
+    "groupByYear": "Group by year",
+    "allFromBegin": "All  (from the beginning)",
+    "currentMonth": "Mes actual"
   },
 
+  "charts": {
+    "lineChart": "Line chart",
+    "barChart": "Bar Chart",
+    "pieChart": "Pie Chart"
+  },
+
+  "users": {
+    "search": "Search",
+    "find": "Find a friend",
+    "plcholder": "Type a name an user or a city"
+  },
+
+  "profile": {
+    "edit": "Edit Profile",
+    "publications": "Publications",
+    "media": "Posts",
+    "following": "Following",
+    "followers": "Followers"
+  },
+
+  "chat": {
+    "search": "Search",
+    "start": "Start a conversation"
+  },
+
+  "view": "View",
   "Delete": "Delete",
   "Cancel": "Cancel",
   "Create": "Create",

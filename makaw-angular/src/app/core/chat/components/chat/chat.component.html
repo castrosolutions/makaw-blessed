@@ -1,0 +1,60 @@
+<div>
+  <div
+    class="example-container"
+    [class.example-is-mobile]="mobileQuery.matches"
+  >
+    <mat-sidenav-container class="example-sidenav-container">
+      <mat-sidenav
+        #snav
+        [mode]="mobileQuery.matches ? 'over' : 'side'"
+        [fixedInViewport]="mobileQuery.matches"
+        fixedTopGap="56"
+        [style.width.px]="235"
+      >
+        <div class="sidenav-container"></div>
+
+        <mat-nav-list class="spliter">
+          <div class="searcher">
+            <mat-form-field appearance="outline" class="searcher-background">
+              <mat-label>{{ "chat.search" | translate }}</mat-label>
+              <input matInput [(ngModel)]="searchString" />
+            </mat-form-field>
+          </div>
+          <div *ngIf="users$ | Search: searchString | async as users">
+            <a
+              mat-list-item
+              routerLink="/chat/{{ user.uid }}"
+              *ngFor="let user of users"
+              >{{ user.firstName }}</a
+            >
+          </div>
+        </mat-nav-list>
+      </mat-sidenav>
+
+      <mat-sidenav-content>
+        <mat-toolbar class="example-toolbar styled-navbar">
+          <button mat-icon-button (click)="snav.toggle()">
+            <mat-icon>search</mat-icon>
+          </button>
+          <h1 *ngIf="startConvesation" class="example-app-name">Chat</h1>
+          <h1 *ngIf="!startConvesation" class="example-app-name">
+            {{ userSelected.firstName }} {{ userSelected.lastName }}
+          </h1>
+        </mat-toolbar>
+        <div [style.marginTop.px]="mobileQuery.matches ? 56 : 0">
+          <chat-detail
+            *ngIf="!startConvesation"
+            [sender]="me"
+            [receiver]="userSelected"
+            [conversation]="textsFromDB"
+            (messageEvent)="receiveMessageFromChild($event)"
+          ></chat-detail>
+
+          <chat-start-conversation
+            *ngIf="startConvesation"
+          ></chat-start-conversation>
+        </div>
+      </mat-sidenav-content>
+    </mat-sidenav-container>
+  </div>
+</div>

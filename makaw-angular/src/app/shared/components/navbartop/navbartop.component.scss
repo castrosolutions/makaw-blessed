@@ -1,5 +1,4 @@
 :host {
-  background-color: tomato;
   display: flex;
   flex-direction: column;
   position: absolute;
@@ -8,17 +7,17 @@
   left: 0;
   right: 0;
   max-height: 0;
+
+  ::ng-deep .mat-toolbar {
+    background-color: #4268d3;
+  }
 }
 .example-toolbar {
   position: fixed;
-
-  //box-shadow: 0px 8px 25px 0px rgba(53, 53, 53, 0.66);
-  /* Make sure the toolbar will stay on top of the content as it scrolls past. */
   z-index: 2;
 }
 .styled-navbar {
   background-image: linear-gradient(to right, #4268d3, #584cd1);
-  //box-shadow: 0px 8px 25px 0px rgba(190, 210, 232, 0.66);
   z-index: 2;
   display: flex;
 }

@@ -1,0 +1,67 @@
+<div>
+  <mat-card
+    class="mat-elevation-z8 marto10 marbo10 reset-padding"
+    data-aos="fade-left"
+  >
+    <div class="header-card main-gradient">
+      <i class="fas fa-chart-pie"> </i>
+      <span class="mat-body-strong"> {{ "charts.pieChart" | translate }}</span>
+    </div>
+    <div class="content-card">
+      <mat-card-content>
+        <ng-container>
+          <canvas
+            width="100%"
+            height="100"
+            baseChart
+            [data]="pieChartData"
+            [labels]="pieChartLabels"
+            [chartType]="pieChartType"
+            [colors]="pieChartColors"
+          ></canvas>
+        </ng-container>
+      </mat-card-content>
+    </div>
+    <div class="footer-card main-gradient">
+      <mat-card-actions>
+        <a
+          mat-button
+          [matMenuTriggerFor]="viewDates"
+          class="btn-small btn-component"
+        >
+          {{ "view" | translate }}
+          <i class="fas fa-caret-down"></i>
+        </a>
+        <a
+          mat-button
+          [matMenuTriggerFor]="viewType"
+          class="btn-small btn-component"
+        >
+          {{ "transactions.Type" | translate }}
+          <i class="fas fa-caret-down"></i>
+        </a>
+      </mat-card-actions>
+    </div>
+  </mat-card>
+</div>
+
+<mat-menu #viewDates="matMenu">
+  <button mat-menu-item (click)="paintTotal()">
+    {{ "transactions.allFromBegin" | translate }}
+  </button>
+  <button mat-menu-item (click)="paintByMonth()">
+    {{ "transactions.currentMonth" | translate }}
+  </button>
+</mat-menu>
+
+<mat-menu #viewType="matMenu">
+  <button mat-menu-item (click)="paintIncomes()">
+    {{ "transactions.Income" | translate }}
+  </button>
+  <button mat-menu-item (click)="paintExpenses()">
+    {{ "transactions.Expense" | translate }}
+  </button>
+  <button mat-menu-item (click)="paintBoth()">
+    {{ "transactions.both" | translate }}
+  </button>
+</mat-menu>

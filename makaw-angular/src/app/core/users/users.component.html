@@ -1,0 +1,66 @@
+<mat-form-field class="mat-elevation-z8 searcher">
+  <mat-label>{{ "users.find" | translate }}</mat-label>
+  <mat-icon matPrefix>search</mat-icon>
+  <input
+    matInput
+    placeholder="{{ 'users.plcholder' | translate }}"
+    [(ngModel)]="inputVar"
+    autofocus
+  />
+</mat-form-field>
+<hr />
+
+<ngx-loading
+  [show]="!users$"
+  [config]="{ backdropBorderRadius: '14px' }"
+></ngx-loading>
+
+<div *ngIf="users$ | Search: inputVar | async as users">
+  <div class="cont">
+    <mat-card
+      class="mat-elevation-z8 marto10 marbo10 card1 reset-padding abstract-btn"
+      *ngFor="let user of users; let i = index"
+      [attr.data-aos]="'zoom-out-right'"
+      [attr.data-aos-delay]="hover ? 0 : 200 * i"
+      (mouseenter)="restartDelay()"
+    >
+      <mat-card-header class="header-card">
+        <div
+          mat-card-avatar
+          class="header-image"
+          [ngStyle]="{
+            'background-image':
+              'url(' +
+              'https://material.angular.io/assets/img/examples/shiba1.jpg' +
+              ')'
+          }"
+        ></div>
+        <mat-card-title class="color-black"
+          >{{ user.firstName | slice: 0:12 }}
+          {{ user.lastName | slice: 0:6 }}</mat-card-title
+        >
+        <mat-card-subtitle>{{ user.email }}</mat-card-subtitle>
+      </mat-card-header>
+      <div class="content-card">
+        <mat-card-content>
+          <ng-container>
+            <div class="card">
+              <span class="marginleft10 mat-body-2"
+                >{{ user.description }} Una descripccion</span
+              >
+              <div>
+                <button mat-button routerLink="/conversation/{{ user.uid }}">
+                  <span class="material-icons"> chat </span>CHAT
+                </button>
+                <button mat-button>
+                  <span class="material-icons"> group_add </span>ADD
+                </button>
+              </div>
+            </div>
+            <br />
+          </ng-container>
+        </mat-card-content>
+      </div>
+    </mat-card>
+  </div>
+</div>

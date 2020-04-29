@@ -1,5 +1,6 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
+import { ChartsModule } from "node_modules/ng2-charts";
 
 import { CoreRoutingModule } from "./core-routing.module";
 import { LanguageTranslationModule } from "../shared/modules/language-translation/language-translation.module";
@@ -9,9 +10,9 @@ import { HttpClientModule } from "@angular/common/http";
 import { HomeComponent } from "./components/home/home.component";
 import { MatCardModule } from "@angular/material/card";
 import { FeedComponent } from "./components/feed/feed.component";
-import { ChatComponent } from "./components/chat/chat.component";
-import { UsersComponent } from "./components/users/users.component";
-import { ProfileComponent } from "./components/profile/profile.component";
+
+import { UsersComponent } from "./users/users.component";
+import { ProfileComponent } from "./profile/profile.component";
 import { SettingsComponent } from "./components/settings/settings.component";
 import { SignOutComponent } from "./components/sign-out/sign-out.component";
 import { SharedModule } from "../shared/shared.module";
@@ -23,7 +24,19 @@ import { TransferState } from "@angular/platform-browser";
 import { TransactionsState } from "./dashboard/transactions/core/state/transactions.state";
 import { TransactionCreationModalComponent } from "./dashboard/transactions/presentation/transaction-creation-modal/transaction-creation-modal.component";
 import { TransactionDeleteModalComponent } from "./dashboard/transactions/presentation/transaction-delete-modal/transaction-delete-modal.component";
-
+import { ChartsComponent } from "./dashboard/transactions/presentation/charts/charts.component";
+import { AreachartComponent } from "./dashboard/transactions/presentation/charts/areachart/areachart.component";
+import { BarchartComponent } from "./dashboard/transactions/presentation/charts/barchart/barchart.component";
+import { PiechartComponent } from "./dashboard/transactions/presentation/charts/piechart/piechart.component";
+import { AosToken, aos } from "./aos";
+import { ImageCropperModule } from "ngx-image-cropper";
+import { AngularFireModule } from "@angular/fire";
+import { AngularFireStorageModule } from "@angular/fire/storage";
+import { environment } from "src/environments/environment";
+import { ChatComponent } from "./chat/components/chat/chat.component";
+import { SideListComponent } from "./chat/components/side-list/side-list.component";
+import { ChatDetailComponent } from "./chat/components/chat-detail/chat-detail.component";
+import { StartConversationComponent } from "./chat/components/start-conversation/start-conversation.component";
 //Services
 
 @NgModule({
@@ -38,7 +51,14 @@ import { TransactionDeleteModalComponent } from "./dashboard/transactions/presen
     SignOutComponent,
     TransactionsComponent,
     TransactionCreationModalComponent,
-    TransactionDeleteModalComponent
+    TransactionDeleteModalComponent,
+    ChartsComponent,
+    AreachartComponent,
+    BarchartComponent,
+    PiechartComponent,
+    SideListComponent,
+    ChatDetailComponent,
+    StartConversationComponent,
   ],
   imports: [
     CommonModule,
@@ -46,17 +66,22 @@ import { TransactionDeleteModalComponent } from "./dashboard/transactions/presen
     TranslateModule,
     HttpClientModule,
     NgxLoadingModule.forRoot({}),
+    ChartsModule,
     MatCardModule,
-    SharedModule
+    SharedModule,
+    ImageCropperModule,
+    AngularFireModule.initializeApp(environment.firebase),
+    AngularFireStorageModule,
   ],
   providers: [
     TransactionsJsonServerService,
     TransactionsFacade,
-    TransactionsState
+    TransactionsState,
+    { provide: AosToken, useValue: aos },
   ],
   entryComponents: [
     TransactionCreationModalComponent,
-    TransactionDeleteModalComponent
-  ]
+    TransactionDeleteModalComponent,
+  ],
 })
 export class CoreModule {}
