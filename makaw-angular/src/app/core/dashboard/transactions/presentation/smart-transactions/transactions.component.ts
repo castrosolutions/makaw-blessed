@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { TransactionsFacade } from '../../abstraction/transactions-facade';
 import { Observable } from 'rxjs';
 import { Transaction } from '../../model/transaction';
-import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material';
 import { TransactionCreationModalComponent } from '../transaction-creation-modal/transaction-creation-modal.component';
 import { TransactionDeleteModalComponent } from '../transaction-delete-modal/transaction-delete-modal.component';
@@ -18,8 +17,8 @@ export class TransactionsComponent implements OnInit {
   public isUpdating$: Observable<boolean>;
   public transaction$: Observable<Transaction[]>;
   public transactions: Transaction[] = [];
-  public tableHeaders = ['date', 'description', 'amount'];
-  public tableHeaders3 = [
+
+  public tableHeaders = [
     {
       name: 'date',
       displayName: 'Date',
@@ -39,7 +38,6 @@ export class TransactionsComponent implements OnInit {
 
   constructor(
     private transactionsFacade: TransactionsFacade,
-    private router: Router,
     public dialog: MatDialog
   ) {
     // this.isUpdating$ = transactionsFacade.isUpdating$();
@@ -61,10 +59,8 @@ export class TransactionsComponent implements OnInit {
     });
   }
 
-  ngAfterViewInit() {}
-
   deleteTransaction(transaction: Transaction) {
-    let data = JSON.parse(JSON.stringify(transaction));
+    const data = JSON.parse(JSON.stringify(transaction));
     data.msg = 'Are you sure you want to delete this?';
     data.action = 'Delete';
     const dialogRef = this.dialog.open(TransactionDeleteModalComponent, {
@@ -82,7 +78,7 @@ export class TransactionsComponent implements OnInit {
   }
 
   updateTransaction(transaction: Transaction) {
-    let data = JSON.parse(JSON.stringify(transaction));
+    const data = JSON.parse(JSON.stringify(transaction));
     data.msg = 'Edit transaction';
     data.action = 'Edit';
     data.loaded = true;
@@ -101,7 +97,7 @@ export class TransactionsComponent implements OnInit {
     });
   }
   createTransaction() {
-    let newtransaction: any = {};
+    const newtransaction: any = {};
     newtransaction.action = 'Create';
     newtransaction.msg = 'Create transaction';
     newtransaction.loaded = false;
@@ -111,9 +107,8 @@ export class TransactionsComponent implements OnInit {
     });
 
     dialogRef.afterClosed().subscribe((result) => {
-      if (result.event == 'Create') {
+      if (result.event === 'Create')
         this.transactionsFacade.addTransaction(result.data);
-      }
     });
   }
 }

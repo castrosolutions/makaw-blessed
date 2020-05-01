@@ -1,6 +1,6 @@
-import { Injectable } from "@angular/core";
-import { BehaviorSubject } from "rxjs";
-import { Transaction } from "../../model/transaction";
+import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
+import { Transaction } from '../../model/transaction';
 
 @Injectable()
 export class TransactionsState {
@@ -24,7 +24,7 @@ export class TransactionsState {
   }
 
   addTransaction(transaction: Transaction) {
-    console.log("Add transaction " + transaction);
+    console.log('Add transaction ' + transaction);
 
     const currentValue = this.transaction$.getValue();
     this.transaction$.next([...currentValue, transaction]);
@@ -33,7 +33,7 @@ export class TransactionsState {
   updateTransaction(updatedTransaction: Transaction) {
     const transactions = this.transaction$.getValue();
     const indexOfUpdated = transactions.findIndex(
-      transaction => transaction.id === updatedTransaction.id
+      (transaction) => transaction.id === updatedTransaction.id
     );
     transactions[indexOfUpdated] = updatedTransaction;
     this.transaction$.next([...transactions]);
@@ -45,7 +45,7 @@ export class TransactionsState {
   ) {
     const transactions = this.transaction$.getValue();
     const updatedTransactionIndex = transactions.findIndex(
-      transaction => transaction === transactionToReplace
+      (transaction) => transaction === transactionToReplace
     );
     transactions[updatedTransactionIndex] = addedTransactionWithId;
     this.transaction$.next([...transactions]);
@@ -55,13 +55,13 @@ export class TransactionsState {
     const currentValue = this.transaction$.getValue();
     console.log(currentValue);
     console.log(
-      currentValue.filter(transaction => transaction !== transactionRemove)
+      currentValue.filter((transaction) => transaction !== transactionRemove)
     );
     console.log(transactionRemove);
 
     this.transaction$.next(
       currentValue.filter(
-        transaction => transaction.id !== transactionRemove.id
+        (transaction) => transaction.id !== transactionRemove.id
       )
     );
     console.log(
