@@ -45,6 +45,7 @@
   "transactions": {
     "Date": "Fecha",
     "Description": "Descripción",
+    "descriptionExample": "Por ejemplo: Nueva chaqueta",
     "Amount": "Cantidad",
     "Category": "Categoria",
     "Add transaction": "Añadir transacción",

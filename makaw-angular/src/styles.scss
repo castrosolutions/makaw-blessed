@@ -3,16 +3,22 @@ $color-right: #584cd1;
 $main-color-1: #4268d3;
 $main-color-2: #584cd1;
 $main-theme: linear-gradient(to right, $main-color-1, $main-color-2);
+$whiteg-color: linear-gradient(
+  to bottom,
+  rgb(199, 199, 199),
+  rgba(146, 146, 146, 0.904)
+);
+
 @font-face {
-  font-family: "MyFont";
-  src: url("./assets/fonts/Roboto-Regular.ttf");
+  font-family: 'MyFont';
+  src: url('./assets/fonts/Roboto-Regular.ttf');
 }
 
 p h1 h2 h3 h4 body span button a {
-  font-family: "MyFont";
+  font-family: 'MyFont';
 }
 html {
-  font-family: "MyFont";
+  font-family: 'MyFont';
   -ms-text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
 }
@@ -75,13 +81,24 @@ html {
   background-color: $color-right;
   color: white;
 }
-.main-color-radio {
-  background-color: #4269d3;
+
+.mat-button-togle {
+  background-image: $whiteg-color;
+  color: white;
+}
+
+.mat-button-toggle-group-appearance-standard {
+  background-image: $whiteg-color;
+  color: white;
+}
+
+.mat-button-toggle-appearance-standard {
+  background-image: $whiteg-color;
   color: white;
 }
 
 .mat-button-toggle-checked {
-  background-color: #003fee;
+  background-image: $main-theme;
   color: white !important;
 }
 .color-accent {

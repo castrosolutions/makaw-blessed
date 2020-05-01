@@ -55,7 +55,11 @@
     </div>
   </div>
   <div mat-dialog-actions>
-    <button mat-button (click)="closeDialog()" mat-raised-button color="accent">
+    <button
+      mat-button
+      (click)="closeDialog()"
+      class="let-spacing-1 btn-small btn-component error-gradient"
+    >
       {{ 'Cancel' | translate }}
     </button>
 

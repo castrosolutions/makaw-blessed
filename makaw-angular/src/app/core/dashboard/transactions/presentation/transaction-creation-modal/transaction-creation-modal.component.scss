@@ -1,4 +1,4 @@
-@import "../../../../../app.component.scss";
+@import '../../../../../app.component.scss';
 
 $color-error: #ff4081;
 
@@ -9,6 +9,7 @@ $color-error: #ff4081;
 }
 .toggle-button-style {
   margin: auto;
+  border-radius: 25px;
 }
 
 .error {

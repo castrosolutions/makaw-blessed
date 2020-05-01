@@ -13,6 +13,7 @@ $purple-color: linear-gradient(to right bottom, #3e21c1, #8e42cd);
 $orange-color: linear-gradient(to right bottom, #ff3f05, #ffa600);
 $blue-color: linear-gradient(to right bottom, #6b37be, #29b7e2);
 $green-color: linear-gradient(to right bottom, #59cd42, #12c974);
+$error-color: linear-gradient(to right bottom, #f5372a, #ff4081);
 
 $color-error: #e41212;
 
@@ -120,6 +121,16 @@ $color-error: #e41212;
 .blue-gradient:hover,
 .blue-gradient {
   background-image: $blue-color;
+}
+
+.insta-gradient:hover,
+.insta-gradient {
+  background-image: $insta-color;
+}
+
+.error-gradient:hover,
+.error-gradient {
+  background-image: $error-color;
 }
 
 /* Card Style*/

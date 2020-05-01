@@ -45,6 +45,7 @@
   "transactions": {
     "Date": "Date",
     "Description": "Description",
+    "descriptioExample": "i.e new jacket",
     "Amount": "Amount",
     "Category": "Category",
     "Add transaction": "Add transaction",
