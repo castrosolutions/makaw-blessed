@@ -18,10 +18,10 @@
             formControlName="type"
           >
             <mat-button-toggle value="Income" class="main-color-radio">
-              {{ "transactions.Income" | translate }}
+              {{ 'transactions.Income' | translate }}
             </mat-button-toggle>
             <mat-button-toggle value="Expense" class="main-color-radio">
-              {{ "transactions.Expense" | translate }}
+              {{ 'transactions.Expense' | translate }}
             </mat-button-toggle>
           </mat-button-toggle-group>
 
@@ -38,18 +38,18 @@
           <!-- AMOUNT -->
           <mat-form-field appearance="outline">
             <mat-label>{{ amntMgs | translate }}</mat-label>
-            <input
-              matInput
-              placeholder="{{ amntPholder }}"
-              type="number"
-              formControlName="amount"
-            />
+            <input matInput type="number" formControlName="amount" />
             <span matSuffix>€&nbsp;</span>
           </mat-form-field>
 
           <!-- DATE -->
           <mat-form-field appearance="outline">
-            <input matInput [matDatepicker]="picker" formControlName="date" />
+            <input
+              matInput
+              [matDatepicker]="picker"
+              placeholder="{{ data.date | date: 'dd/MM/yyyy' }}"
+              formControlName="date"
+            />
             <mat-datepicker-toggle
               matSuffix
               [for]="picker"
@@ -64,7 +64,7 @@
   </div>
   <div mat-dialog-actions>
     <button mat-button (click)="closeDialog()" mat-raised-button color="accent">
-      {{ "Cancel" | translate }}
+      {{ 'Cancel' | translate }}
     </button>
 
     <button

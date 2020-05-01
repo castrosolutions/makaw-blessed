@@ -1,41 +1,41 @@
-import { Component, OnInit } from "@angular/core";
-import { TransactionsFacade } from "../abstraction/transactions-facade";
-import { Observable } from "rxjs";
-import { Transaction } from "../model/transaction";
-import { TransactionsJsonServerService } from "../core/services/json_server/transactions-json-server.service";
-import { Router } from "@angular/router";
-import { MatDialog } from "@angular/material";
-import { TransactionCreationModalComponent } from "./transaction-creation-modal/transaction-creation-modal.component";
-import { TransactionDeleteModalComponent } from "./transaction-delete-modal/transaction-delete-modal.component";
+import { Component, OnInit } from '@angular/core';
+import { TransactionsFacade } from '../abstraction/transactions-facade';
+import { Observable } from 'rxjs';
+import { Transaction } from '../model/transaction';
+import { TransactionsJsonServerService } from '../core/services/json_server/transactions-json-server.service';
+import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material';
+import { TransactionCreationModalComponent } from './transaction-creation-modal/transaction-creation-modal.component';
+import { TransactionDeleteModalComponent } from './transaction-delete-modal/transaction-delete-modal.component';
 
 @Component({
-  selector: "app-transactions",
-  templateUrl: "./transactions.component.html",
-  styleUrls: ["./transactions.component.scss"],
+  selector: 'app-transactions',
+  templateUrl: './transactions.component.html',
+  styleUrls: ['./transactions.component.scss'],
 })
 export class TransactionsComponent implements OnInit {
-  public loading: boolean = false;
-  public ready: boolean = false;
+  public loading = false;
+  public ready = false;
   public transactionsLoaded = false;
   public isUpdating$: Observable<boolean>;
   public transaction$: Observable<Transaction[]>;
   public transactions: Transaction[] = [];
-  public tableHeaders = ["date", "description", "amount"];
+  public tableHeaders = ['date', 'description', 'amount'];
   public tableHeaders3 = [
     {
-      name: "date",
-      displayName: "Date",
-      type: "date",
+      name: 'date',
+      displayName: 'Date',
+      type: 'date',
     },
     {
-      name: "description",
-      displayName: "Description",
-      type: "string",
+      name: 'description',
+      displayName: 'Description',
+      type: 'string',
     },
     {
-      name: "amount",
-      displayName: "Amount",
-      type: "number",
+      name: 'amount',
+      displayName: 'Amount',
+      type: 'number',
     },
   ];
 
@@ -44,7 +44,7 @@ export class TransactionsComponent implements OnInit {
     private router: Router,
     public dialog: MatDialog
   ) {
-    //this.isUpdating$ = transactionsFacade.isUpdating$();
+    // this.isUpdating$ = transactionsFacade.isUpdating$();
   }
 
   ngOnInit() {
@@ -57,7 +57,7 @@ export class TransactionsComponent implements OnInit {
 
     this.transaction$.subscribe((transactions) => {
       this.transactions = transactions;
-      console.log("Transactions " + this.transactions.length);
+      console.log('Transactions ' + this.transactions.length);
       this.ready = true;
       this.loading = false;
     });
@@ -67,14 +67,14 @@ export class TransactionsComponent implements OnInit {
 
   deleteTransaction(transaction: Transaction) {
     let data = JSON.parse(JSON.stringify(transaction));
-    data.msg = "Are you sure you want to delete this?";
-    data.action = "Delete";
+    data.msg = 'Are you sure you want to delete this?';
+    data.action = 'Delete';
     const dialogRef = this.dialog.open(TransactionDeleteModalComponent, {
-      width: "500px",
+      width: '500px',
       data: data,
     });
     dialogRef.afterClosed().subscribe((result) => {
-      if (result.event == "Delete") {
+      if (result.event == 'Delete') {
         console.log(`${result.data}`);
         this.transactionsFacade.deleteTransaction(result.data);
       }
@@ -85,17 +85,17 @@ export class TransactionsComponent implements OnInit {
 
   updateTransaction(transaction: Transaction) {
     let data = JSON.parse(JSON.stringify(transaction));
-    data.msg = "Edit transaction";
-    data.action = "Edit";
+    data.msg = 'Edit transaction';
+    data.action = 'Edit';
     data.loaded = true;
 
     const dialogRef = this.dialog.open(TransactionCreationModalComponent, {
-      width: "500px",
+      width: '500px',
       data: data,
     });
 
     dialogRef.afterClosed().subscribe((result) => {
-      if (result.event == "Edit") {
+      if (result.event == 'Edit') {
         console.log(result.data);
 
         this.transactionsFacade.updateTransactions(result.data);
@@ -104,16 +104,16 @@ export class TransactionsComponent implements OnInit {
   }
   createTransaction() {
     let newtransaction: any = {};
-    newtransaction.action = "Create";
-    newtransaction.msg = "Create transaction";
+    newtransaction.action = 'Create';
+    newtransaction.msg = 'Create transaction';
     newtransaction.loaded = false;
     const dialogRef = this.dialog.open(TransactionCreationModalComponent, {
-      width: "500px",
+      width: '500px',
       data: newtransaction,
     });
 
     dialogRef.afterClosed().subscribe((result) => {
-      if (result.event == "Create") {
+      if (result.event == 'Create') {
         this.transactionsFacade.addTransaction(result.data);
       }
     });
