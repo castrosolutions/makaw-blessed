@@ -1,17 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { TransactionsFacade } from '../abstraction/transactions-facade';
+import { TransactionsFacade } from '../../abstraction/transactions-facade';
 import { Observable } from 'rxjs';
-import { Transaction } from '../model/transaction';
-import { TransactionsJsonServerService } from '../core/services/json_server/transactions-json-server.service';
+import { Transaction } from '../../model/transaction';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material';
-import { TransactionCreationModalComponent } from './transaction-creation-modal/transaction-creation-modal.component';
-import { TransactionDeleteModalComponent } from './transaction-delete-modal/transaction-delete-modal.component';
+import { TransactionCreationModalComponent } from '../transaction-creation-modal/transaction-creation-modal.component';
+import { TransactionDeleteModalComponent } from '../transaction-delete-modal/transaction-delete-modal.component';
 
 @Component({
   selector: 'app-transactions',
   templateUrl: './transactions.component.html',
-  styleUrls: ['./transactions.component.scss'],
 })
 export class TransactionsComponent implements OnInit {
   public loading = false;
