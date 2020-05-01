@@ -5,12 +5,6 @@
         <p class="mat-h1">
           {{ msg | translate }}
         </p>
-        <div *ngIf="emptyValues" class="mat-title error">
-          {{ emptyMgs | translate }}
-        </div>
-        <div *ngIf="invalidDate" class="mat-title error">
-          {{ invalidDateMgs | translate }}
-        </div>
         <div class="my-entry-container">
           <mat-button-toggle-group
             #group="matButtonToggleGroup"
@@ -26,18 +20,18 @@
           </mat-button-toggle-group>
 
           <mat-form-field appearance="outline" class="marto20">
-            <mat-label>{{ dscMgs | translate }}</mat-label>
+            <mat-label>{{ 'transactions.Description' | translate }}</mat-label>
             <input matInput formControlName="description" />
           </mat-form-field>
 
           <mat-form-field appearance="outline">
-            <mat-label>{{ ctgMgs | translate }}</mat-label>
+            <mat-label>{{ 'transactions.Category' | translate }}</mat-label>
             <input matInput formControlName="category" />
           </mat-form-field>
 
           <!-- AMOUNT -->
           <mat-form-field appearance="outline">
-            <mat-label>{{ amntMgs | translate }}</mat-label>
+            <mat-label>{{ 'transactions.Amount' | translate }}</mat-label>
             <input matInput type="number" formControlName="amount" />
             <span matSuffix>€&nbsp;</span>
           </mat-form-field>
@@ -57,8 +51,6 @@
             <mat-datepicker #picker></mat-datepicker>
           </mat-form-field>
         </div>
-
-        <!-- </mat-card> -->
       </div>
     </div>
   </div>

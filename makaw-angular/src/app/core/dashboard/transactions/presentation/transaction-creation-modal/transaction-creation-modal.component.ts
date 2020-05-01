@@ -14,31 +14,8 @@ import {
 })
 export class TransactionCreationModalComponent {
   private entryForm: FormGroup;
-  // Modal stuff
   public action: string;
-  public localdata: any;
-  public msg: string;
-  public isNew = false;
-
-  // Logic implementation
-  public new = false;
-  public dscMgs = 'Description';
-  public dscPholder = 'i.e: New jacket';
-  public ctgMgs = 'Category';
-  public ctgPholder = 'i.e: Leisure';
-  public amntMgs = 'Amount';
-  public amntPholder = '35.25';
-  public dateMgs = 'Date';
-  public datePholder = 'mm/dd/yyyy';
-
   public transaction: any = {};
-  public transactionType = '';
-  public transactionDate = '';
-  public options = '';
-  public emptyValues = false;
-  public emptyMgs = 'Please fulfil all the fields';
-  public invalidDate = false;
-  public invalidDateMgs = 'The format date is not correct';
 
   constructor(
     public dialogRef: MatDialogRef<TransactionCreationModalComponent>,
@@ -47,6 +24,7 @@ export class TransactionCreationModalComponent {
     private formBuilder: FormBuilder
   ) {
     dialogRef.disableClose = true;
+    this.action = this.data.action;
     this.entryForm = formBuilder.group({
       type: new FormControl(
         data.amount ? (data.amount < 0 ? 'Expense' : 'Income') : '',
@@ -69,18 +47,6 @@ export class TransactionCreationModalComponent {
         Validators.compose([Validators.required, Validators.maxLength(32)])
       ),
     });
-    this.msg = data.msg;
-    this.action = data.action;
-    if (data.loaded) {
-      this.transaction.id = data.id;
-      this.transaction.date = this.datePholder = data.date;
-      this.transaction.description = this.dscPholder = data.description;
-      this.transaction.category = this.ctgPholder = data.category;
-      this.transaction.amount = this.amntPholder = data.amount;
-      this.transaction.amount < 0
-        ? (this.transactionType = 'Expense')
-        : (this.transactionType = 'Income');
-    }
   }
   get f() {
     return this.entryForm.controls;
@@ -102,10 +68,15 @@ export class TransactionCreationModalComponent {
   }
 
   private manageDataInput() {
-    const date = new Date(this.transaction.date);
+    const date = new Date(this.entryForm.value.date);
     this.transaction.date = date.getTime();
-    const amount = Math.abs(this.transaction.amount);
+    const amount = Math.abs(this.entryForm.value.amount);
     this.transaction.amount =
-      this.transactionType === 'Expense' ? amount * -1 : amount;
+      this.entryForm.value.type === 'Expense' ? amount * -1 : amount;
+    this.transaction.id = this.data.id ? this.data.id : undefined;
+    this.transaction.description = this.entryForm.value.description;
+    this.transaction.category = this.entryForm.value.category;
+
+    this.action = this.data.action;
   }
 }
