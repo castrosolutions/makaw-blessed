@@ -2,14 +2,14 @@
   <div class="bootstrap-wrapper">
     <div class="container">
       <span class="heading-title">
-        {{ "auth.Login" | translate }}
+        {{ 'auth.login' | translate }}
       </span>
       <a [routerLink]="['/register']" class="btn btn-component let-spacing-1">
-        {{ "auth.YouDontHaveAccount" | translate }}
+        {{ 'auth.youDontHaveAccount' | translate }}
       </a>
       <a [routerLink]="['/login']" class="btn btn-component let-spacing-1">
         <span class="marri20">
-          {{ "auth.LoginGoogle" | translate }}
+          {{ 'auth.loginGoogle' | translate }}
         </span>
         <!-- Google Button -->
         <svg viewBox="0 0 20 20" width="20px" height="20px">
@@ -46,7 +46,7 @@
   <div class="bootstrap-wrapper">
     <div class="container">
       <div *ngIf="error" class="mat-title error">
-        {{ "auth.ErrorLogin" | translate }}
+        {{ 'auth.errorLogin' | translate }}
       </div>
 
       <!-- Form Section -->
@@ -56,7 +56,7 @@
           <div class="col">
             <!-- User -->
             <mat-form-field class="cell" appearance="outline">
-              <mat-label>{{ "auth.User" | translate }}&nbsp;</mat-label>
+              <mat-label>{{ 'auth.user' | translate }}&nbsp;</mat-label>
               <input
                 style="text-align: center;"
                 matInput
@@ -66,7 +66,7 @@
 
             <!-- Password -->
             <mat-form-field class="cell" appearance="outline">
-              <mat-label>{{ "auth.Password" | translate }}&nbsp;</mat-label>
+              <mat-label>{{ 'auth.password' | translate }}&nbsp;</mat-label>
               <input
                 style="text-align: center;"
                 matInput
@@ -86,7 +86,7 @@
           "
           class="submit-btn"
         >
-          {{ "auth.Login" | translate }}
+          {{ 'auth.login' | translate }}
         </button>
       </form>
 

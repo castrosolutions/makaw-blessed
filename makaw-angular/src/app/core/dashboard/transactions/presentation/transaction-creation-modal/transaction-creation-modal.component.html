@@ -12,15 +12,15 @@
             formControlName="type"
           >
             <mat-button-toggle value="Income" class="main-color-radio">
-              {{ 'transactions.Income' | translate }}
+              {{ 'transactions.income' | translate }}
             </mat-button-toggle>
             <mat-button-toggle value="Expense" class="main-color-radio">
-              {{ 'transactions.Expense' | translate }}
+              {{ 'transactions.expense' | translate }}
             </mat-button-toggle>
           </mat-button-toggle-group>
 
           <mat-form-field appearance="outline" class="marto20">
-            <mat-label>{{ 'transactions.Description' | translate }}</mat-label>
+            <mat-label>{{ 'transactions.description' | translate }}</mat-label>
             <input matInput formControlName="description" />
           </mat-form-field>
 
@@ -31,7 +31,7 @@
 
           <!-- AMOUNT -->
           <mat-form-field appearance="outline">
-            <mat-label>{{ 'transactions.Amount' | translate }}</mat-label>
+            <mat-label>{{ 'transactions.amount' | translate }}</mat-label>
             <input matInput type="number" formControlName="amount" />
             <span matSuffix>€&nbsp;</span>
           </mat-form-field>

@@ -2,14 +2,14 @@
   <div class="bootstrap-wrapper">
     <div class="container">
       <span class="heading-title">
-        {{ "auth.Register" | translate }}
+        {{ 'auth.Register' | translate }}
       </span>
       <a [routerLink]="['/login']" class="btn btn-component let-spacing-1">
-        {{ "auth.YouHaveAnAccountSignHere" | translate }}
+        {{ 'auth.youHaveAnAccountSignHere' | translate }}
       </a>
       <a [routerLink]="['/login']" class="btn btn-component let-spacing-1">
         <span class="marri20">
-          {{ "auth.RegisterGoogle" | translate }}
+          {{ 'auth.registerGoogle' | translate }}
         </span>
         <!-- Google Button -->
         <svg viewBox="0 0 20 20" width="20px" height="20px">
@@ -49,7 +49,7 @@
       <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
         <br />
         <div class="container">
-          <p>{{ "auth.mandatoryFields" | translate }}</p>
+          <p>{{ 'auth.mandatoryFields' | translate }}</p>
           <div class="row">
             <div class="col cell">
               <!-- email Section -->
@@ -57,18 +57,18 @@
                 *ngIf="f.email.errors && f.email.value != ''"
                 class="mat-small error"
               >
-                {{ "auth.errorEmail" | translate }}
+                {{ 'auth.errorEmail' | translate }}
               </span>
               <mat-form-field appearance="outline">
                 <mat-label
-                  >{{ "auth.email" | translate }}<small>*</small></mat-label
+                  >{{ 'auth.email' | translate }}<small>*</small></mat-label
                 >
                 <input matInput formControlName="email" />
               </mat-form-field>
 
               <mat-form-field appearance="outline">
                 <mat-label
-                  >{{ "auth.username" | translate }}<small>*</small></mat-label
+                  >{{ 'auth.username' | translate }}<small>*</small></mat-label
                 >
                 <input matInput formControlName="username" />
               </mat-form-field>
@@ -78,11 +78,11 @@
                 *ngIf="f.password.errors && f.password.errors.minlength"
                 class="mat-small error"
               >
-                {{ "auth.errorPass" | translate }}
+                {{ 'auth.errorPass' | translate }}
               </span>
               <mat-form-field appearance="outline">
                 <mat-label
-                  >{{ "auth.Password" | translate }}<small>*</small></mat-label
+                  >{{ 'auth.password' | translate }}<small>*</small></mat-label
                 >
                 <input
                   matInput
@@ -95,7 +95,7 @@
                   matSuffix
                   (click)="hide = !hide"
                   style="cursor: pointer;"
-                  >{{ hide ? "visibility_off" : "visibility" }}</mat-icon
+                  >{{ hide ? 'visibility_off' : 'visibility' }}</mat-icon
                 >
               </mat-form-field>
 
@@ -104,10 +104,10 @@
                 *ngIf="f.password.value != f.password2.value"
                 class="mat-small error"
               >
-                {{ "auth.errorPass2" | translate }}<small>*</small>
+                {{ 'auth.errorPass2' | translate }}<small>*</small>
               </span>
               <mat-form-field appearance="outline">
-                <mat-label>{{ "auth.Password2" | translate }}</mat-label>
+                <mat-label>{{ 'auth.password2' | translate }}</mat-label>
                 <input
                   matInput
                   formControlName="password2"
@@ -119,7 +119,7 @@
               <!-- First name -->
               <mat-form-field appearance="outline">
                 <mat-label
-                  >{{ "auth.FirstName" | translate }}<small>*</small></mat-label
+                  >{{ 'auth.firstName' | translate }}<small>*</small></mat-label
                 >
                 <input matInput formControlName="firstName" />
               </mat-form-field>
@@ -127,7 +127,7 @@
               <!-- Last name -->
               <mat-form-field appearance="outline">
                 <mat-label
-                  >{{ "auth.LastName" | translate }}<small>*</small></mat-label
+                  >{{ 'auth.lastName' | translate }}<small>*</small></mat-label
                 >
                 <input matInput formControlName="lastName" />
               </mat-form-field>
@@ -143,7 +143,7 @@
                   placeholder="dd/mm/yyyy"
                 />
                 <mat-label
-                  >{{ "auth.Birthday" | translate }}<small>*</small></mat-label
+                  >{{ 'auth.birthday' | translate }}<small>*</small></mat-label
                 >
                 <mat-datepicker-toggle
                   matSuffix
@@ -154,7 +154,7 @@
 
               <mat-form-field appearance="outline">
                 <mat-label
-                  >{{ "auth.Country" | translate }}<small>*</small></mat-label
+                  >{{ 'auth.country' | translate }}<small>*</small></mat-label
                 >
                 <mat-select formControlName="country">
                   <mat-option
@@ -171,17 +171,17 @@
               </mat-form-field>
 
               <mat-form-field appearance="outline">
-                <mat-label>{{ "auth.City" | translate }}</mat-label>
+                <mat-label>{{ 'auth.city' | translate }}</mat-label>
                 <input matInput formControlName="city" />
               </mat-form-field>
 
               <mat-form-field appearance="outline">
-                <mat-label>{{ "auth.Zip" | translate }}</mat-label>
+                <mat-label>{{ 'auth.zip' | translate }}</mat-label>
                 <input matInput formControlName="zip" />
               </mat-form-field>
 
               <mat-form-field appearance="outline">
-                <mat-label>{{ "auth.Gender" | translate }}</mat-label>
+                <mat-label>{{ 'auth.gender' | translate }}</mat-label>
                 <mat-select formControlName="gender">
                   <mat-option
                     *ngFor="let gender of genders"
@@ -193,7 +193,7 @@
               </mat-form-field>
 
               <mat-form-field appearance="outline">
-                <mat-label>{{ "auth.Proffession" | translate }}</mat-label>
+                <mat-label>{{ 'auth.proffession' | translate }}</mat-label>
                 <input matInput formControlName="proffession" />
               </mat-form-field>
             </div>
@@ -211,7 +211,7 @@
           "
           class="submit-btn"
         >
-          {{ "Register" | translate }}
+          {{ 'Register' | translate }}
         </button>
       </form>
     </div>

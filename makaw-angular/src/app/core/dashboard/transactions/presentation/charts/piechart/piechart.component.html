@@ -5,7 +5,7 @@
   >
     <div class="header-card main-gradient">
       <i class="fas fa-chart-pie"> </i>
-      <span class="mat-body-strong"> {{ "charts.pieChart" | translate }}</span>
+      <span class="mat-body-strong"> {{ 'charts.pieChart' | translate }}</span>
     </div>
     <div class="content-card">
       <mat-card-content>
@@ -29,7 +29,11 @@
           [matMenuTriggerFor]="viewDates"
           class="btn-small btn-component"
         >
-          {{ "view" | translate }}
+<<<<<<< Updated upstream
+          {{ 'view' | translate }}
+=======
+          {{ 'transacions.view' | translate }}
+>>>>>>> Stashed changes
           <i class="fas fa-caret-down"></i>
         </a>
         <a
@@ -37,7 +41,11 @@
           [matMenuTriggerFor]="viewType"
           class="btn-small btn-component"
         >
-          {{ "transactions.Type" | translate }}
+<<<<<<< Updated upstream
+          {{ 'transactions.Type' | translate }}
+=======
+          {{ 'transactions.type' | translate }}
+>>>>>>> Stashed changes
           <i class="fas fa-caret-down"></i>
         </a>
       </mat-card-actions>
@@ -47,21 +55,28 @@
 
 <mat-menu #viewDates="matMenu">
   <button mat-menu-item (click)="paintTotal()">
-    {{ "transactions.allFromBegin" | translate }}
+    {{ 'transactions.allFromBegin' | translate }}
   </button>
   <button mat-menu-item (click)="paintByMonth()">
-    {{ "transactions.currentMonth" | translate }}
+    {{ 'transactions.currentMonth' | translate }}
   </button>
 </mat-menu>
 
 <mat-menu #viewType="matMenu">
   <button mat-menu-item (click)="paintIncomes()">
-    {{ "transactions.Income" | translate }}
+<<<<<<< Updated upstream
+    {{ 'transactions.Income' | translate }}
   </button>
   <button mat-menu-item (click)="paintExpenses()">
-    {{ "transactions.Expense" | translate }}
+    {{ 'transactions.Expense' | translate }}
+=======
+    {{ 'transactions.income' | translate }}
+  </button>
+  <button mat-menu-item (click)="paintExpenses()">
+    {{ 'transactions.expense' | translate }}
+>>>>>>> Stashed changes
   </button>
   <button mat-menu-item (click)="paintBoth()">
-    {{ "transactions.both" | translate }}
+    {{ 'transactions.both' | translate }}
   </button>
 </mat-menu>

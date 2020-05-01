@@ -5,12 +5,12 @@
   >
     <div class="header-card main-gradient">
       <i class="fas fa-chart-line"> </i>
-      <span class="mat-body-strong"> {{ "charts.lineChart" | translate }}</span>
+      <span class="mat-body-strong"> {{ 'charts.lineChart' | translate }}</span>
 
       <div class="float-right">
         <span>
-          {{ "transactions.currentBalance" | translate }}
-          <span>{{ currentAmount | number: "1.2-2" }}</span></span
+          {{ 'transactions.currentBalance' | translate }}
+          <span>{{ currentAmount | number: '1.2-2' }}</span></span
         >
       </div>
     </div>
@@ -41,7 +41,7 @@
           [matMenuTriggerFor]="view"
           class="btn-small btn-component"
         >
-          {{ "view" | translate }}
+          {{ 'view' | translate }}
           <i class="fas fa-caret-down"></i>
         </button>
       </mat-card-actions>
@@ -51,12 +51,12 @@
 
 <mat-menu #view="matMenu">
   <button mat-menu-item (click)="paintByDay()">
-    {{ "transactions.groupByDay" | translate }}
+    {{ 'transactions.groupByDay' | translate }}
   </button>
   <button mat-menu-item (click)="paintByMonth()">
-    {{ "transactions.groupByMonth" | translate }}
+    {{ 'transactions.groupByMonth' | translate }}
   </button>
   <button mat-menu-item (click)="paintByYear()">
-    {{ "transactions.groupByYear" | translate }}
+    {{ 'transactions.groupByYear' | translate }}
   </button>
 </mat-menu>

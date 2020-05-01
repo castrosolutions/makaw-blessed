@@ -6,7 +6,7 @@
     <div class="header-card main-gradient">
       <i class="fas fa-chart-bar"> </i>
       <small class="mat-body-strong">
-        {{ "charts.barChart" | translate }}</small
+        {{ 'charts.barChart' | translate }}</small
       >
     </div>
     <div class="content-card">
@@ -30,10 +30,10 @@
       <mat-card-actions>
         <a
           mat-button
-          [matMenuTriggerFor]="view"
+          [matMenuTriggerFor]="transacions.view"
           class="btn-small btn-component"
         >
-          {{ "view" | translate }}
+          {{ 'transacions.view' | translate }}
           <i class="fas fa-caret-down"></i>
         </a>
       </mat-card-actions>
@@ -41,14 +41,14 @@
   </mat-card>
 </div>
 
-<mat-menu #view="matMenu">
+<mat-menu #transacions.view="matMenu">
   <button mat-menu-item (click)="paintByDay()">
-    {{ "transactions.groupByDay" | translate }}
+    {{ 'transactions.groupByDay' | translate }}
   </button>
   <button mat-menu-item (click)="paintByMonth()">
-    {{ "transactions.groupByMonth" | translate }}
+    {{ 'transactions.groupByMonth' | translate }}
   </button>
   <button mat-menu-item (click)="paintByYear()">
-    {{ "transactions.groupByYear" | translate }}
+    {{ 'transactions.groupByYear' | translate }}
   </button>
 </mat-menu>
