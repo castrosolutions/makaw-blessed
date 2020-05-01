@@ -41,14 +41,18 @@
             <input
               matInput
               [matDatepicker]="picker"
-              placeholder="{{ data.date | date: 'dd/MM/yyyy' }}"
+              [max]="today"
               formControlName="date"
+              placeholder="{{
+                (data.date ? data.date : today) | date: 'dd/MM/yyyy'
+              }}"
+              autocomplete="off"
             />
             <mat-datepicker-toggle
               matSuffix
               [for]="picker"
             ></mat-datepicker-toggle>
-            <mat-datepicker #picker></mat-datepicker>
+            <mat-datepicker [startAt]="today" #picker></mat-datepicker>
           </mat-form-field>
         </div>
       </div>

@@ -15,6 +15,9 @@ import {
 export class TransactionCreationModalComponent {
   private entryForm: FormGroup;
   public action: string;
+  public today;
+  public tomorrow;
+  public cancel = false;
   public transaction: any = {};
 
   constructor(
@@ -23,6 +26,8 @@ export class TransactionCreationModalComponent {
     @Optional() @Inject(MAT_DIALOG_DATA) public data: any,
     private formBuilder: FormBuilder
   ) {
+    this.today = new Date();
+    this.tomorrow = new Date(new Date().getTime() + 13888000000);
     dialogRef.disableClose = true;
     this.action = this.data.action;
     this.entryForm = formBuilder.group({
@@ -53,7 +58,7 @@ export class TransactionCreationModalComponent {
   }
 
   public onSubmit() {
-    this.doAction();
+    if (!this.cancel) this.doAction();
   }
 
   doAction() {
@@ -64,6 +69,7 @@ export class TransactionCreationModalComponent {
   }
 
   closeDialog() {
+    this.cancel = true;
     this.dialogRef.close({ event: 'Cancel' });
   }
 
