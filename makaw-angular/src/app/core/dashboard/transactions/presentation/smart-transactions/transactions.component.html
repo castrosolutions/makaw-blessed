@@ -13,6 +13,7 @@
         <app-table
           [receivedColumns]="tableHeaders"
           [receivedRows]="transaction$"
+          [actions]="actions"
           (deletedRow)="deleteTransaction($event)"
           (updatedRow)="updateTransaction($event)"
           (newRow)="createTransaction($event)"

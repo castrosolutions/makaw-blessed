@@ -5,27 +5,27 @@ import {
   ViewChild,
   Output,
   EventEmitter,
-  ChangeDetectionStrategy
-} from "@angular/core";
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import {
   MatPaginator,
   MatTableDataSource,
   MatSort,
-  MatDialog
-} from "@angular/material";
-import { Observable } from "rxjs";
-import { DialogBoxComponent } from "../dialog-box/dialog-box.component";
+  MatDialog,
+} from '@angular/material';
+import { Observable } from 'rxjs';
+import { DialogBoxComponent } from '../dialog-box/dialog-box.component';
 
 @Component({
-  selector: "app-table",
-  templateUrl: "./table.component.html",
-  styleUrls: ["./table.component.scss"],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'app-table',
+  templateUrl: './table.component.html',
+  styleUrls: ['./table.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TableComponent implements OnInit {
   @Input() receivedColumns: any[];
   @Input() receivedRows: Observable<any[]>;
-
+  @Input() actions;
   @Output() deletedRow = new EventEmitter<any>();
   @Output() updatedRow = new EventEmitter<any>();
   @Output() newRow = new EventEmitter<any>();
@@ -34,22 +34,22 @@ export class TableComponent implements OnInit {
 
   public rows;
   public myDataSource;
-  public displayedColumns: any[] = ["action"];
+  public displayedColumns: any[] = ['action'];
 
-  public deleteMsg: string = "Are you sure you want to delete this?";
+  public deleteMsg = 'Are you sure you want to delete this?';
   constructor(public dialog: MatDialog) {}
 
   ngOnInit() {
     console.log(`Observable ${this.receivedRows}`);
     // Receiving columns
     console.log(this.receivedColumns);
-    let displayColumnsReceived = this.receivedColumns.map(({ name }) => name);
+    const displayColumnsReceived = this.receivedColumns.map(({ name }) => name);
     this.displayedColumns = displayColumnsReceived.concat(
       this.displayedColumns
     );
 
     // Receiving rows
-    this.receivedRows.subscribe(rows => {
+    this.receivedRows.subscribe((rows) => {
       console.log(`Table! Table! ${rows.length}`);
       this.rows = rows;
       this.myDataSource = new MatTableDataSource<any>(this.rows);
@@ -65,14 +65,12 @@ export class TableComponent implements OnInit {
     obj.action = action;
     obj.msg = this.deleteMsg;
     const dialogRef = this.dialog.open(DialogBoxComponent, {
-      width: "500px",
-      data: obj
+      width: '500px',
+      data: obj,
     });
 
-    dialogRef.afterClosed().subscribe(result => {
-      if (result.event == "Delete") {
-        this.deleteRowData(result.data);
-      }
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result.event === 'Delete') this.deleteRowData(result.data);
     });
   }
 

@@ -4,7 +4,7 @@
     class="fill-weight main-gradient-color"
     (click)="createRow()"
   >
-    {{ 'transactions.Add transaction' | translate }}
+    {{ actions.add | translate }}
   </button>
   <div class="table-container">
     <table mat-table [dataSource]="myDataSource" matSort>
@@ -31,7 +31,7 @@
 
       <ng-container matColumnDef="action">
         <th mat-header-cell *matHeaderCellDef>
-          {{ 'transactions.Action' | translate }}
+          {{ actions.title | translate }}
         </th>
         <td mat-cell *matCellDef="let element">
           <div style="flex-direction: row;">
@@ -41,14 +41,14 @@
               style="margin-right: 5px;"
               (click)="updateRow(element)"
             >
-              {{ 'transactions.Edit' | translate }}
+              {{ actions.edit | translate }}
             </button>
             <button
               mat-raised-button
               color="warn"
               (click)="deleteRowData(element)"
             >
-              {{ 'transactions.Delete' | translate }}
+              {{ actions.delete | translate }}
             </button>
           </div>
         </td>

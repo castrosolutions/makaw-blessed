@@ -5,6 +5,7 @@ import { Transaction } from '../../model/transaction';
 import { MatDialog } from '@angular/material';
 import { TransactionCreationModalComponent } from '../transaction-creation-modal/transaction-creation-modal.component';
 import { TransactionDeleteModalComponent } from '../transaction-delete-modal/transaction-delete-modal.component';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-transactions',
@@ -35,6 +36,13 @@ export class TransactionsComponent implements OnInit {
       type: 'number',
     },
   ];
+
+  public actions = {
+    title: 'transactions.action',
+    add: 'transactions.add',
+    edit: 'transactions.edit',
+    delete: 'transactions.delete',
+  };
 
   constructor(
     private transactionsFacade: TransactionsFacade,
@@ -68,7 +76,7 @@ export class TransactionsComponent implements OnInit {
       data: data,
     });
     dialogRef.afterClosed().subscribe((result) => {
-      if (result.event == 'Delete') {
+      if (result.event === 'Delete') {
         console.log(`${result.data}`);
         this.transactionsFacade.deleteTransaction(result.data);
       }
