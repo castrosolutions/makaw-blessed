@@ -12,6 +12,11 @@ $color-error: #ff4081;
   border-radius: 25px;
 }
 
+.title {
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 1.2em;
+}
 .error {
   color: $color-error;
 }

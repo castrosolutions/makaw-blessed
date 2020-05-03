@@ -44,6 +44,9 @@
 
   "transactions": {
     "Date": "Date",
+    "startAt": "Start date",
+    "endAt": "End date",
+    "each": "Repeat every",
     "Description": "Description",
     "descriptioExample": "i.e new jacket",
     "Amount": "Amount",
@@ -65,7 +68,17 @@
     "groupByDay": "Group by day",
     "groupByYear": "Group by year",
     "allFromBegin": "All  (from the beginning)",
-    "currentMonth": "Mes actual"
+    "currentMonth": "Current month",
+    "eachDay": "Daily basis",
+    "eachTwoDays": "Every 2 days",
+    "eachWeak": "Weakly basis",
+    "each2Weaks": "Every 2 weeks",
+    "eachMonth": "Monthly basis",
+    "each2Months": "Every 2 months",
+    "each3Months": "Quarterly",
+    "each4Months": "Every 4 months",
+    "each6Months": "Biannual basis",
+    "annually": "Yearly basis"
   },
 
   "charts": {

@@ -13,6 +13,7 @@
   [gradient]="'purple-gradient'"
   [icon]="'update'"
   [text]="'transactions.addPeriodic'"
+  (click)="createPeriodicTransaction($event)"
 ></makaw-card-button>
 
 <div *ngIf="ready" class="bootstrap-wrapper">

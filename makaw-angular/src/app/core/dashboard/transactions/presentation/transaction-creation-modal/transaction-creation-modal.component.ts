@@ -15,6 +15,7 @@ import {
 export class TransactionCreationModalComponent {
   private entryForm: FormGroup;
   public action: string;
+  public headerMessage: string;
   public today;
   public tomorrow;
   public cancel = false;
@@ -30,6 +31,7 @@ export class TransactionCreationModalComponent {
     this.tomorrow = new Date(new Date().getTime() + 13888000000);
     dialogRef.disableClose = true;
     this.action = this.data.action;
+    this.headerMessage = this.data.msg;
     this.entryForm = formBuilder.group({
       type: new FormControl(
         data.amount ? (data.amount < 0 ? 'Expense' : 'Income') : '',

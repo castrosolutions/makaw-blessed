@@ -1,0 +1,110 @@
+<form [formGroup]="entryForm" (ngSubmit)="onSubmit()">
+  <div mat-dialog-content>
+    <div class="bootstrap-wrapper">
+      <div class="container">
+        <p class="title">
+          {{ headerMessage | translate }}
+        </p>
+        <div class="my-entry-container">
+          <mat-button-toggle-group
+            #group="matButtonToggleGroup"
+            class="toggle-button-style"
+            formControlName="type"
+          >
+            <mat-button-toggle value="Income" class="main-color-radio">
+              {{ 'transactions.Income' | translate }}
+            </mat-button-toggle>
+            <mat-button-toggle value="Expense" class="main-color-radio">
+              {{ 'transactions.Expense' | translate }}
+            </mat-button-toggle>
+          </mat-button-toggle-group>
+
+          <mat-form-field appearance="outline" class="marto20">
+            <mat-label>{{ 'transactions.Description' | translate }}</mat-label>
+            <input matInput formControlName="description" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'transactions.Category' | translate }}</mat-label>
+            <input matInput formControlName="category" />
+          </mat-form-field>
+
+          <!-- AMOUNT -->
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'transactions.Amount' | translate }}</mat-label>
+            <input matInput type="number" formControlName="amount" />
+            <span matSuffix>€&nbsp;</span>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'transactions.startAt' | translate }}</mat-label>
+            <input
+              matInput
+              [matDatepicker]="picker"
+              formControlName="startAt"
+              placeholder="{{
+                (data.startAt ? data.startAt : today) | date: 'dd/MM/yyyy'
+              }}"
+              autocomplete="off"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker"
+            ></mat-datepicker-toggle>
+            <mat-datepicker [startAt]="today" #picker></mat-datepicker>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'transactions.each' | translate }}</mat-label>
+            <mat-select formControlName="each">
+              <mat-option *ngFor="let time of times" [value]="time.value">
+                {{ time.label | translate }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'transactions.endAt' | translate }}</mat-label>
+            <input
+              matInput
+              [matDatepicker]="picker2"
+              [min]="tomorrow"
+              formControlName="endAt"
+              placeholder="{{
+                (data.endAt ? data.endAt : today) | date: 'dd/MM/yyyy'
+              }}"
+              autocomplete="off"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker2"
+            ></mat-datepicker-toggle>
+            <mat-datepicker [startAt]="tomorrow" #picker2></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div mat-dialog-actions>
+    <button
+      mat-button
+      (click)="closeDialog()"
+      class="let-spacing-1 btn-small btn-component error-gradient"
+    >
+      {{ 'Cancel' | translate }}
+    </button>
+
+    <button
+      type="submit"
+      [disabled]="!entryForm.valid"
+      [ngClass]="
+        !entryForm.valid
+          ? 'btn-disabled disabled-gradient'
+          : 'btn btn-component let-spacing-1 main-gradient submit-btn'
+      "
+      class="submit-btn"
+    >
+      {{ data.action | translate }}
+    </button>
+  </div>
+</form>

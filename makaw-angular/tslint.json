@@ -10,7 +10,7 @@
     "contextual-lifecycle": true,
     "directive-class-suffix": true,
     "directive-selector": [true, "attribute", "app", "camelCase"],
-    "component-selector": [true, "element", "app", "kebab-case"],
+    "component-selector": [true, "element", "makaw", "kebab-case"],
     "curly": [true, "as-needed"],
     "import-blacklist": [true, "rxjs/Rx"],
     "interface-name": false,

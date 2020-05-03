@@ -45,6 +45,9 @@
   "transactions": {
     "Date": "Fecha",
     "Description": "Descripción",
+    "startAt": "Fecha de inicio",
+    "endAt": "Fecha de finalización",
+    "each": "Repetir cada",
     "descriptionExample": "Por ejemplo: Nueva chaqueta",
     "Amount": "Cantidad",
     "Category": "Categoria",
@@ -65,7 +68,17 @@
     "groupByDay": "Agrupar por dia",
     "groupByYear": "Agrupar por año",
     "allFromBegin": "Todas (desde el inicio)",
-    "currentMonth": "Mes actual"
+    "currentMonth": "Mes actual",
+    "eachDay": "Cada día",
+    "eachTwoDays": "Cada dos días",
+    "eachWeak": "Semanalmente",
+    "each2Weaks": "Cada dos semanas",
+    "eachMonth": "Mensualmente",
+    "each2Months": "Cada dos meses (60 días)",
+    "each3Months": "Trimestralmente (90 días)",
+    "each4Months": "Cuatrimestralmente (120 días)",
+    "each6Months": "Cada 6 meses",
+    "annually": "Anualmente"
   },
 
   "charts": {

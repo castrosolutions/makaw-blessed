@@ -6,9 +6,10 @@ import { MatDialog } from '@angular/material';
 import { TransactionCreationModalComponent } from '../transaction-creation-modal/transaction-creation-modal.component';
 import { TransactionDeleteModalComponent } from '../transaction-delete-modal/transaction-delete-modal.component';
 import { Title } from '@angular/platform-browser';
+import { PeriodicTransactionCreationModalComponent } from '../periodic-transaction-creation-modal/periodic-transaction-creation-modal.component';
 
 @Component({
-  selector: 'app-transactions',
+  selector: 'makaw-transactions',
   templateUrl: './transactions.component.html',
 })
 export class TransactionsComponent implements OnInit {
@@ -104,10 +105,11 @@ export class TransactionsComponent implements OnInit {
       }
     });
   }
+
   createTransaction() {
     const newtransaction: any = {};
     newtransaction.action = 'Create';
-    newtransaction.msg = 'Create transaction';
+    newtransaction.msg = 'transactions.addPunctual';
     newtransaction.loaded = false;
     const dialogRef = this.dialog.open(TransactionCreationModalComponent, {
       width: '500px',
@@ -117,6 +119,25 @@ export class TransactionsComponent implements OnInit {
     dialogRef.afterClosed().subscribe((result) => {
       if (result.event === 'Create')
         this.transactionsFacade.addTransaction(result.data);
+    });
+  }
+
+  createPeriodicTransaction() {
+    const newtransaction: any = {};
+    newtransaction.action = 'Create';
+    newtransaction.msg = 'transactions.addPeriodic';
+    newtransaction.loaded = false;
+    const dialogRef = this.dialog.open(
+      PeriodicTransactionCreationModalComponent,
+      {
+        width: '500px',
+        data: newtransaction,
+      }
+    );
+
+    dialogRef.afterClosed().subscribe((result) => {
+      // if (result.event === 'Create')
+      //   this.transactionsFacade.addTransaction(result.data);
     });
   }
 }

@@ -37,6 +37,7 @@ import { ChatComponent } from './chat/components/chat/chat.component';
 import { SideListComponent } from './chat/components/side-list/side-list.component';
 import { ChatDetailComponent } from './chat/components/chat-detail/chat-detail.component';
 import { StartConversationComponent } from './chat/components/start-conversation/start-conversation.component';
+import { PeriodicTransactionCreationModalComponent } from './dashboard/transactions/presentation/periodic-transaction-creation-modal/periodic-transaction-creation-modal.component';
 //Services
 
 @NgModule({
@@ -59,6 +60,7 @@ import { StartConversationComponent } from './chat/components/start-conversation
     SideListComponent,
     ChatDetailComponent,
     StartConversationComponent,
+    PeriodicTransactionCreationModalComponent,
   ],
   imports: [
     CommonModule,
@@ -82,6 +84,7 @@ import { StartConversationComponent } from './chat/components/start-conversation
   entryComponents: [
     TransactionCreationModalComponent,
     TransactionDeleteModalComponent,
+    PeriodicTransactionCreationModalComponent,
   ],
 })
 export class CoreModule {}
