@@ -1,11 +1,11 @@
-import { NgModule } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { TableComponent } from "./components/table/table.component";
-import { MatTableModule, MatTableDataSource } from "@angular/material/table";
-import { MatPaginatorModule, MatPaginator } from "@angular/material/paginator";
-import { LanguageTranslationModule } from "../shared/modules/language-translation/language-translation.module";
-import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
-import { HttpClientModule } from "@angular/common/http";
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { TableComponent } from './components/table/table.component';
+import { MatTableModule, MatTableDataSource } from '@angular/material/table';
+import { MatPaginatorModule, MatPaginator } from '@angular/material/paginator';
+import { LanguageTranslationModule } from '../shared/modules/language-translation/language-translation.module';
+import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
+import { HttpClientModule } from '@angular/common/http';
 import {
   MatSortModule,
   MatIconModule,
@@ -26,14 +26,15 @@ import {
   MatSelectModule,
   MatTabsModule,
   MAT_DATE_LOCALE,
-} from "@angular/material";
-import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
-import { DialogBoxComponent } from "./components/dialog-box/dialog-box.component";
-import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import { NavbartopComponent } from "./components/navbartop/navbartop.component";
-import { NavbarComponent } from "./components/navbar/navbar.component";
-import { SearchPipe } from "./pipes/search";
-import { NotFoundComponent } from "./components/not-found/not-found.component";
+} from '@angular/material';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { DialogBoxComponent } from './components/dialog-box/dialog-box.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NavbartopComponent } from './components/navbartop/navbartop.component';
+import { NavbarComponent } from './components/navbar/navbar.component';
+import { SearchPipe } from './pipes/search';
+import { NotFoundComponent } from './components/not-found/not-found.component';
+import { CardButtonComponent } from './components/card-button/card-button.component';
 
 @NgModule({
   declarations: [
@@ -42,6 +43,7 @@ import { NotFoundComponent } from "./components/not-found/not-found.component";
     NavbartopComponent,
     SearchPipe,
     NotFoundComponent,
+    CardButtonComponent,
   ],
   imports: [
     CommonModule,
@@ -76,7 +78,7 @@ import { NotFoundComponent } from "./components/not-found/not-found.component";
     FormsModule,
     ReactiveFormsModule,
   ],
-  providers: [{ provide: MAT_DATE_LOCALE, useValue: "en-GB" }],
+  providers: [{ provide: MAT_DATE_LOCALE, useValue: 'en-GB' }],
   entryComponents: [DialogBoxComponent],
   exports: [
     NotFoundComponent,
@@ -111,6 +113,7 @@ import { NotFoundComponent } from "./components/not-found/not-found.component";
     MatTabsModule,
     NavbartopComponent,
     SearchPipe,
+    CardButtonComponent,
   ],
 })
 export class SharedModule {}

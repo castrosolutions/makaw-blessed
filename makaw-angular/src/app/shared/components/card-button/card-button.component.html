@@ -1,0 +1,18 @@
+<mat-card
+  class="mat-elevation-z8 size marto10 marbo10 reset-padding clickable"
+  [ngClass]="classes"
+  data-aos="flip-up"
+>
+  <div class="content color">
+    <span *ngIf="icon" class="material-icons inline-icon">
+      {{ icon }}
+    </span>
+    <span *ngIf="icon2" class="material-icons inline-icon">
+      {{ icon2 }}
+    </span>
+
+    <span class="font-size">
+      {{ text | translate }}
+    </span>
+  </div>
+</mat-card>

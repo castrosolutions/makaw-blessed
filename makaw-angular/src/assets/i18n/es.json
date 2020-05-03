@@ -49,6 +49,8 @@
     "Amount": "Cantidad",
     "Category": "Categoria",
     "add transaction": "Añadir transacción",
+    "addPunctual": "Añadir transacción inmediata",
+    "addPeriodic": "Añadir transacción periódica",
     "action": "Acción",
     "edit": "Editar",
     "delete": "Eliminar",

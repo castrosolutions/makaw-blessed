@@ -49,6 +49,8 @@
     "Amount": "Amount",
     "Category": "Category",
     "add": "Add transaction",
+    "addPunctual": "Add  immediate transaction",
+    "addPeriodic": "Add periodic transaction",
     "action": "Action",
     "edit": "Edit",
     "delete": "Delete",

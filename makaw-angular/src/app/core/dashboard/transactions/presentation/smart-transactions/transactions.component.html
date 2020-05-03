@@ -1,8 +1,19 @@
-<p>transactions works!</p>
 <ngx-loading
   [show]="loading"
   [config]="{ backdropBorderRadius: '14px' }"
 ></ngx-loading>
+
+<makaw-card-button
+  [gradient]="'button-gradient-1'"
+  [icon]="'flash_on'"
+  [text]="'transactions.addPunctual'"
+  (click)="createTransaction($event)"
+></makaw-card-button>
+<makaw-card-button
+  [gradient]="'purple-gradient'"
+  [icon]="'update'"
+  [text]="'transactions.addPeriodic'"
+></makaw-card-button>
 
 <div *ngIf="ready" class="bootstrap-wrapper">
   <div class="row">

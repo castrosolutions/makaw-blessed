@@ -1,0 +1,62 @@
+:host {
+  display: inline-block;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  margin: 1rem;
+  cursor: pointer;
+  position: relative;
+}
+.size {
+  min-width: 20vw;
+  height: 10vh;
+}
+
+.reset-padding.mat-card {
+  padding: 0px;
+}
+
+.clickable {
+  transition: all 0.2s;
+}
+
+.clickable:link,
+.clickable:visited {
+  display: inline-block;
+  transition: all 0.2s;
+}
+
+.clickable:hover {
+  transform: perspective(500px) translateZ(10px);
+  transition-duration: 0.2s !important;
+  box-shadow: 0px 10px 60px rgba(0, 0, 0, 0.4); /* x,y,blur */
+}
+
+.clickable:active {
+  transform: perspective(500px) translateZ(-10px);
+  transition-duration: 0.2s !important;
+  box-shadow: 0 55px 100px rgba(0, 0, 0, 0.2); /* x,y,blur */
+  outline: none;
+}
+
+.color {
+  color: white;
+}
+
+.content {
+  position: absolute;
+  text-align: center;
+  top: 50%;
+  left: 10%;
+  transform: translate(0, -50%);
+}
+
+.font-size {
+  vertical-align: middle;
+  font-size: 0.9em;
+}
+
+.inline-icon {
+  vertical-align: middle;
+  font-size: 1.7em;
+}

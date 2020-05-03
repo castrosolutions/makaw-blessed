@@ -9,6 +9,14 @@ $whiteg-color: linear-gradient(
   rgba(146, 146, 146, 0.904)
 );
 
+$insta-color: linear-gradient(to right bottom, #c300ff, #ff6600);
+$purple-color: linear-gradient(to right bottom, #3e21c1, #8e42cd);
+$orange-color: linear-gradient(to right bottom, #ff3f05, #ffa600);
+$blue-color: linear-gradient(to right bottom, #6b37be, #29b7e2);
+$green-color: linear-gradient(to right bottom, #59cd42, #12c974);
+$error-color: linear-gradient(to right bottom, #f5372a, #ff4081);
+$button-color-1: linear-gradient(to right, #5985ff, #584cd1);
+
 @font-face {
   font-family: 'MyFont';
   src: url('./assets/fonts/Roboto-Regular.ttf');
@@ -70,6 +78,34 @@ html {
 .main-gradient-color {
   background-image: linear-gradient(to right, $color-left, $color-right);
   color: white;
+}
+.main-gradient:hover,
+.main-gradient {
+  background-image: $main-theme;
+}
+
+.green-gradient:hover,
+.green-gradient {
+  background-image: $green-color;
+}
+
+.purple-gradient:hover,
+.purple-gradient {
+  background-image: $purple-color;
+}
+
+.blue-gradient:hover,
+.blue-gradient {
+  background-image: $blue-color;
+}
+.button-gradient-1:hover,
+.button-gradient-1 {
+  background-image: $button-color-1;
+}
+
+.insta-gradient:hover,
+.insta-gradient {
+  background-image: $insta-color;
 }
 
 .main-color-left {
