@@ -6,5 +6,5 @@ export interface Ptransaction {
   amount: number;
   description: string;
   category: string;
-  tid: string;
+  owner: string;
 }

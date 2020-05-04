@@ -1,12 +1,10 @@
-import { Injectable, OnInit, OnChanges } from '@angular/core';
+import { Injectable } from '@angular/core';
 import {
   AngularFirestore,
   AngularFirestoreDocument,
 } from '@angular/fire/firestore';
-import { Observable } from 'rxjs';
 import { Transaction } from '../../../model/transaction';
 import { AuthenticationService } from 'src/app/auth/fire-auth/authentication.service';
-import { log } from 'util';
 
 @Injectable({
   providedIn: 'root',

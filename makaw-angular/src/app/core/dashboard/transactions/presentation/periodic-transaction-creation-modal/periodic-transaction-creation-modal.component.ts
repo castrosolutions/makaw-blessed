@@ -218,8 +218,8 @@ export class PeriodicTransactionCreationModalComponent
       each: this.entryForm.value.each,
       endAt: endAt.getTime(),
       amount: this.entryForm.value.type === 'Expense' ? amount * -1 : amount,
-      id: undefined,
-      tid: undefined,
+      id: 'undefined',
+      owner: 'undefined',
       description: this.entryForm.value.description,
       category: this.entryForm.value.category,
     };
