@@ -81,7 +81,7 @@ export class TransactionCreationModalComponent {
     const amount = Math.abs(this.entryForm.value.amount);
     this.transaction.amount =
       this.entryForm.value.type === 'Expense' ? amount * -1 : amount;
-    this.transaction.id = this.data.id ? this.data.id : undefined;
+    this.transaction.id = this.data.id ? this.data.id : 'undefined';
     this.transaction.description = this.entryForm.value.description;
     this.transaction.category = this.entryForm.value.category;
 

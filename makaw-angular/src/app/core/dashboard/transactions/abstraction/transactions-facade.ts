@@ -1,11 +1,13 @@
 import { Injectable } from '@angular/core';
 import { TransactionsState } from '../core/state/transactions.state';
-import { Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { Transaction } from '../model/transaction';
 import { TransactionsStoreService } from '../core/services/fire-store/transactions-store.service';
+import { takeUntil } from 'rxjs/operators';
 
 @Injectable()
 export class TransactionsFacade {
+  private destroyed$ = new Subject();
   constructor(
     // private transactionsAPI: TransactionsJsonServerService,
     // private transactionsAPI: TransactionsDatabaseService, It returns promises
@@ -22,10 +24,18 @@ export class TransactionsFacade {
   }
 
   loadTransactions() {
-    return this.transactionsAPI.getAllTransactions().subscribe(
-      (transactions) => this.transactionsState.setTransactions$(transactions),
-      (error) => console.log(error)
-    );
+    return this.transactionsAPI
+      .getAllTransactions()
+      .pipe(takeUntil(this.destroyed$))
+      .subscribe(
+        (transactions) => this.transactionsState.setTransactions$(transactions),
+        (error) => console.log(error)
+      );
+  }
+
+  stopSubscription() {
+    this.destroyed$.next();
+    this.destroyed$.complete();
   }
 
   // Optimistic update

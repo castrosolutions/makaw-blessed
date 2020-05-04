@@ -1,15 +1,23 @@
-import { Component, OnInit, Input, AfterViewInit } from "@angular/core";
-import { Observable } from "rxjs";
-import { log } from "util";
-import { DateManagerService } from "src/app/shared/services/date-manager/date-manager.service";
-import { TransactionsService } from "../../../core/functions/transactions.service";
+import {
+  Component,
+  OnInit,
+  Input,
+  AfterViewInit,
+  OnDestroy,
+} from '@angular/core';
+import { Observable, Subject } from 'rxjs';
+import { log } from 'util';
+import { DateManagerService } from 'src/app/shared/services/date-manager/date-manager.service';
+import { TransactionsService } from '../../../core/functions/transactions.service';
+import { takeUntil } from 'rxjs/operators';
 @Component({
-  selector: "app-areachart",
-  templateUrl: "./areachart.component.html",
-  styleUrls: ["./areachart.component.scss"],
+  selector: 'makaw-areachart',
+  templateUrl: './areachart.component.html',
+  styleUrls: ['./areachart.component.scss'],
 })
-export class AreachartComponent implements OnInit {
+export class AreachartComponent implements OnInit, OnDestroy {
   @Input() transaction$: Observable<any[]>;
+  private destroyed$ = new Subject();
   public transactions;
 
   private dates: any[];
@@ -17,7 +25,7 @@ export class AreachartComponent implements OnInit {
   private currentAmount = 0;
 
   // Presets for charts
-  private lineChartData = [{ data: [], label: "Balance" }];
+  private lineChartData = [{ data: [], label: 'Balance' }];
   public lineChartLabels = [];
   public lineChartOptions = {
     responsive: true,
@@ -25,16 +33,16 @@ export class AreachartComponent implements OnInit {
     annotation: {
       annotations: [
         {
-          type: "line",
-          mode: "vertical",
-          scaleID: "x-axis-0",
-          value: "18/2/2020",
-          borderColor: "orange",
+          type: 'line',
+          mode: 'vertical',
+          scaleID: 'x-axis-0',
+          value: '18/2/2020',
+          borderColor: 'orange',
           borderWidth: 2,
           label: {
             enabled: true,
-            fontColor: "orange",
-            content: "LineAnno",
+            fontColor: 'orange',
+            content: 'LineAnno',
           },
         },
       ],
@@ -42,18 +50,18 @@ export class AreachartComponent implements OnInit {
   };
   public lineChartColors = [
     {
-      borderColor: "blue",
-      backgroundColor: "rgba(0,0,255,0.3)",
+      borderColor: 'blue',
+      backgroundColor: 'rgba(0,0,255,0.3)',
     },
   ];
   public lineChartLegend = true;
-  public lineChartType = "line";
+  public lineChartType = 'line';
   public lineChartPlugins = [];
-  public chartReady: boolean = false;
+  public chartReady = false;
   public title = {
-    color: "#0000ff",
-    rightSection: "charts.lineChart",
-    leftSection: "transactions.currentBalance",
+    color: '#0000ff',
+    rightSection: 'charts.lineChart',
+    leftSection: 'transactions.currentBalance',
   };
 
   constructor(
@@ -62,15 +70,18 @@ export class AreachartComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    console.log("AreChart");
-    console.log(new Date());
+    this.transaction$
+      .pipe(takeUntil(this.destroyed$))
+      .subscribe((transactions) => {
+        this.transactions = transactions;
+        this.paintByDay();
+        console.log(new Date());
+      });
+  }
 
-    this.transaction$.subscribe((transactions) => {
-      console.log(`AreaChart! ${transactions}`);
-      this.transactions = transactions;
-      this.paintByDay();
-      console.log(new Date());
-    });
+  ngOnDestroy() {
+    this.destroyed$.next();
+    this.destroyed$.complete();
   }
 
   /* Painting methods */
@@ -89,7 +100,7 @@ export class AreachartComponent implements OnInit {
       dateFormater,
       this.transactions
     );
-    let transactionsFormated = this.transactionService.transactionsDateFormater(
+    const transactionsFormated = this.transactionService.transactionsDateFormater(
       dateFormater,
       this.transactions
     );

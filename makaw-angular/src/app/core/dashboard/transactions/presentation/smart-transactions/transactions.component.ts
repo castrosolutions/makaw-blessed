@@ -1,23 +1,25 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { TransactionsFacade } from '../../abstraction/transactions-facade';
-import { Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { Transaction } from '../../model/transaction';
 import { MatDialog } from '@angular/material';
 import { TransactionCreationModalComponent } from '../transaction-creation-modal/transaction-creation-modal.component';
 import { TransactionDeleteModalComponent } from '../transaction-delete-modal/transaction-delete-modal.component';
-import { Title } from '@angular/platform-browser';
+
 import { PeriodicTransactionCreationModalComponent } from '../periodic-transaction-creation-modal/periodic-transaction-creation-modal.component';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'makaw-transactions',
   templateUrl: './transactions.component.html',
 })
-export class TransactionsComponent implements OnInit {
+export class TransactionsComponent implements OnInit, OnDestroy {
   public loading = false;
   public ready = false;
   public transactionsLoaded = false;
   public isUpdating$: Observable<boolean>;
   public transaction$: Observable<Transaction[]>;
+  private destroyed$ = new Subject();
   public transactions: Transaction[] = [];
 
   public tableHeaders = [
@@ -58,14 +60,22 @@ export class TransactionsComponent implements OnInit {
     this.transaction$ = this.transactionsFacade.getTransactions$();
     this.transactionsLoaded = true;
 
-    console.log(this.transaction$);
+    console.log('before subscribe ', this.transaction$);
 
-    this.transaction$.subscribe((transactions) => {
-      this.transactions = transactions;
-      console.log('Transactions ' + this.transactions.length);
-      this.ready = true;
-      this.loading = false;
-    });
+    this.transaction$
+      .pipe(takeUntil(this.destroyed$))
+      .subscribe((transactions) => {
+        this.transactions = transactions;
+        console.log('Transactions ', this.transactions.length);
+        this.ready = true;
+        this.loading = false;
+      });
+  }
+
+  ngOnDestroy() {
+    this.destroyed$.next();
+    this.destroyed$.complete();
+    this.transactionsFacade.stopSubscription();
   }
 
   deleteTransaction(transaction: Transaction) {
@@ -83,7 +93,7 @@ export class TransactionsComponent implements OnInit {
       }
     });
 
-    console.log(`Eoooo` + this.transactions);
+    console.log(`deleted`, this.transactions);
   }
 
   updateTransaction(transaction: Transaction) {

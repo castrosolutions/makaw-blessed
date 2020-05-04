@@ -1,40 +1,42 @@
-import { Component, OnInit, Input } from "@angular/core";
-import { Observable } from "rxjs";
-import { TransactionsService } from "../../../core/functions/transactions.service";
+import { Component, OnInit, Input, OnDestroy } from '@angular/core';
+import { Observable, Subject } from 'rxjs';
+import { TransactionsService } from '../../../core/functions/transactions.service';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: "app-piechart",
-  templateUrl: "./piechart.component.html",
-  styleUrls: ["./piechart.component.scss"],
+  selector: 'makaw-piechart',
+  templateUrl: './piechart.component.html',
+  styleUrls: ['./piechart.component.scss'],
 })
-export class PiechartComponent implements OnInit {
+export class PiechartComponent implements OnInit, OnDestroy {
   @Input() transaction$: Observable<any[]>;
+  private destroyed$ = new Subject();
   public transactions;
 
   /* PieChart */
   public pieChartLabels = [
-    "Health",
-    "Home",
-    "Basics",
-    "Learning",
-    "Party",
-    "Car",
-    "Market",
+    'Health',
+    'Home',
+    'Basics',
+    'Learning',
+    'Party',
+    'Car',
+    'Market',
   ];
   public pieChartData: number[] = [1, 2, 3, 4, 5, 6, 7];
-  public pieChartType = "pie";
+  public pieChartType = 'pie';
   public pieChartColors = [
     {
       backgroundColor: [
-        "rgba(255,0,0,0.3)",
-        "rgba(0,255,0,0.3)",
-        "rgba(0,0,255,0.3)",
-        "rgba(255,0,255,0.3)",
-        "rgba(255,255,0,0.3)",
-        "rgba(255,115,0,0.3)",
-        "rgba(255,115,0,0.3)",
-        "rgba(255,0,255,0.3)",
-        "rgba(100,0,255,0.3)",
+        'rgba(255,0,0,0.3)',
+        'rgba(0,255,0,0.3)',
+        'rgba(0,0,255,0.3)',
+        'rgba(255,0,255,0.3)',
+        'rgba(255,255,0,0.3)',
+        'rgba(255,115,0,0.3)',
+        'rgba(255,115,0,0.3)',
+        'rgba(255,0,255,0.3)',
+        'rgba(100,0,255,0.3)',
       ],
     },
   ];
@@ -46,49 +48,53 @@ export class PiechartComponent implements OnInit {
   constructor(private transactionService: TransactionsService) {}
 
   ngOnInit() {
-    console.log("PieChart");
+    console.log('PieChart');
 
-    this.transaction$.subscribe((transactions) => {
-      this.transactions = transactions;
-      this.paintBoth();
-    });
+    this.transaction$
+      .pipe(takeUntil(this.destroyed$))
+      .subscribe((transactions) => {
+        this.transactions = transactions;
+        this.paintBoth();
+      });
   }
 
-  ngAfterViewInit() {}
-  /* Types */
+  ngOnDestroy() {
+    this.destroyed$.next();
+    this.destroyed$.complete();
+  }
 
   paintIncomes() {
-    this.updateStates("Incomes");
+    this.updateStates('Incomes');
     let _arrayIncomes = this.transactionService.getIncomes(this.transactions);
     this.paintGraph(this.currentMonthView, _arrayIncomes);
   }
 
   paintExpenses() {
-    this.updateStates("Expenses");
+    this.updateStates('Expenses');
     let _arrayExpenses = this.transactionService.getExpenses(this.transactions);
     this.paintGraph(this.currentMonthView, _arrayExpenses);
   }
 
   paintBoth() {
-    this.updateStates("Both");
+    this.updateStates('Both');
     this.paintGraph(this.currentMonthView, this.transactions);
   }
 
   updateStates(state) {
     switch (state) {
-      case "Incomes":
+      case 'Incomes':
         this.incomeState = true;
         this.expenseState = false;
         this.bothState = false;
 
         break;
-      case "Expenses":
+      case 'Expenses':
         this.incomeState = false;
         this.expenseState = true;
         this.bothState = false;
 
         break;
-      case "Both":
+      case 'Both':
         this.incomeState = false;
         this.expenseState = false;
         this.bothState = true;

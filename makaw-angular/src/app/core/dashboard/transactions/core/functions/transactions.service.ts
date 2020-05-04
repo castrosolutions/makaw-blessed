@@ -1,11 +1,12 @@
-import { Injectable } from "@angular/core";
+import { Injectable } from '@angular/core';
 
 @Injectable({
-  providedIn: "root"
+  providedIn: 'root',
 })
 export class TransactionsService {
-  private jsFormater = date => new Date(date);
-  private sorter = _array => _array.sort();
+  private jsFormater = (date) => new Date(date);
+  private msFormater = (date) => new Date(date).getTime();
+  private sorter = (_array) => _array.sort();
   constructor() {}
 
   /**
@@ -26,9 +27,9 @@ export class TransactionsService {
   groupAndFormatByDates(dateFormater, transactions) {
     let groupedDates = [];
 
-    let datesMaped = transactions.map(transaction => transaction.date);
+    let datesMaped = transactions.map((transaction) => transaction.date);
     let sortedDates = this.sorter(datesMaped);
-    let formatedDates = sortedDates.map(date => this.jsFormater(date));
+    let formatedDates = sortedDates.map((date) => this.jsFormater(date));
     let selectedFormatDates = formatedDates.map(dateFormater);
 
     groupedDates = selectedFormatDates.filter(
@@ -40,9 +41,9 @@ export class TransactionsService {
   groupByDates(transactions) {
     let groupedDates = [];
 
-    let datesMaped = transactions.map(transaction => transaction.date);
+    let datesMaped = transactions.map((transaction) => transaction.date);
     let sortedDates = this.sorter(datesMaped);
-    let formatedDates = sortedDates.map(date => this.jsFormater(date));
+    let formatedDates = sortedDates.map((date) => this.msFormater(date));
 
     groupedDates = formatedDates.filter(
       (v, i) => formatedDates.indexOf(v) === i
@@ -72,12 +73,14 @@ export class TransactionsService {
     const formater = (transaction, dateFormater) => {
       let newTransaction = {
         ...transaction,
-        date: dateFormater(transaction.date)
+        date: dateFormater(transaction.date),
       };
       return newTransaction;
     };
 
-    return transactions.map(transaction => formater(transaction, dateFormater));
+    return transactions.map((transaction) =>
+      formater(transaction, dateFormater)
+    );
   }
 
   /**
@@ -106,29 +109,29 @@ export class TransactionsService {
 
   calculateExpensesGroupedByDates(formatedDates, transactionsFormated) {
     let _arrayExpenses = transactionsFormated.filter(
-      transaction => transaction.amount < 0
+      (transaction) => transaction.amount < 0
     );
     return this.calculateAcumulatedByDates2(formatedDates, _arrayExpenses);
   }
 
   calculateIncomesGroupedByDates(formatedDates, transactionsFormated) {
     let _arrayIncomes = transactionsFormated.filter(
-      transaction => transaction.amount > 0
+      (transaction) => transaction.amount > 0
     );
     return this.calculateAcumulatedByDates2(formatedDates, _arrayIncomes);
   }
 
   getIncomes(transactions) {
-    return transactions.filter(transaction => transaction.amount > 0);
+    return transactions.filter((transaction) => transaction.amount > 0);
   }
 
   getExpenses(transactions) {
-    return transactions.filter(transaction => transaction.amount < 0);
+    return transactions.filter((transaction) => transaction.amount < 0);
   }
 
   getAllCategories(transactions) {
     let allPieChartLabels = transactions.map(
-      transaction => transaction.category
+      (transaction) => transaction.category
     );
     let labels = allPieChartLabels.filter(
       (v, i) => allPieChartLabels.indexOf(v) === i
@@ -140,7 +143,7 @@ export class TransactionsService {
     let ngTransactions = [];
     let _dates = formatedDates;
     for (let i = 0; i < formatedDates.length; i++) {
-      ngTransactions[i] = groupedTransactions.reduce(function(sum, record) {
+      ngTransactions[i] = groupedTransactions.reduce(function (sum, record) {
         return record.date !== _dates[i] ? sum : sum + record.amount;
       }, 0);
     }
@@ -206,7 +209,7 @@ export class TransactionsService {
     let amountAcumulated = -1;
     for (let i = 0; i < acumulatedByDate.length; i++) {
       let formatedDate = new Date(formatedDates[i]);
-      if (currentDate.getTime() > formatedDate.getTime()) {
+      if (currentDate.getTime() >= formatedDate.getTime()) {
         amountAcumulated = acumulatedByDate[i];
       }
     }

@@ -211,16 +211,18 @@ export class PeriodicTransactionCreationModalComponent
   private manageDataInput() {
     const startAt = new Date(this.entryForm.value.startAt);
     const endAt = new Date(this.entryForm.value.endAt);
-
-    this.ptransaction.startAt = startAt.getTime();
-    this.ptransaction.each = this.entryForm.value.each;
-    this.ptransaction.endAt = endAt.getTime();
     const amount = Math.abs(this.entryForm.value.amount);
-    this.ptransaction.amount =
-      this.entryForm.value.type === 'Expense' ? amount * -1 : amount;
-    this.ptransaction.id = this.data.id ? this.data.id : undefined;
-    this.ptransaction.description = this.entryForm.value.description;
 
+    this.ptransaction = {
+      startAt: startAt.getTime(),
+      each: this.entryForm.value.each,
+      endAt: endAt.getTime(),
+      amount: this.entryForm.value.type === 'Expense' ? amount * -1 : amount,
+      id: undefined,
+      tid: undefined,
+      description: this.entryForm.value.description,
+      category: this.entryForm.value.category,
+    };
     this.action = this.data.action;
   }
 }

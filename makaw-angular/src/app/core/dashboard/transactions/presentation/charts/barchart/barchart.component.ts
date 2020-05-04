@@ -5,32 +5,35 @@ import {
   AfterViewInit,
   Inject,
   HostListener,
-} from "@angular/core";
-import { Observable } from "rxjs";
-import { DateManagerService } from "src/app/shared/services/date-manager/date-manager.service";
-import { TransactionsService } from "../../../core/functions/transactions.service";
+  OnDestroy,
+} from '@angular/core';
+import { Observable, Subject } from 'rxjs';
+import { DateManagerService } from 'src/app/shared/services/date-manager/date-manager.service';
+import { TransactionsService } from '../../../core/functions/transactions.service';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
-  selector: "app-barchart",
-  templateUrl: "./barchart.component.html",
-  styleUrls: ["./barchart.component.scss"],
+  selector: 'makaw-barchart',
+  templateUrl: './barchart.component.html',
+  styleUrls: ['./barchart.component.scss'],
 })
-export class BarchartComponent implements OnInit {
+export class BarchartComponent implements OnInit, OnDestroy {
   @Input() transaction$: Observable<any[]>;
+  private destroyed$ = new Subject();
   public transactions;
 
   private dates: any[];
   public amounts = [
-    { data: [], label: "Expenses" },
-    { data: [], label: "Incomes" },
+    { data: [], label: 'Expenses' },
+    { data: [], label: 'Incomes' },
   ];
-  public chartReady: boolean = false;
+  public chartReady = false;
   public barChartOptions = {
     scaleShowVerticalLines: false,
     responsive: true,
   };
 
-  public barChartType = "bar";
+  public barChartType = 'bar';
   public barChartLegend = true;
 
   constructor(
@@ -39,16 +42,21 @@ export class BarchartComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    console.log("BarChart");
+    console.log('BarChart');
 
-    this.transaction$.subscribe((transactions) => {
-      console.log(transactions);
-      this.transactions = transactions;
-      this.paintByDay();
-    });
+    this.transaction$
+      .pipe(takeUntil(this.destroyed$))
+      .subscribe((transactions) => {
+        console.log(transactions);
+        this.transactions = transactions;
+        this.paintByDay();
+      });
   }
 
-  ngAfterViewInit() {}
+  ngOnDestroy() {
+    this.destroyed$.next();
+    this.destroyed$.complete();
+  }
 
   paintByYear() {
     this.paintGraph(this.dateManagerService.datesFormaterByYear);
@@ -66,7 +74,7 @@ export class BarchartComponent implements OnInit {
       this.transactions
     );
 
-    let transactionsFormated = this.transactionService.transactionsDateFormater(
+    const transactionsFormated = this.transactionService.transactionsDateFormater(
       dateFormater,
       this.transactions
     );
