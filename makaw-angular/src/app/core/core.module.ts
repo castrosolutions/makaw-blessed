@@ -38,6 +38,9 @@ import { SideListComponent } from './chat/components/side-list/side-list.compone
 import { ChatDetailComponent } from './chat/components/chat-detail/chat-detail.component';
 import { StartConversationComponent } from './chat/components/start-conversation/start-conversation.component';
 import { PeriodicTransactionCreationModalComponent } from './dashboard/transactions/presentation/periodic-transaction-creation-modal/periodic-transaction-creation-modal.component';
+import { PtransactionsStoreService } from './dashboard/transactions/core/services/fire-store/ptransactions-store.service';
+import { TransactionsStoreService } from './dashboard/transactions/core/services/fire-store/transactions-store.service';
+import { TransactionsService } from './dashboard/transactions/core/functions/transactions.service';
 //Services
 
 @NgModule({
@@ -80,6 +83,9 @@ import { PeriodicTransactionCreationModalComponent } from './dashboard/transacti
     TransactionsFacade,
     TransactionsState,
     { provide: AosToken, useValue: aos },
+    TransactionsService,
+    TransactionsStoreService,
+    PtransactionsStoreService,
   ],
   entryComponents: [
     TransactionCreationModalComponent,
