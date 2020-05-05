@@ -8,6 +8,7 @@ import { TransactionDeleteModalComponent } from '../transaction-delete-modal/tra
 
 import { PeriodicTransactionCreationModalComponent } from '../periodic-transaction-creation-modal/periodic-transaction-creation-modal.component';
 import { takeUntil } from 'rxjs/operators';
+import { Ptransaction } from '../../model/ptransaction';
 
 @Component({
   selector: 'makaw-transactions',
@@ -19,8 +20,10 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   public transactionsLoaded = false;
   public isUpdating$: Observable<boolean>;
   public transaction$: Observable<Transaction[]>;
-  private destroyed$ = new Subject();
+  public ptransaction$: Observable<Ptransaction[]>;
   public transactions: Transaction[] = [];
+  public ptransactions: Ptransaction[] = [];
+  private destroyed$ = new Subject();
 
   public tableHeaders = [
     {
@@ -56,11 +59,10 @@ export class TransactionsComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.loading = true;
-    this.transactionsFacade.loadTransactions();
+    this.transactionsFacade.loadData();
     this.transaction$ = this.transactionsFacade.getTransactions$();
+    this.ptransaction$ = this.transactionsFacade.getPTransactions$();
     this.transactionsLoaded = true;
-
-    console.log('before subscribe ', this.transaction$);
 
     this.transaction$
       .pipe(takeUntil(this.destroyed$))
@@ -69,6 +71,12 @@ export class TransactionsComponent implements OnInit, OnDestroy {
         console.log('Transactions ', this.transactions.length);
         this.ready = true;
         this.loading = false;
+      });
+
+    this.ptransaction$
+      .pipe(takeUntil(this.destroyed$))
+      .subscribe((ptransactions) => {
+        this.ptransactions = ptransactions;
       });
   }
 
@@ -92,8 +100,6 @@ export class TransactionsComponent implements OnInit, OnDestroy {
         this.transactionsFacade.deleteTransaction(result.data);
       }
     });
-
-    console.log(`deleted`, this.transactions);
   }
 
   updateTransaction(transaction: Transaction) {
@@ -146,8 +152,8 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     );
 
     dialogRef.afterClosed().subscribe((result) => {
-      // if (result.event === 'Create')
-      //   this.transactionsFacade.addTransaction(result.data);
+      if (result.event === 'Create')
+        this.transactionsFacade.addPTransaction(result.data);
     });
   }
 }
