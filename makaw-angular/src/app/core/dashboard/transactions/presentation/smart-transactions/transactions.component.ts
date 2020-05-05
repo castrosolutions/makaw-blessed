@@ -108,7 +108,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     });
 
     dialogRef.afterClosed().subscribe((result) => {
-      if (result.event == 'Edit') {
+      if (result.event === 'Edit') {
         console.log(result.data);
 
         this.transactionsFacade.updateTransactions(result.data);
