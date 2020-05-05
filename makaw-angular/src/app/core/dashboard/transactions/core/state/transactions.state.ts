@@ -1,11 +1,13 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Transaction } from '../../model/transaction';
+import { Ptransaction } from '../../model/ptransaction';
 
 @Injectable()
 export class TransactionsState {
   private updating$ = new BehaviorSubject<boolean>(false);
   private transaction$ = new BehaviorSubject<Transaction[]>([]);
+  private ptransaction$ = new BehaviorSubject<Ptransaction[]>([]);
 
   isUpdating$() {
     return this.updating$.asObservable();
@@ -19,15 +21,28 @@ export class TransactionsState {
     return this.transaction$.asObservable();
   }
 
+  getPTransactions$() {
+    return this.ptransaction$.asObservable();
+  }
+
   setTransactions$(transactions) {
+    console.log('setTransaction', transactions);
     this.transaction$.next(transactions);
   }
 
-  addTransaction(transaction: Transaction) {
-    console.log('Add transaction ', transaction);
+  setPTransactions$(ptransactions) {
+    console.log('setPTransaction', ptransactions);
+    this.ptransaction$.next(ptransactions);
+  }
 
+  addTransaction(transaction: Transaction) {
     const currentValue = this.transaction$.getValue();
     this.transaction$.next([...currentValue, transaction]);
+  }
+
+  addPTransaction(ptransaction: Ptransaction) {
+    const currentValue = this.ptransaction$.getValue();
+    this.ptransaction$.next([...currentValue, ptransaction]);
   }
 
   updateTransaction(updatedTransaction: Transaction) {
@@ -37,6 +52,15 @@ export class TransactionsState {
     );
     transactions[indexOfUpdated] = updatedTransaction;
     this.transaction$.next([...transactions]);
+  }
+
+  updatePTransaction(updatedPTransaction: Ptransaction) {
+    const ptransactions = this.ptransaction$.getValue();
+    const indexOfUpdated = ptransactions.findIndex(
+      (ptransaction) => ptransaction.id === updatedPTransaction.id
+    );
+    ptransactions[indexOfUpdated] = updatedPTransaction;
+    this.ptransaction$.next([...ptransactions]);
   }
 
   updateTransactionId(
@@ -51,23 +75,35 @@ export class TransactionsState {
     this.transaction$.next([...transactions]);
   }
 
+  updatePTransactionId(
+    pTransactionToReplace: Ptransaction,
+    addedPTransactionWithId
+  ) {
+    const ptransactions = this.ptransaction$.getValue();
+    const updatedPTransactionIndex = ptransactions.findIndex(
+      (ptransaction) => ptransaction === pTransactionToReplace
+    );
+    ptransactions[updatedPTransactionIndex] = addedPTransactionWithId;
+    this.ptransaction$.next([...ptransactions]);
+  }
+
   removeTransaction(transactionRemove: Transaction) {
     const currentValue = this.transaction$.getValue();
-    console.log(currentValue);
-    console.log(
-      currentValue.filter((transaction) => transaction !== transactionRemove)
-    );
-    console.log(transactionRemove);
 
     this.transaction$.next(
       currentValue.filter(
         (transaction) => transaction.id !== transactionRemove.id
       )
     );
-    console.log(
-      `4 Borrando transaccion ${Object.keys(transactionRemove)} ${
-        transactionRemove.id
-      }`
+  }
+
+  removePTransaction(pTransactionRemove: Ptransaction) {
+    const currentValue = this.ptransaction$.getValue();
+
+    this.ptransaction$.next(
+      currentValue.filter(
+        (ptransaction) => ptransaction.id !== pTransactionRemove.id
+      )
     );
   }
 }

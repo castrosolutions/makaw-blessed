@@ -43,7 +43,7 @@ export class PtransactionsStoreService {
       .valueChanges();
   }
 
-  updateTransaction(ptransaction: Ptransaction) {
+  updatePTransaction(ptransaction: Ptransaction) {
     ptransaction.owner = this.getUser();
     return this.angularFireStore
       .collection(`transactions`)
@@ -51,7 +51,7 @@ export class PtransactionsStoreService {
       .set(ptransaction);
   }
 
-  deleteTransaction(ptransaction: Ptransaction) {
+  deletePTransaction(ptransaction: Ptransaction) {
     return this.angularFireStore
       .doc(`transactions/${ptransaction.id}`)
       .delete();
