@@ -21,18 +21,23 @@
 
           <mat-form-field appearance="outline" class="marto20">
             <mat-label>{{ 'transactions.Description' | translate }}</mat-label>
-            <input matInput formControlName="description" />
+            <input matInput formControlName="description" autocomplete="off" />
           </mat-form-field>
 
           <mat-form-field appearance="outline">
             <mat-label>{{ 'transactions.Category' | translate }}</mat-label>
-            <input matInput formControlName="category" />
+            <input matInput formControlName="category" autocomplete="off" />
           </mat-form-field>
 
           <!-- AMOUNT -->
           <mat-form-field appearance="outline">
             <mat-label>{{ 'transactions.Amount' | translate }}</mat-label>
-            <input matInput type="number" formControlName="amount" />
+            <input
+              matInput
+              type="number"
+              formControlName="amount"
+              autocomplete="off"
+            />
             <span matSuffix>€&nbsp;</span>
           </mat-form-field>
 
