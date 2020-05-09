@@ -48,8 +48,6 @@ export class PiechartComponent implements OnInit, OnDestroy {
   constructor(private transactionService: TransactionsService) {}
 
   ngOnInit() {
-    console.log('PieChart');
-
     this.transaction$
       .pipe(takeUntil(this.destroyed$))
       .subscribe((transactions) => {

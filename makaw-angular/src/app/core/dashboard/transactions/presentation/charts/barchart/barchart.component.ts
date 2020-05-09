@@ -42,12 +42,9 @@ export class BarchartComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
-    console.log('BarChart');
-
     this.transaction$
       .pipe(takeUntil(this.destroyed$))
       .subscribe((transactions) => {
-        console.log(transactions);
         this.transactions = transactions;
         this.paintByDay();
       });

@@ -75,7 +75,6 @@ export class AreachartComponent implements OnInit, OnDestroy {
       .subscribe((transactions) => {
         this.transactions = transactions;
         this.paintByDay();
-        console.log(new Date());
       });
   }
 

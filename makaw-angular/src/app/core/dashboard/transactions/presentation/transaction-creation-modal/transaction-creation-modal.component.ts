@@ -6,6 +6,7 @@ import {
   FormControl,
   Validators,
 } from '@angular/forms';
+import { AuthenticationService } from 'src/app/auth/fire-auth/authentication.service';
 
 @Component({
   selector: 'app-transaction-creation-modal',
@@ -25,7 +26,8 @@ export class TransactionCreationModalComponent {
     public dialogRef: MatDialogRef<TransactionCreationModalComponent>,
     // @Optional() is used to prevent error if no data is passed
     @Optional() @Inject(MAT_DIALOG_DATA) public data: any,
-    private formBuilder: FormBuilder
+    private formBuilder: FormBuilder,
+    private authenticationService: AuthenticationService
   ) {
     this.today = new Date();
     this.tomorrow = new Date(new Date().getTime() + 13888000000);
@@ -81,10 +83,10 @@ export class TransactionCreationModalComponent {
     const amount = Math.abs(this.entryForm.value.amount);
     this.transaction.amount =
       this.entryForm.value.type === 'Expense' ? amount * -1 : amount;
-    this.transaction.id = this.data.id ? this.data.id : 'undefined';
+    this.transaction.id = this.data.id ? this.data.id : new Date().getTime();
     this.transaction.description = this.entryForm.value.description;
     this.transaction.category = this.entryForm.value.category;
-
+    this.transaction.owner = this.authenticationService.currentUserId;
     this.action = this.data.action;
   }
 }

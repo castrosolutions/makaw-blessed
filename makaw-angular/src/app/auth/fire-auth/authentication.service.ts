@@ -1,12 +1,13 @@
-import { Injectable } from "@angular/core";
-import { AngularFireAuth } from "@angular/fire/auth";
+import { Injectable } from '@angular/core';
+import { AngularFireAuth } from '@angular/fire/auth';
 
 @Injectable({
-  providedIn: "root",
+  providedIn: 'root',
 })
 export class AuthenticationService {
   authState: any = null;
   constructor(private angularFireAuth: AngularFireAuth) {
+    console.log('Initilized ', new Date().getTime());
     this.angularFireAuth.authState.subscribe((auth) => (this.authState = auth));
   }
 
@@ -31,10 +32,10 @@ export class AuthenticationService {
     return this.getStatus !== null;
   }
   get currentUserId(): string {
-    return this.authenticated ? this.authState.uid : "";
+    return this.authenticated ? this.authState.uid : '';
   }
 
   get firstName(): string {
-    return this.authenticated ? this.authState.lastName : "dep";
+    return this.authenticated ? this.authState.lastName : 'dep';
   }
 }

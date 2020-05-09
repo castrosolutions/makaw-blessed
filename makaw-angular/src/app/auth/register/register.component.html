@@ -63,7 +63,7 @@
                 <mat-label
                   >{{ "auth.email" | translate }}<small>*</small></mat-label
                 >
-                <input matInput formControlName="email" />
+                <input matInput formControlName="email" autocomplete="off"/>
               </mat-form-field>
 
               <mat-form-field appearance="outline">
@@ -90,6 +90,7 @@
                   [type]="hide ? 'password' : 'text'"
                   (cut)="$event.preventDefault()"
                   (copy)="$event.preventDefault()"
+                  autocomplete="off"
                 />
                 <mat-icon
                   matSuffix
@@ -113,6 +114,7 @@
                   formControlName="password2"
                   type="password"
                   (paste)="$event.preventDefault()"
+                  autocomplete="off"
                 />
               </mat-form-field>
 
@@ -121,7 +123,7 @@
                 <mat-label
                   >{{ "auth.FirstName" | translate }}<small>*</small></mat-label
                 >
-                <input matInput formControlName="firstName" />
+                <input matInput formControlName="firstName" autocomplete="off"/>
               </mat-form-field>
 
               <!-- Last name -->
@@ -129,7 +131,7 @@
                 <mat-label
                   >{{ "auth.LastName" | translate }}<small>*</small></mat-label
                 >
-                <input matInput formControlName="lastName" />
+                <input matInput formControlName="lastName" autocomplete="off" />
               </mat-form-field>
             </div>
 
@@ -141,6 +143,7 @@
                   formControlName="birthday"
                   [matDatepicker]="picker"
                   placeholder="dd/mm/yyyy"
+                  autocomplete="off"
                 />
                 <mat-label
                   >{{ "auth.Birthday" | translate }}<small>*</small></mat-label
@@ -172,12 +175,12 @@
 
               <mat-form-field appearance="outline">
                 <mat-label>{{ "auth.City" | translate }}</mat-label>
-                <input matInput formControlName="city" />
+                <input matInput formControlName="city" autocomplete="off"/>
               </mat-form-field>
 
               <mat-form-field appearance="outline">
                 <mat-label>{{ "auth.Zip" | translate }}</mat-label>
-                <input matInput formControlName="zip" />
+                <input matInput formControlName="zip" autocomplete="off"/>
               </mat-form-field>
 
               <mat-form-field appearance="outline">

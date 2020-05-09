@@ -26,12 +26,11 @@ export class TransactionsState {
   }
 
   setTransactions$(transactions) {
-    console.log('setTransaction', transactions);
+    console.log('setTransaction From database', transactions);
     this.transaction$.next(transactions);
   }
 
   setPTransactions$(ptransactions) {
-    console.log('setPTransaction', ptransactions);
     this.ptransaction$.next(ptransactions);
   }
 

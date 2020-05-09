@@ -4,5 +4,5 @@ export interface Transaction {
   amount: number;
   description: string;
   category: string;
-  tid: string;
+  owner: string;
 }

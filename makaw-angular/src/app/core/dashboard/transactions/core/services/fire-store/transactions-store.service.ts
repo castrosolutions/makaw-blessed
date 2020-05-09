@@ -24,7 +24,6 @@ export class TransactionsStoreService {
   }
 
   addTransaction(transaction: Transaction) {
-    transaction.tid = this.getUser();
     return this.angularFireStore.collection(`transactions`).add(transaction);
   }
 
@@ -38,13 +37,12 @@ export class TransactionsStoreService {
   getAllTransactions() {
     return this.angularFireStore
       .collection(`transactions`, (ref) =>
-        ref.where('tid', '==', this.getUser())
+        ref.where('owner', '==', this.getUser())
       )
-      .valueChanges();
+      .valueChanges({ idField: 'id' });
   }
 
   updateTransaction(transaction: Transaction) {
-    transaction.tid = this.getUser();
     return this.angularFireStore
       .collection(`transactions`)
       .doc(transaction.id)

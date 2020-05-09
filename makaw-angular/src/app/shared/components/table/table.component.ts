@@ -40,9 +40,6 @@ export class TableComponent implements OnInit {
   constructor(public dialog: MatDialog) {}
 
   ngOnInit() {
-    console.log(`Observable ${this.receivedRows}`);
-    // Receiving columns
-    console.log(this.receivedColumns);
     const displayColumnsReceived = this.receivedColumns.map(({ name }) => name);
     this.displayedColumns = displayColumnsReceived.concat(
       this.displayedColumns
@@ -50,7 +47,6 @@ export class TableComponent implements OnInit {
 
     // Receiving rows
     this.receivedRows.subscribe((rows) => {
-      console.log(`Table! Table! ${rows.length}`);
       this.rows = rows;
       this.myDataSource = new MatTableDataSource<any>(this.rows);
 

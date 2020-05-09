@@ -68,7 +68,9 @@ export class TransactionsComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroyed$))
       .subscribe((transactions) => {
         this.transactions = transactions;
-        console.log('Transactions ', this.transactions.length);
+        debugger;
+        console.log(transactions);
+        debugger;
         this.ready = true;
         this.loading = false;
       });
