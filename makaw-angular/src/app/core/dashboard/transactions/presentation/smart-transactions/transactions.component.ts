@@ -70,7 +70,6 @@ export class TransactionsComponent implements OnInit, OnDestroy {
         this.transactions = transactions;
         debugger;
         console.log(transactions);
-        debugger;
         this.ready = true;
         this.loading = false;
       });
@@ -78,6 +77,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     this.ptransaction$
       .pipe(takeUntil(this.destroyed$))
       .subscribe((ptransactions) => {
+        debugger;
         this.ptransactions = ptransactions;
       });
   }

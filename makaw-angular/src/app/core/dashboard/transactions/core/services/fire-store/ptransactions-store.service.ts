@@ -24,7 +24,6 @@ export class PtransactionsStoreService {
   }
 
   addPTransaction(ptransaction: Ptransaction) {
-    ptransaction.owner = this.getUser();
     return this.angularFireStore.collection(`ptransactions`).add(ptransaction);
   }
 
@@ -40,11 +39,10 @@ export class PtransactionsStoreService {
       .collection(`ptransactions`, (ref) =>
         ref.where('owner', '==', this.getUser())
       )
-      .valueChanges();
+      .valueChanges({ idField: 'id' });
   }
 
   updatePTransaction(ptransaction: Ptransaction) {
-    ptransaction.owner = this.getUser();
     return this.angularFireStore
       .collection(`transactions`)
       .doc(ptransaction.id)

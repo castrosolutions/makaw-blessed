@@ -9,7 +9,11 @@ import {
 } from '@angular/forms';
 import { Ptransaction } from '../../model/ptransaction';
 import { debounceTime, takeUntil } from 'rxjs/operators';
-import { Subject } from 'rxjs';
+import { Subject, Observable } from 'rxjs';
+import { merge } from 'rxjs';
+
+import { AuthenticationService } from 'src/app/auth/fire-auth/authentication.service';
+import { PeriodicTransactionsManagerService } from '../../core/functions/periodic-transactions-manager.service';
 
 @Component({
   selector: 'makaw-periodic-transaction-creation',
@@ -26,6 +30,7 @@ export class PeriodicTransactionCreationModalComponent
   public ptransaction: Ptransaction;
   public today: Date;
   public tomorrow: Date;
+  public day = 86400000;
   public times = [
     { label: 'transactions.eachDay', value: 1 },
     { label: 'transactions.eachTwoDays', value: 2 },
@@ -43,7 +48,9 @@ export class PeriodicTransactionCreationModalComponent
     public dialogRef: MatDialogRef<PeriodicTransactionCreationModalComponent>,
     // @Optional() is used to prevent error if no data is passed
     @Optional() @Inject(MAT_DIALOG_DATA) public data: any,
-    private formBuilder: FormBuilder
+    private formBuilder: FormBuilder,
+    private authenticationService: AuthenticationService,
+    private periodicTransactionsManager: PeriodicTransactionsManagerService
   ) {
     this.today = new Date();
     this.tomorrow = new Date(new Date().getTime() + 86400000);
@@ -82,8 +89,12 @@ export class PeriodicTransactionCreationModalComponent
   }
 
   ngOnInit() {
-    const datesControl = this.entryForm.get('each');
-    datesControl.valueChanges
+    const datesControl$ = this.entryForm.get('each');
+    const datesControl2$ = this.entryForm.get('startAt');
+
+    const a = datesControl$.valueChanges;
+    const b = datesControl2$.valueChanges;
+    merge(a, b)
       .pipe(debounceTime(1000), takeUntil(this.destroyed$))
       .subscribe((value) => this.datesValidator());
   }
@@ -98,94 +109,12 @@ export class PeriodicTransactionCreationModalComponent
     const startTime = c.get('startAt').value
       ? new Date(c.get('startAt').value)
       : this.today;
-    const endTime = new Date(c.get('endAt').value);
-    let minimunTime;
-    switch (c.get('each').value) {
-      case 1:
-        minimunTime = new Date(
-          `${startTime.getMonth() + 1}/${
-            startTime.getDate() + 1
-          }/${startTime.getFullYear()}`
-        );
-        this.tomorrow = minimunTime;
-        break;
-      case 2:
-        minimunTime = new Date(
-          `${startTime.getMonth() + 1}/${
-            startTime.getDate() + 2
-          }/${startTime.getFullYear()}`
-        );
-        this.tomorrow = minimunTime;
-        break;
-      case 7:
-        minimunTime = new Date(
-          `${startTime.getMonth() + 1}/${
-            startTime.getDate() + 7
-          }/${startTime.getFullYear()}`
-        );
-        this.tomorrow = minimunTime;
-        break;
-      case 14:
-        minimunTime = new Date(
-          `${startTime.getMonth() + 1}/${
-            startTime.getDate() + 14
-          }/${startTime.getFullYear()}`
-        );
-        this.tomorrow = minimunTime;
-        break;
-      case 30:
-        minimunTime = new Date(
-          `${
-            startTime.getMonth() + 2
-          }/${startTime.getDate()}/${startTime.getFullYear()}`
-        );
-        this.tomorrow = minimunTime;
-        break;
-      case 60:
-        minimunTime = new Date(
-          `${
-            startTime.getMonth() + 3
-          }/${startTime.getDate()}/${startTime.getFullYear()}`
-        );
-        this.tomorrow = minimunTime;
-        break;
-      case 90:
-        minimunTime = new Date(
-          `${
-            startTime.getMonth() + 4
-          }/${startTime.getDate()}/${startTime.getFullYear()}`
-        );
-        this.tomorrow = minimunTime;
-        break;
-      case 120:
-        minimunTime = new Date(
-          `${
-            startTime.getMonth() + 5
-          }/${startTime.getDate()}/${startTime.getFullYear()}`
-        );
-        this.tomorrow = minimunTime;
-        break;
-      case 180:
-        minimunTime = new Date(
-          `${
-            startTime.getMonth() + 7
-          }/${startTime.getDate()}/${startTime.getFullYear()}`
-        );
-        this.tomorrow = minimunTime;
-        break;
-      case 365:
-        minimunTime = new Date(
-          `${startTime.getMonth() + 1}/${startTime.getDate()}/${
-            startTime.getFullYear() + 1
-          }`
-        );
-        this.tomorrow = minimunTime;
-        break;
+    const pattern = c.get('each').value ? c.get('each').value : 1;
 
-      default:
-        return { invalid: true };
-        break;
-    }
+    this.tomorrow = this.periodicTransactionsManager.calculateNext(
+      pattern,
+      startTime
+    );
   }
 
   get f() {
@@ -218,8 +147,8 @@ export class PeriodicTransactionCreationModalComponent
       each: this.entryForm.value.each,
       endAt: endAt.getTime(),
       amount: this.entryForm.value.type === 'Expense' ? amount * -1 : amount,
-      id: 'undefined',
-      owner: 'undefined',
+      id: this.data.id ? this.data.id : new Date().getTime(),
+      owner: this.authenticationService.currentUserId,
       description: this.entryForm.value.description,
       category: this.entryForm.value.category,
     };

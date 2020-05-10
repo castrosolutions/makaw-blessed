@@ -41,6 +41,7 @@ import { PeriodicTransactionCreationModalComponent } from './dashboard/transacti
 import { PtransactionsStoreService } from './dashboard/transactions/core/services/fire-store/ptransactions-store.service';
 import { TransactionsStoreService } from './dashboard/transactions/core/services/fire-store/transactions-store.service';
 import { TransactionsService } from './dashboard/transactions/core/functions/transactions.service';
+import { PeriodicTransactionsManagerService } from './dashboard/transactions/core/functions/periodic-transactions-manager.service';
 //Services
 
 @NgModule({
@@ -84,6 +85,7 @@ import { TransactionsService } from './dashboard/transactions/core/functions/tra
     TransactionsState,
     { provide: AosToken, useValue: aos },
     TransactionsService,
+    PeriodicTransactionsManagerService,
     TransactionsStoreService,
     PtransactionsStoreService,
   ],
