@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Ptransaction } from '../../model/ptransaction';
+import { Transaction } from '../../model/transaction';
 
 @Injectable({
   providedIn: 'root',
@@ -10,10 +11,31 @@ export class PeriodicTransactionsManagerService {
   handlePeriodicTransaction(periodicTransaction: Ptransaction) {
     const today = new Date().getTime();
     if (periodicTransaction.startAt <= today)
-      this.generatePreviousTransactions();
+      this.generatePreviousTransactions(periodicTransaction);
   }
 
-  generatePreviousTransactions() {}
+  private generatePreviousTransactions(periodicTransaction: Ptransaction) {
+    const today = new Date().getTime();
+    let begining = periodicTransaction.startAt;
+    const arrayOfTransactions: Transaction[] = [];
+    while (begining <= today) {
+      let transaction: Transaction;
+
+      transaction = {
+        id: (today + 1).toString(),
+        date: new Date(begining),
+        amount: periodicTransaction.amount,
+        description: periodicTransaction.description,
+        category: periodicTransaction.category,
+        owner: periodicTransaction.owner,
+      };
+      arrayOfTransactions.push(transaction);
+      begining = this.calculateNext(
+        periodicTransaction.each,
+        begining
+      ).getTime();
+    }
+  }
 
   calculateNext(each, baseDate) {
     const day = 86400000;

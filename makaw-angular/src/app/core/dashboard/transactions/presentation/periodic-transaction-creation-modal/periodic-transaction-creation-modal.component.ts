@@ -9,7 +9,7 @@ import {
 } from '@angular/forms';
 import { Ptransaction } from '../../model/ptransaction';
 import { debounceTime, takeUntil } from 'rxjs/operators';
-import { Subject, Observable } from 'rxjs';
+import { Subject } from 'rxjs';
 import { merge } from 'rxjs';
 
 import { AuthenticationService } from 'src/app/auth/fire-auth/authentication.service';
@@ -89,12 +89,10 @@ export class PeriodicTransactionCreationModalComponent
   }
 
   ngOnInit() {
-    const datesControl$ = this.entryForm.get('each');
-    const datesControl2$ = this.entryForm.get('startAt');
+    const eachControl$ = this.entryForm.get('each').valueChanges;
+    const startAtControl$ = this.entryForm.get('startAt').valueChanges;
 
-    const a = datesControl$.valueChanges;
-    const b = datesControl2$.valueChanges;
-    merge(a, b)
+    merge(eachControl$, startAtControl$)
       .pipe(debounceTime(1000), takeUntil(this.destroyed$))
       .subscribe((value) => this.datesValidator());
   }
