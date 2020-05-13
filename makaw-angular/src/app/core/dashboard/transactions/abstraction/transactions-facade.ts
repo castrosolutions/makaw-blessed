@@ -52,8 +52,12 @@ export class TransactionsFacade {
       .getAllPTransactions()
       .pipe(takeUntil(this.destroyed$))
       .subscribe(
-        (ptransactions) =>
-          this.transactionsState.setPTransactions$(ptransactions),
+        (ptransactions) => {
+          ptransactions.forEach((ptransaction) =>
+            this.managePeriodicTransactions(ptransaction)
+          );
+          this.transactionsState.setPTransactions$(ptransactions);
+        },
         (error) => console.log(error)
       );
   }
@@ -102,19 +106,7 @@ export class TransactionsFacade {
         addedPTransactionWithId.id = docRef.id;
 
         // It generates standard transactions if needed.
-        if (
-          this.ptManager.needsAddStaticTransactions(addedPTransactionWithId)
-        ) {
-          let oldTransactions = this.ptManager.generateTransactions(
-            addedPTransactionWithId,
-            new Date()
-          );
-          addedPTransactionWithId.updated = new Date().getTime();
-          this.ptransactionsAPI.updatePTransaction(addedPTransactionWithId);
-          this.transactionsState.addTransactions(oldTransactions);
-          oldTransactions.forEach((transaction) => delete transaction.id);
-          this.transactionsAPI.addTransactions(oldTransactions);
-        }
+        this.managePeriodicTransactions(addedPTransactionWithId);
 
         // Update the periodicTransaction
         this.transactionsState.updatePTransactionId(
@@ -130,6 +122,22 @@ export class TransactionsFacade {
         console.log(error);
       }
     );
+  }
+
+  managePeriodicTransactions(addedPTransactionWithId) {
+    if (this.ptManager.needsAddStaticTransactions(addedPTransactionWithId)) {
+      let oldTransactions = this.ptManager.generateTransactions(
+        addedPTransactionWithId,
+        new Date()
+      );
+      addedPTransactionWithId.updated = new Date().getTime();
+      this.ptransactionsAPI.updatePTransaction(addedPTransactionWithId);
+      this.transactionsState.addTransactions(oldTransactions);
+      oldTransactions.forEach((transaction) => delete transaction.id);
+      this.transactionsAPI.addTransactions(oldTransactions);
+    } else {
+      console.log('Its already up to date', addedPTransactionWithId);
+    }
   }
 
   // pessimistic update
