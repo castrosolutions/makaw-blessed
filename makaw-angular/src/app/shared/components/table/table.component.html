@@ -1,11 +1,11 @@
-<div class="example-container mat-elevation-z8">
-  <button
-    mat-raised-button
-    class="fill-weight main-gradient-color"
-    (click)="createRow()"
-  >
-    {{ actions.add | translate }}
-  </button>
+<div class="example-container mat-elevation-z8 marto10 marbo20">
+  <div class="header-card main-gradient">
+    <span class="material-icons inline-icon">
+      table_chart
+    </span>
+    <span class="mat-body-strong"> {{ title | translate }}</span>
+  </div>
+
   <div class="table-container">
     <table mat-table [dataSource]="myDataSource" matSort>
       <!-- Dinamic Columns -->
@@ -18,12 +18,17 @@
           {{ label.displayName | translate }}
         </th>
         <td mat-cell *matCellDef="let element">
-          <div *ngIf="label.type == 'date'; else standard">
+          <!-- This solution looks horrible, however with ngSwitch there's a delay in the view.
+             Check the end of the file. If you want to test the other solution -->
+          <div *ngIf="label.type == 'date'">
             {{ element[label.name] | date: 'dd/MM/yyyy' }}
           </div>
-          <ng-template #standard>
+          <div *ngIf="label.type == 'days'">
+            {{ element[label.name] }} {{ 'days' | translate }}
+          </div>
+          <div *ngIf="label.type != 'days' && label.type != 'date'">
             {{ element[label.name] }}
-          </ng-template>
+          </div>
         </td>
       </ng-container>
 
@@ -36,16 +41,16 @@
         <td mat-cell *matCellDef="let element">
           <div style="flex-direction: row;">
             <button
-              mat-raised-button
-              class="main-color-left"
+              mat-button
+              class="blue-soft-gradient btn-cmp action-button"
               style="margin-right: 5px;"
               (click)="updateRow(element)"
             >
               {{ actions.edit | translate }}
             </button>
             <button
-              mat-raised-button
-              color="warn"
+              mat-button
+              class="error-gradient btn-cmp action-button"
               (click)="deleteRowData(element)"
             >
               {{ actions.delete | translate }}
@@ -57,8 +62,36 @@
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
       <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
     </table>
+    <a
+      mat-button
+      class="main-gradient-color btn-cmp floating-button"
+      (click)="createRow()"
+    >
+      {{ actions.add | translate }}
+    </a>
   </div>
 
   <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons>
   </mat-paginator>
 </div>
+
+<!-- <ng-container
+*ngFor="let label of receivedColumns"
+matColumnDef="{{ label.name }}"
+[ngSwitch]="label.type"
+>
+<th mat-header-cell *matHeaderCellDef mat-sort-header>
+  {{ label.displayName | translate }}
+</th>
+<td mat-cell *matCellDef="let element">
+  <div *ngSwitchCase="'date'">
+    {{ element[label.name] | date: 'dd/MM/yyyy' }}
+  </div>
+  <div *ngSwitchCase="'days'">
+    {{ element[label.name] }} {{ 'days' | translate }}
+  </div>
+  <div *ngSwitchDefault>
+    {{ element[label.name] }}
+  </div>
+</td>
+</ng-container> -->

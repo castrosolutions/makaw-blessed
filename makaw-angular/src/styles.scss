@@ -13,6 +13,7 @@ $insta-color: linear-gradient(to right bottom, #c300ff, #ff6600);
 $purple-color: linear-gradient(to right bottom, #3e21c1, #8e42cd);
 $orange-color: linear-gradient(to right bottom, #ff3f05, #ffa600);
 $blue-color: linear-gradient(to right bottom, #6b37be, #29b7e2);
+$blue-soft-color: linear-gradient(to right bottom, #00bfff, #4a7ebb);
 $green-color: linear-gradient(to right bottom, #59cd42, #12c974);
 $error-color: linear-gradient(to right bottom, #f5372a, #ff4081);
 $button-color-1: linear-gradient(to right, #5985ff, #584cd1);
@@ -98,6 +99,12 @@ html {
 .blue-gradient {
   background-image: $blue-color;
 }
+
+.blue-soft-gradient:hover,
+.blue-soft-gradient {
+  background-image: $blue-soft-color;
+}
+
 .button-gradient-1:hover,
 .button-gradient-1 {
   background-image: $button-color-1;
@@ -116,6 +123,11 @@ html {
 .main-color-right {
   background-color: $color-right;
   color: white;
+}
+
+.error-gradient:hover,
+.error-gradient {
+  background-image: $error-color;
 }
 
 .mat-button-togle {
@@ -174,4 +186,39 @@ html {
 .abstract-btn:active,
 .abstract-btn:focus {
   transform: translateY(-1px);
+}
+
+.header-card {
+  color: white;
+  border-style: solid;
+  border-width: 0px 0px 0.2px 0px;
+  padding: 0.5em;
+}
+
+.btn-cmp {
+  text-decoration: none;
+  padding: 15px 40px;
+  display: inline-block;
+  border-radius: 100px;
+  transition: all 0.2s;
+}
+
+.btn-cmp:link,
+.btn-cmp:visited {
+  text-decoration: none;
+  padding: 15px 40px;
+  display: inline-block;
+  border-radius: 100px;
+  transition: all 0.2s;
+}
+
+.btn-cmp:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* x,y,blur */
+}
+
+.btn-cmp:active {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2); /* x,y,blur */
+  outline: none;
 }

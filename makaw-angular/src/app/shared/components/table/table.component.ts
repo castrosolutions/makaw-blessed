@@ -17,12 +17,13 @@ import { Observable } from 'rxjs';
 import { DialogBoxComponent } from '../dialog-box/dialog-box.component';
 
 @Component({
-  selector: 'app-table',
+  selector: 'makaw-table',
   templateUrl: './table.component.html',
   styleUrls: ['./table.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TableComponent implements OnInit {
+  @Input() title: string;
   @Input() receivedColumns: any[];
   @Input() receivedRows: Observable<any[]>;
   @Input() actions;

@@ -28,27 +28,70 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   public tableHeaders = [
     {
       name: 'date',
-      displayName: 'Date',
+      displayName: 'transactions.Date',
       type: 'date',
     },
     {
+      name: 'category',
+      displayName: 'transactions.Category',
+      type: 'string',
+    },
+    {
       name: 'description',
-      displayName: 'Description',
+      displayName: 'transactions.Description',
       type: 'string',
     },
     {
       name: 'amount',
-      displayName: 'Amount',
+      displayName: 'transactions.Amount',
       type: 'number',
     },
   ];
 
-  public actions = {
+  public tableHeadersPtransactions = [
+    {
+      name: 'startAt',
+      displayName: 'transactions.startAt',
+      type: 'date',
+    },
+    {
+      name: 'each',
+      displayName: 'transactions.each',
+      type: 'days',
+    },
+    {
+      name: 'endAt',
+      displayName: 'transactions.endAt',
+      type: 'date',
+    },
+    {
+      name: 'description',
+      displayName: 'transactions.Description',
+      type: 'string',
+    },
+    {
+      name: 'amount',
+      displayName: 'transactions.Amount',
+      type: 'number',
+    },
+  ];
+
+  public actionsPast = {
     title: 'transactions.action',
-    add: 'transactions.add',
+    add: 'transactions.addPunctual',
     edit: 'transactions.edit',
     delete: 'transactions.delete',
   };
+
+  public actionsPeriodic = {
+    title: 'transactions.action',
+    add: 'transactions.addPeriodic',
+    edit: 'transactions.edit',
+    delete: 'transactions.delete',
+  };
+
+  public titleTableTransaction = 'transactions.past';
+  public titleTablePeriodicTransaction = 'transactions.periodic';
 
   constructor(
     private transactionsFacade: TransactionsFacade,

@@ -43,6 +43,8 @@
   },
 
   "transactions": {
+    "past": "Past transactions",
+    "periodic": "Periodic transactions",
     "Date": "Date",
     "startAt": "Start date",
     "endAt": "End date",
@@ -118,6 +120,7 @@
   "Date": "Date",
   "Description": "Description",
   "Amount": "Amount",
+  "days": "Days",
 
   "Dashboard": "Dashboard",
   "Feed": "Feed",

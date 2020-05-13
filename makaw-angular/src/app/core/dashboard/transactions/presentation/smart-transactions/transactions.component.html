@@ -19,17 +19,27 @@
 <div *ngIf="ready" class="bootstrap-wrapper">
   <div class="row">
     <div class="col-md-12">
-      <app-charts [transaction$]="transaction$"> </app-charts>
-
+      <makaw-charts [transaction$]="transaction$"> </makaw-charts>
       <div data-aos="zoom-in">
-        <app-table
+        <makaw-table
+          [title]="titleTableTransaction"
           [receivedColumns]="tableHeaders"
           [receivedRows]="transaction$"
-          [actions]="actions"
+          [actions]="actionsPast"
           (deletedRow)="deleteTransaction($event)"
           (updatedRow)="updateTransaction($event)"
           (newRow)="createTransaction($event)"
-        ></app-table>
+        ></makaw-table>
+      </div>
+
+      <div data-aos="zoom-in">
+        <makaw-table
+          [title]="titleTablePeriodicTransaction"
+          [receivedColumns]="tableHeadersPtransactions"
+          [receivedRows]="ptransaction$"
+          [actions]="actionsPeriodic"
+          (newRow)="createPeriodicTransaction($event)"
+        ></makaw-table>
       </div>
     </div>
   </div>

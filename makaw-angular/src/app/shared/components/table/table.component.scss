@@ -1,6 +1,7 @@
 :host {
   display: block;
   width: 100%;
+  position: relative;
 }
 
 th.mat-sort-header-sorted {
@@ -14,12 +15,26 @@ th.mat-sort-header-sorted {
   overflow: auto;
 }
 
+.action-button {
+  border-radius: 30px;
+  color: white;
+}
+
+.floating-button {
+  position: absolute;
+  bottom: 0.5em;
+  left: 1em;
+  cursor: pointer;
+  border-radius: 30px;
+}
+
 .mat-table {
   overflow: scroll;
   width: 100%;
   min-width: 1123px;
 }
-// .mat-header-cell,
-// .mat-cell {
-//    min-width: 150px;
-// }
+
+.inline-icon {
+  vertical-align: middle;
+  font-size: 1em;
+}

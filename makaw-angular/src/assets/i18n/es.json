@@ -43,6 +43,8 @@
   },
 
   "transactions": {
+    "past": "Transacciones pasadas",
+    "periodic": "Transacciones periódicas",
     "Date": "Fecha",
     "Description": "Descripción",
     "startAt": "Fecha de inicio",
@@ -118,7 +120,7 @@
   "Date": "Fecha",
   "Description": "Descripción",
   "Amount": "Cantidad",
-  "Category": "Categoría",
+  "days": "Días",
   "Dashboard": "Tablero",
   "Feed": "Feed",
   "Chat": "Chat",
