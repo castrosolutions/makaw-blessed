@@ -13,7 +13,7 @@ import { Subject } from 'rxjs';
 import { merge } from 'rxjs';
 
 import { AuthenticationService } from 'src/app/auth/fire-auth/authentication.service';
-import { PeriodicTransactionsManagerService } from '../../core/functions/periodic-transactions-manager.service';
+import { PeriodicTransactionsManager } from '../../core/functions/periodic-transactions-manager.service';
 
 @Component({
   selector: 'makaw-periodic-transaction-creation',
@@ -50,7 +50,7 @@ export class PeriodicTransactionCreationModalComponent
     @Optional() @Inject(MAT_DIALOG_DATA) public data: any,
     private formBuilder: FormBuilder,
     private authenticationService: AuthenticationService,
-    private periodicTransactionsManager: PeriodicTransactionsManagerService
+    private periodicTransactionsManager: PeriodicTransactionsManager
   ) {
     this.today = new Date();
     this.tomorrow = new Date(new Date().getTime() + 86400000);
@@ -149,6 +149,7 @@ export class PeriodicTransactionCreationModalComponent
       owner: this.authenticationService.currentUserId,
       description: this.entryForm.value.description,
       category: this.entryForm.value.category,
+      updated: this.data.updated ? this.data.updated : 0,
     };
     this.action = this.data.action;
   }

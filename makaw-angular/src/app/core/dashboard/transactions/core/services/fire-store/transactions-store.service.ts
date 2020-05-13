@@ -27,6 +27,19 @@ export class TransactionsStoreService {
     return this.angularFireStore.collection(`transactions`).add(transaction);
   }
 
+  addTransactions(transactions: Transaction[]) {
+    const batch = this.angularFireStore.firestore.batch();
+
+    transactions.forEach((transaction) => {
+      const id = this.angularFireStore.createId();
+      const docRef: any = this.angularFireStore
+        .collection(`transactions`)
+        .doc(id);
+      batch.set(docRef.ref, transaction);
+    });
+    return batch.commit();
+  }
+
   getTransaction(id) {
     return this.angularFireStore
       .collection(`transactions`)

@@ -6,6 +6,7 @@ import { TransactionsStoreService } from '../core/services/fire-store/transactio
 import { takeUntil } from 'rxjs/operators';
 import { PtransactionsStoreService } from '../core/services/fire-store/ptransactions-store.service';
 import { Ptransaction } from '../model/ptransaction';
+import { PeriodicTransactionsManager } from '../core/functions/periodic-transactions-manager.service';
 
 @Injectable()
 export class TransactionsFacade {
@@ -15,7 +16,8 @@ export class TransactionsFacade {
     // private transactionsAPI: TransactionsDatabaseService, It returns promises
     private ptransactionsAPI: PtransactionsStoreService,
     private transactionsAPI: TransactionsStoreService,
-    private transactionsState: TransactionsState
+    private transactionsState: TransactionsState,
+    private ptManager: PeriodicTransactionsManager
   ) {}
 
   isUpdating$(): Observable<boolean> {
@@ -90,7 +92,6 @@ export class TransactionsFacade {
 
   addPTransaction(ptransaction: Ptransaction) {
     this.transactionsState.addPTransaction(ptransaction);
-
     const ptransactionWithoutId = JSON.parse(JSON.stringify(ptransaction));
     delete ptransactionWithoutId.id;
     this.ptransactionsAPI.addPTransaction(ptransactionWithoutId).then(
@@ -99,6 +100,23 @@ export class TransactionsFacade {
           JSON.stringify(ptransaction)
         );
         addedPTransactionWithId.id = docRef.id;
+
+        // It generates standard transactions if needed.
+        if (
+          this.ptManager.needsAddStaticTransactions(addedPTransactionWithId)
+        ) {
+          let oldTransactions = this.ptManager.generateTransactions(
+            addedPTransactionWithId,
+            new Date()
+          );
+          addedPTransactionWithId.updated = new Date().getTime();
+          this.ptransactionsAPI.updatePTransaction(addedPTransactionWithId);
+          this.transactionsState.addTransactions(oldTransactions);
+          oldTransactions.forEach((transaction) => delete transaction.id);
+          this.transactionsAPI.addTransactions(oldTransactions);
+        }
+
+        // Update the periodicTransaction
         this.transactionsState.updatePTransactionId(
           ptransaction,
           addedPTransactionWithId

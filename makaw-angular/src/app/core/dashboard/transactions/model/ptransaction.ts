@@ -7,4 +7,5 @@ export interface Ptransaction {
   description: string;
   category: string;
   owner: string;
+  updated: number;
 }

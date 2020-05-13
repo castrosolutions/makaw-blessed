@@ -5,39 +5,52 @@ import { Transaction } from '../../model/transaction';
 @Injectable({
   providedIn: 'root',
 })
-export class PeriodicTransactionsManagerService {
+export class PeriodicTransactionsManager {
   constructor() {}
 
-  handlePeriodicTransaction(periodicTransaction: Ptransaction) {
+  needsAddStaticTransactions(periodicTransaction: Ptransaction): boolean {
     const today = new Date().getTime();
-    if (periodicTransaction.startAt <= today)
-      this.generatePreviousTransactions(periodicTransaction);
+    return (
+      periodicTransaction.startAt <= today ||
+      periodicTransaction.updated <= today
+    );
   }
 
-  private generatePreviousTransactions(periodicTransaction: Ptransaction) {
-    const today = new Date().getTime();
-    let begining = periodicTransaction.startAt;
+  generateTransactions(
+    periodicTransaction: Ptransaction,
+    until
+  ): Transaction[] {
+    const limit = new Date(until).getTime();
+    let begining =
+      periodicTransaction.updated === 0
+        ? periodicTransaction.startAt
+        : periodicTransaction.updated;
     const arrayOfTransactions: Transaction[] = [];
-    while (begining <= today) {
+    let iteration = 1;
+    while (begining <= limit) {
       let transaction: Transaction;
 
       transaction = {
-        id: (today + 1).toString(),
-        date: new Date(begining),
+        id: (limit + iteration).toString(),
+        date: new Date(begining).getTime(),
         amount: periodicTransaction.amount,
         description: periodicTransaction.description,
         category: periodicTransaction.category,
         owner: periodicTransaction.owner,
+        periodicTransaction: periodicTransaction.id,
       };
       arrayOfTransactions.push(transaction);
       begining = this.calculateNext(
         periodicTransaction.each,
         begining
       ).getTime();
+      iteration++;
     }
+    return arrayOfTransactions;
   }
 
   calculateNext(each, baseDate) {
+    baseDate = new Date(baseDate);
     const day = 86400000;
     let minimunTime;
     switch (each) {
@@ -56,8 +69,12 @@ export class PeriodicTransactionsManagerService {
       case 30:
         return new Date(
           `${
-            baseDate.getMonth() + 2
-          }/${baseDate.getDate()}/${baseDate.getFullYear()}`
+            baseDate.getMonth() + 2 < 13 ? baseDate.getMonth() + 2 : 1
+          }/${baseDate.getDate()}/${
+            baseDate.getMonth() + 2 < 13
+              ? baseDate.getFullYear()
+              : baseDate.getFullYear() + 1
+          }`
         );
       case 60:
         return new Date(

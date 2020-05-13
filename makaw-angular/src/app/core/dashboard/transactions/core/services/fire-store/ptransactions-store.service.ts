@@ -43,8 +43,9 @@ export class PtransactionsStoreService {
   }
 
   updatePTransaction(ptransaction: Ptransaction) {
+    console.log(ptransaction);
     return this.angularFireStore
-      .collection(`transactions`)
+      .collection(`ptransactions`)
       .doc(ptransaction.id)
       .set(ptransaction);
   }

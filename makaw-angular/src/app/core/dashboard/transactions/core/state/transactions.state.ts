@@ -44,6 +44,11 @@ export class TransactionsState {
     this.ptransaction$.next([...currentValue, ptransaction]);
   }
 
+  addTransactions(transactions: Transaction[]) {
+    const currentValue = this.transaction$.getValue();
+    this.transaction$.next([...currentValue, ...transactions]);
+  }
+
   updateTransaction(updatedTransaction: Transaction) {
     const transactions = this.transaction$.getValue();
     const indexOfUpdated = transactions.findIndex(
