@@ -56,13 +56,41 @@ export class TransactionsStoreService {
   }
 
   updateTransaction(transaction: Transaction) {
+    const id = transaction.id;
+    delete transaction.id;
     return this.angularFireStore
       .collection(`transactions`)
-      .doc(transaction.id)
+      .doc(id)
       .set(transaction);
+  }
+
+  updateTransactions(transactions: Transaction[]) {
+    const batch = this.angularFireStore.firestore.batch();
+    transactions.forEach((transaction) => {
+      const id = transaction.id;
+      delete transaction.id;
+      const docRef: any = this.angularFireStore
+        .collection(`transactions`)
+        .doc(id);
+      batch.set(docRef.ref, transaction);
+    });
+    return batch.commit();
   }
 
   deleteTransaction(transaction) {
     return this.angularFireStore.doc(`transactions/${transaction.id}`).delete();
+  }
+
+  deleteTransactions(transactions: Transaction[]) {
+    const batch = this.angularFireStore.firestore.batch();
+    transactions.forEach((transaction) => {
+      const id = transaction.id;
+      delete transaction.id;
+      const docRef: any = this.angularFireStore
+        .collection(`transactions`)
+        .doc(id);
+      batch.delete(docRef.ref);
+    });
+    return batch.commit();
   }
 }

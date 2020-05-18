@@ -52,7 +52,7 @@ export class PtransactionsStoreService {
 
   deletePTransaction(ptransaction: Ptransaction) {
     return this.angularFireStore
-      .doc(`transactions/${ptransaction.id}`)
+      .doc(`ptransactions/${ptransaction.id}`)
       .delete();
   }
 }

@@ -8,4 +8,5 @@ export interface Ptransaction {
   category: string;
   owner: string;
   updated: number;
+  editFromTheBegining?: boolean;
 }

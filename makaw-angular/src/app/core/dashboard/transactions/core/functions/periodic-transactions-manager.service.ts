@@ -13,6 +13,7 @@ export class PeriodicTransactionsManager {
     const time0 = new Date(
       `${today.getMonth() + 1}/${today.getDate()}/${today.getFullYear()}`
     ).getTime();
+    debugger;
     return periodicTransaction.updated <= time0;
   }
 
@@ -109,5 +110,33 @@ export class PeriodicTransactionsManager {
       default:
         return new Date();
     }
+  }
+
+  editPtransaction(
+    periodicTransaction: Ptransaction,
+    transactions: Transaction[]
+  ) {
+    const filteredTransactions = this.getTransactions(
+      periodicTransaction,
+      transactions
+    );
+    filteredTransactions.forEach((transaction) => {
+      transaction.amount = periodicTransaction.amount;
+      transaction.category = periodicTransaction.category;
+      transaction.description = periodicTransaction.description;
+    });
+    debugger;
+    return filteredTransactions;
+  }
+
+  getTransactions(
+    periodicTransaction: Ptransaction,
+    transactions: Transaction[]
+  ) {
+    const filteredTransactions = transactions.filter(
+      (transaction) =>
+        transaction.periodicTransaction === periodicTransaction.id
+    );
+    return filteredTransactions;
   }
 }

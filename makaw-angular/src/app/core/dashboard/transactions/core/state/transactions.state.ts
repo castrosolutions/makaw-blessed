@@ -58,6 +58,17 @@ export class TransactionsState {
     this.transaction$.next([...transactions]);
   }
 
+  updateTransactions(updatedTransactions: Transaction[]) {
+    const transactions = this.transaction$.getValue();
+    updatedTransactions.forEach((updatedTransaction) => {
+      const indexOfUpdated = transactions.findIndex(
+        (transaction) => transaction.id === updatedTransaction.id
+      );
+      transactions[indexOfUpdated] = updatedTransaction;
+    });
+    this.transaction$.next([...transactions]);
+  }
+
   updatePTransaction(updatedPTransaction: Ptransaction) {
     const ptransactions = this.ptransaction$.getValue();
     const indexOfUpdated = ptransactions.findIndex(
@@ -99,6 +110,17 @@ export class TransactionsState {
         (transaction) => transaction.id !== transactionRemove.id
       )
     );
+  }
+
+  removeTransactions(transactionsToRemove: Transaction[]) {
+    let currentValue = this.transaction$.getValue();
+    transactionsToRemove.forEach((transactionToRemove) => {
+      currentValue = currentValue.filter(
+        (transaction) => transaction.id !== transactionToRemove.id
+      );
+    });
+    debugger;
+    this.transaction$.next(currentValue);
   }
 
   removePTransaction(pTransactionRemove: Ptransaction) {

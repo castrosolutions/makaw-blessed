@@ -12,8 +12,6 @@ import { PeriodicTransactionsManager } from '../core/functions/periodic-transact
 export class TransactionsFacade {
   private destroyed$ = new Subject();
   constructor(
-    // private transactionsAPI: TransactionsJsonServerService,
-    // private transactionsAPI: TransactionsDatabaseService, It returns promises
     private ptransactionsAPI: PtransactionsStoreService,
     private transactionsAPI: TransactionsStoreService,
     private transactionsState: TransactionsState,
@@ -53,6 +51,7 @@ export class TransactionsFacade {
       .pipe(takeUntil(this.destroyed$))
       .subscribe(
         (ptransactions) => {
+          debugger;
           ptransactions.forEach((ptransaction) =>
             this.managePeriodicTransactions(ptransaction)
           );
@@ -96,6 +95,7 @@ export class TransactionsFacade {
 
   addPTransaction(ptransaction: Ptransaction) {
     this.transactionsState.addPTransaction(ptransaction);
+    debugger;
     const ptransactionWithoutId = JSON.parse(JSON.stringify(ptransaction));
     delete ptransactionWithoutId.id;
     this.ptransactionsAPI.addPTransaction(ptransactionWithoutId).then(
@@ -105,8 +105,8 @@ export class TransactionsFacade {
         );
         addedPTransactionWithId.id = docRef.id;
 
-        // It generates standard transactions if needed.
-        this.managePeriodicTransactions(addedPTransactionWithId);
+        // // It generates standard transactions if needed.
+        // this.managePeriodicTransactions(addedPTransactionWithId);
 
         // Update the periodicTransaction
         this.transactionsState.updatePTransactionId(
@@ -126,7 +126,8 @@ export class TransactionsFacade {
 
   managePeriodicTransactions(addedPTransactionWithId) {
     if (this.ptManager.needsAddStaticTransactions(addedPTransactionWithId)) {
-      let oldTransactions = this.ptManager.generateTransactions(
+      debugger;
+      const oldTransactions = this.ptManager.generateTransactions(
         addedPTransactionWithId,
         new Date()
       );
@@ -135,15 +136,13 @@ export class TransactionsFacade {
       this.transactionsState.addTransactions(oldTransactions);
       oldTransactions.forEach((transaction) => delete transaction.id);
       this.transactionsAPI.addTransactions(oldTransactions);
-    } else {
-      console.log('Its already up to date', addedPTransactionWithId);
-    }
+    } else console.log('Its already up to date', addedPTransactionWithId);
   }
 
   // pessimistic update
   // 1. call API
   // 2. update UI state
-  updateTransactions(transaction: Transaction) {
+  updateTransaction(transaction: Transaction) {
     console.log('updating transaction', transaction);
 
     this.transactionsState.setUpdating(true);
@@ -152,27 +151,58 @@ export class TransactionsFacade {
       .then(() => this.transactionsState.updateTransaction(transaction))
       .catch((error) => console.log(console.log(error)))
       .finally(() => this.transactionsState.setUpdating(false));
-    // .subscribe(
-    //   () => this.transactionsState.updateTransaction(transaction),
-    //   error => console.log(error),
-    //   () => this.transactionsState.setUpdating(false)
-    // );
   }
 
-  updatePTransactions(ptransaction: Ptransaction) {
+  updateTransactions(transactions: Transaction[]) {
+    console.log('updating transactions', transactions);
+
+    this.transactionsState.setUpdating(true);
+    return this.transactionsAPI
+      .updateTransactions(transactions)
+      .then(() => this.transactionsState.updateTransactions(transactions))
+      .catch((error) => console.log(console.log(error)))
+      .finally(() => this.transactionsState.setUpdating(false));
+  }
+
+  editPTransaction(ptransaction: Ptransaction, transactions: Transaction[]) {
+    const updatedTransactions = this.ptManager.editPtransaction(
+      ptransaction,
+      transactions
+    );
+    this.updateTransactions(updatedTransactions).then(() =>
+      this.updatePTransaction(ptransaction)
+    );
+    // else if (!ptransactionAfter.editFromTheBegining) {
+    //   debugger;
+    //   // Edit only from today onwards
+    //   ptransactionBefore.endAt = new Date().getTime();
+    //   delete ptransactionAfter.editFromTheBegining;
+    //   this.updatePTransaction(ptransactionBefore);
+    //   this.addPTransaction(ptransactionAfter);
+    // }
+  }
+
+  updatePTransaction(ptransaction: Ptransaction) {
     this.transactionsState.setUpdating(true);
     this.ptransactionsAPI
       .updatePTransaction(ptransaction)
       .then(() => this.transactionsState.updatePTransaction(ptransaction))
       .catch((error) => console.log(console.log(error)))
       .finally(() => this.transactionsState.setUpdating(false));
-    // .subscribe(
-    //   () => this.transactionsState.updateTransaction(transaction),
-    //   error => console.log(error),
-    //   () => this.transactionsState.setUpdating(false)
-    // );
   }
 
+  clearPeriodicTransaction(
+    ptransaction: Ptransaction,
+    transactions: Transaction[]
+  ) {
+    const transactionsToDelete = this.ptManager.getTransactions(
+      ptransaction,
+      transactions
+    );
+    this.deleteTransactions(transactionsToDelete).then(() =>
+      this.deletePTransaction(ptransaction)
+    );
+  }
   // Optimistic update
   // 1. update UI state
   // 2. call API
@@ -191,16 +221,31 @@ export class TransactionsFacade {
       });
   }
 
-  deletePTransaction(transaction: Transaction) {
-    this.transactionsState.removeTransaction(transaction);
-    this.transactionsAPI
-      .deleteTransaction(transaction)
+  deleteTransactions(transactions: Transaction[]) {
+    this.transactionsState.removeTransactions(transactions);
+    return this.transactionsAPI
+      .deleteTransactions(transactions)
       .then((data) => {
         console.log(data);
       })
       .catch((error: any) => {
         // error callback - we need to rollback the state change
-        this.transactionsState.addTransaction(transaction);
+        this.transactionsState.addTransactions(transactions);
+        console.log(error);
+      });
+  }
+
+  deletePTransaction(ptransaction: Ptransaction) {
+    this.transactionsState.removePTransaction(ptransaction);
+
+    this.ptransactionsAPI
+      .deletePTransaction(ptransaction)
+      .then((data) => {
+        console.log(data);
+      })
+      .catch((error: any) => {
+        // error callback - we need to rollback the state change
+        this.transactionsState.addPTransaction(ptransaction);
         console.log(error);
       });
   }

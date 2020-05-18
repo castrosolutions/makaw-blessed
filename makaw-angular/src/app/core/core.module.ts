@@ -37,11 +37,12 @@ import { ChatComponent } from './chat/components/chat/chat.component';
 import { SideListComponent } from './chat/components/side-list/side-list.component';
 import { ChatDetailComponent } from './chat/components/chat-detail/chat-detail.component';
 import { StartConversationComponent } from './chat/components/start-conversation/start-conversation.component';
-import { PeriodicTransactionCreationModalComponent } from './dashboard/transactions/presentation/periodic-transaction-creation-modal/periodic-transaction-creation-modal.component';
+import { PeriodicTransactionCreationModalComponent } from './dashboard/transactions/presentation/pt-creation-modal/periodic-transaction-creation-modal.component';
 import { PtransactionsStoreService } from './dashboard/transactions/core/services/fire-store/ptransactions-store.service';
 import { TransactionsStoreService } from './dashboard/transactions/core/services/fire-store/transactions-store.service';
 import { TransactionsService } from './dashboard/transactions/core/functions/transactions.service';
 import { PeriodicTransactionsManager } from './dashboard/transactions/core/functions/periodic-transactions-manager.service';
+import { PtDeleteModalComponent } from './dashboard/transactions/presentation/pt-delete-modal/pt-delete-modal.component';
 //Services
 
 @NgModule({
@@ -65,6 +66,7 @@ import { PeriodicTransactionsManager } from './dashboard/transactions/core/funct
     ChatDetailComponent,
     StartConversationComponent,
     PeriodicTransactionCreationModalComponent,
+    PtDeleteModalComponent,
   ],
   imports: [
     CommonModule,
@@ -93,6 +95,7 @@ import { PeriodicTransactionsManager } from './dashboard/transactions/core/funct
     TransactionCreationModalComponent,
     TransactionDeleteModalComponent,
     PeriodicTransactionCreationModalComponent,
+    PtDeleteModalComponent,
   ],
 })
 export class CoreModule {}

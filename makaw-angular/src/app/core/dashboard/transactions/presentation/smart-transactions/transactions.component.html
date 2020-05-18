@@ -39,6 +39,8 @@
           [receivedRows]="ptransaction$"
           [actions]="actionsPeriodic"
           (newRow)="createPeriodicTransaction($event)"
+          (updatedRow)="updatePTransaction($event)"
+          (deletedRow)="deletePTransaction($event)"
         ></makaw-table>
       </div>
     </div>

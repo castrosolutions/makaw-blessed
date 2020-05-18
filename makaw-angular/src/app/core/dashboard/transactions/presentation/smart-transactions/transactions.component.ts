@@ -1,14 +1,20 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { TransactionsFacade } from '../../abstraction/transactions-facade';
-import { Observable, Subject } from 'rxjs';
+import { Observable, Subject, from } from 'rxjs';
 import { Transaction } from '../../model/transaction';
 import { MatDialog } from '@angular/material';
 import { TransactionCreationModalComponent } from '../transaction-creation-modal/transaction-creation-modal.component';
 import { TransactionDeleteModalComponent } from '../transaction-delete-modal/transaction-delete-modal.component';
 
-import { PeriodicTransactionCreationModalComponent } from '../periodic-transaction-creation-modal/periodic-transaction-creation-modal.component';
+import { PeriodicTransactionCreationModalComponent } from '../pt-creation-modal/periodic-transaction-creation-modal.component';
 import { takeUntil } from 'rxjs/operators';
 import { Ptransaction } from '../../model/ptransaction';
+import {
+  TABLEHEADERSPUNCTUALTRANSACTIONS,
+  TABLEHEADERSPTRANSACTIONSHEADERS,
+  ACTIONSPUNCTUAL,
+  ACTIONSPERIODIC,
+} from './constants';
 
 @Component({
   selector: 'makaw-transactions',
@@ -25,70 +31,10 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   public ptransactions: Ptransaction[] = [];
   private destroyed$ = new Subject();
 
-  public tableHeaders = [
-    {
-      name: 'date',
-      displayName: 'transactions.Date',
-      type: 'date',
-    },
-    {
-      name: 'category',
-      displayName: 'transactions.Category',
-      type: 'string',
-    },
-    {
-      name: 'description',
-      displayName: 'transactions.Description',
-      type: 'string',
-    },
-    {
-      name: 'amount',
-      displayName: 'transactions.Amount',
-      type: 'number',
-    },
-  ];
-
-  public tableHeadersPtransactions = [
-    {
-      name: 'startAt',
-      displayName: 'transactions.startAt',
-      type: 'date',
-    },
-    {
-      name: 'each',
-      displayName: 'transactions.each',
-      type: 'days',
-    },
-    {
-      name: 'endAt',
-      displayName: 'transactions.endAt',
-      type: 'date',
-    },
-    {
-      name: 'description',
-      displayName: 'transactions.Description',
-      type: 'string',
-    },
-    {
-      name: 'amount',
-      displayName: 'transactions.Amount',
-      type: 'number',
-    },
-  ];
-
-  public actionsPast = {
-    title: 'transactions.action',
-    add: 'transactions.addPunctual',
-    edit: 'transactions.edit',
-    delete: 'transactions.delete',
-  };
-
-  public actionsPeriodic = {
-    title: 'transactions.action',
-    add: 'transactions.addPeriodic',
-    edit: 'transactions.edit',
-    delete: 'transactions.delete',
-  };
+  public tableHeaders = TABLEHEADERSPUNCTUALTRANSACTIONS;
+  public tableHeadersPtransactions = TABLEHEADERSPTRANSACTIONSHEADERS;
+  public actionsPast = ACTIONSPUNCTUAL;
+  public actionsPeriodic = ACTIONSPERIODIC;
 
   public titleTableTransaction = 'transactions.past';
   public titleTablePeriodicTransaction = 'transactions.periodic';
@@ -111,8 +57,6 @@ export class TransactionsComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroyed$))
       .subscribe((transactions) => {
         this.transactions = transactions;
-        debugger;
-        console.log(transactions);
         this.ready = true;
         this.loading = false;
       });
@@ -120,7 +64,6 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     this.ptransaction$
       .pipe(takeUntil(this.destroyed$))
       .subscribe((ptransactions) => {
-        debugger;
         this.ptransactions = ptransactions;
       });
   }
@@ -133,7 +76,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
 
   deleteTransaction(transaction: Transaction) {
     const data = JSON.parse(JSON.stringify(transaction));
-    data.msg = 'Are you sure you want to delete this?';
+    data.msg = 'transaction.deletePunctual';
     data.action = 'Delete';
     const dialogRef = this.dialog.open(TransactionDeleteModalComponent, {
       width: '500px',
@@ -162,7 +105,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
       if (result.event === 'Edit') {
         console.log(result.data);
 
-        this.transactionsFacade.updateTransactions(result.data);
+        this.transactionsFacade.updateTransaction(result.data);
       }
     });
   }
@@ -199,6 +142,49 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     dialogRef.afterClosed().subscribe((result) => {
       if (result.event === 'Create')
         this.transactionsFacade.addPTransaction(result.data);
+    });
+  }
+
+  updatePTransaction(ptransaction: Ptransaction) {
+    const data = JSON.parse(JSON.stringify(ptransaction));
+
+    data.msg = 'transactions.editPtransaction';
+    data.action = 'Edit';
+    data.loaded = true;
+
+    const dialogRef = this.dialog.open(
+      PeriodicTransactionCreationModalComponent,
+      {
+        width: '500px',
+        data: data,
+      }
+    );
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result.event === 'Edit')
+        this.transactionsFacade.editPTransaction(
+          result.data,
+          this.transactions
+        );
+    });
+  }
+
+  deletePTransaction(ptransaction: Transaction) {
+    const data = JSON.parse(JSON.stringify(ptransaction));
+    data.msg = 'transactions.deletePeriodic';
+    data.action = 'Delete';
+    const dialogRef = this.dialog.open(TransactionDeleteModalComponent, {
+      width: '500px',
+      data: data,
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result.event === 'Delete') {
+        console.log(`${result.data}`);
+        this.transactionsFacade.clearPeriodicTransaction(
+          result.data,
+          this.transactions
+        );
+      }
     });
   }
 }

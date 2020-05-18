@@ -56,45 +56,20 @@ export class PeriodicTransactionCreationModalComponent
     this.tomorrow = new Date(new Date().getTime() + 86400000);
     dialogRef.disableClose = true;
     this.headerMessage = this.data.msg;
-    this.entryForm = formBuilder.group({
-      type: new FormControl(
-        data.amount ? (data.amount < 0 ? 'Expense' : 'Income') : '',
-        Validators.compose([Validators.required, Validators.maxLength(32)])
-      ),
-      description: new FormControl(
-        data.description ? data.description : '',
-        Validators.compose([Validators.required, Validators.maxLength(32)])
-      ),
-      category: new FormControl(
-        data.category ? data.category : '',
-        Validators.compose([Validators.required, Validators.maxLength(32)])
-      ),
-      amount: new FormControl(
-        data.amount ? data.amount : '',
-        Validators.compose([Validators.required, Validators.maxLength(32)])
-      ),
-      startAt: new FormControl(
-        data.startAt ? data.startAt : '',
-        Validators.compose([Validators.required, Validators.maxLength(32)])
-      ),
-      each: new FormControl(
-        data.each ? data.each : '',
-        Validators.compose([Validators.required, Validators.maxLength(32)])
-      ),
-      endAt: new FormControl(
-        data.endAt ? data.endAt : '',
-        Validators.compose([Validators.required, Validators.maxLength(32)])
-      ),
-    });
+    this.action = data.action;
+    if (this.action === 'Create') this.buildCreateForm();
+    else if (this.action === 'Edit') this.buildEditForm();
   }
 
   ngOnInit() {
-    const eachControl$ = this.entryForm.get('each').valueChanges;
-    const startAtControl$ = this.entryForm.get('startAt').valueChanges;
+    if (this.action === 'Create') {
+      const eachControl$ = this.entryForm.get('each').valueChanges;
+      const startAtControl$ = this.entryForm.get('startAt').valueChanges;
 
-    merge(eachControl$, startAtControl$)
-      .pipe(debounceTime(1000), takeUntil(this.destroyed$))
-      .subscribe((value) => this.datesValidator());
+      merge(eachControl$, startAtControl$)
+        .pipe(debounceTime(1000), takeUntil(this.destroyed$))
+        .subscribe((value) => this.datesValidator());
+    }
   }
 
   ngOnDestroy() {
@@ -125,7 +100,8 @@ export class PeriodicTransactionCreationModalComponent
 
   doAction() {
     if (this.entryForm.valid) {
-      this.manageDataInput();
+      if (this.action === 'Create') this.manageCreateDataInput();
+      if (this.action === 'Edit') this.manageEditDataInput();
       this.dialogRef.close({ event: this.action, data: this.ptransaction });
     }
   }
@@ -135,7 +111,7 @@ export class PeriodicTransactionCreationModalComponent
     this.dialogRef.close({ event: 'Cancel' });
   }
 
-  private manageDataInput() {
+  private manageCreateDataInput() {
     const startAt = new Date(this.entryForm.value.startAt);
     const endAt = new Date(this.entryForm.value.endAt);
     const amount = Math.abs(this.entryForm.value.amount);
@@ -151,6 +127,79 @@ export class PeriodicTransactionCreationModalComponent
       category: this.entryForm.value.category,
       updated: this.data.updated ? this.data.updated : 0,
     };
+
     this.action = this.data.action;
+  }
+
+  private manageEditDataInput() {
+    const amount = Math.abs(this.entryForm.value.amount);
+
+    this.ptransaction = {
+      startAt: this.data.startAt,
+      each: this.data.each,
+      endAt: this.data.endAt,
+      amount: this.entryForm.value.type === 'Expense' ? amount * -1 : amount,
+      id: this.data.id ? this.data.id : new Date().getTime(),
+      owner: this.authenticationService.currentUserId,
+      description: this.entryForm.value.description,
+      category: this.entryForm.value.category,
+      updated: this.data.updated ? this.data.updated : 0,
+    };
+
+    this.action = this.data.action;
+  }
+
+  buildCreateForm() {
+    this.entryForm = this.formBuilder.group({
+      type: new FormControl(
+        this.data.amount ? (this.data.amount < 0 ? 'Expense' : 'Income') : '',
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      ),
+      description: new FormControl(
+        this.data.description ? this.data.description : '',
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      ),
+      category: new FormControl(
+        this.data.category ? this.data.category : '',
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      ),
+      amount: new FormControl(
+        this.data.amount ? this.data.amount : '',
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      ),
+      startAt: new FormControl(
+        this.data.startAt ? this.data.startAt : '',
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      ),
+      each: new FormControl(
+        this.data.each ? this.data.each : '',
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      ),
+      endAt: new FormControl(
+        this.data.endAt ? this.data.endAt : '',
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      ),
+    });
+  }
+
+  buildEditForm() {
+    this.entryForm = this.formBuilder.group({
+      type: new FormControl(
+        this.data.amount ? (this.data.amount < 0 ? 'Expense' : 'Income') : '',
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      ),
+      description: new FormControl(
+        this.data.description ? this.data.description : '',
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      ),
+      category: new FormControl(
+        this.data.category ? this.data.category : '',
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      ),
+      amount: new FormControl(
+        this.data.amount ? this.data.amount : '',
+        Validators.compose([Validators.required, Validators.maxLength(32)])
+      ),
+    });
   }
 }
