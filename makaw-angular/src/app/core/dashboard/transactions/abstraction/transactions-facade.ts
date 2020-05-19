@@ -126,10 +126,14 @@ export class TransactionsFacade {
 
   managePeriodicTransactions(addedPTransactionWithId) {
     if (this.ptManager.needsAddStaticTransactions(addedPTransactionWithId)) {
-      debugger;
+      const generateUntil =
+        new Date().getTime() < addedPTransactionWithId.endAt
+          ? new Date().getTime()
+          : addedPTransactionWithId.endAt;
+
       const oldTransactions = this.ptManager.generateTransactions(
         addedPTransactionWithId,
-        new Date()
+        generateUntil
       );
       addedPTransactionWithId.updated = new Date().getTime();
       this.ptransactionsAPI.updatePTransaction(addedPTransactionWithId);
@@ -165,21 +169,13 @@ export class TransactionsFacade {
   }
 
   editPTransaction(ptransaction: Ptransaction, transactions: Transaction[]) {
-    const updatedTransactions = this.ptManager.editPtransaction(
-      ptransaction,
-      transactions
-    );
-    this.updateTransactions(updatedTransactions).then(() =>
-      this.updatePTransaction(ptransaction)
-    );
-    // else if (!ptransactionAfter.editFromTheBegining) {
-    //   debugger;
-    //   // Edit only from today onwards
-    //   ptransactionBefore.endAt = new Date().getTime();
-    //   delete ptransactionAfter.editFromTheBegining;
-    //   this.updatePTransaction(ptransactionBefore);
-    //   this.addPTransaction(ptransactionAfter);
-    // }
+    // tslint:disable-next-line: no-debugger
+    debugger;
+    this.clearPeriodicTransaction(ptransaction, transactions).then(() => {
+      // tslint:disable-next-line: no-debugger
+      debugger;
+      this.addPTransaction(ptransaction);
+    });
   }
 
   updatePTransaction(ptransaction: Ptransaction) {
@@ -199,7 +195,7 @@ export class TransactionsFacade {
       ptransaction,
       transactions
     );
-    this.deleteTransactions(transactionsToDelete).then(() =>
+    return this.deleteTransactions(transactionsToDelete).then(() =>
       this.deletePTransaction(ptransaction)
     );
   }
@@ -238,7 +234,7 @@ export class TransactionsFacade {
   deletePTransaction(ptransaction: Ptransaction) {
     this.transactionsState.removePTransaction(ptransaction);
 
-    this.ptransactionsAPI
+    return this.ptransactionsAPI
       .deletePTransaction(ptransaction)
       .then((data) => {
         console.log(data);

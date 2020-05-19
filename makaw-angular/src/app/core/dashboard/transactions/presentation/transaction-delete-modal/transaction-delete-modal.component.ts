@@ -21,10 +21,6 @@ export class TransactionDeleteModalComponent {
     delete data.msg;
     delete data.action;
     this.local_data = Object.assign({}, data);
-    const date = new Date(this.local_data.date);
-    this.local_data.date = `${
-      date.getMonth() + 1
-    }/${date.getDate()}/${date.getFullYear()}`;
   }
 
   doAction() {

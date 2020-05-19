@@ -41,7 +41,7 @@
             <span matSuffix>€&nbsp;</span>
           </mat-form-field>
 
-          <mat-form-field appearance="outline" *ngIf="action != 'Edit'">
+          <mat-form-field appearance="outline">
             <mat-label>{{ 'transactions.startAt' | translate }}</mat-label>
             <input
               matInput
@@ -59,7 +59,7 @@
             <mat-datepicker [startAt]="today" #picker></mat-datepicker>
           </mat-form-field>
 
-          <mat-form-field appearance="outline" *ngIf="action != 'Edit'">
+          <mat-form-field appearance="outline">
             <mat-label>{{ 'transactions.each' | translate }}</mat-label>
             <mat-select formControlName="each">
               <mat-option *ngFor="let time of times" [value]="time.value">
@@ -68,7 +68,7 @@
             </mat-select>
           </mat-form-field>
 
-          <mat-form-field appearance="outline" *ngIf="action != 'Edit'">
+          <mat-form-field appearance="outline">
             <mat-label>{{ 'transactions.endAt' | translate }}</mat-label>
             <input
               matInput

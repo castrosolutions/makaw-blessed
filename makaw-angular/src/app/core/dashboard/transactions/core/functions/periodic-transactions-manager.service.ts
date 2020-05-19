@@ -13,7 +13,6 @@ export class PeriodicTransactionsManager {
     const time0 = new Date(
       `${today.getMonth() + 1}/${today.getDate()}/${today.getFullYear()}`
     ).getTime();
-    debugger;
     return periodicTransaction.updated <= time0;
   }
 

@@ -57,19 +57,16 @@ export class PeriodicTransactionCreationModalComponent
     dialogRef.disableClose = true;
     this.headerMessage = this.data.msg;
     this.action = data.action;
-    if (this.action === 'Create') this.buildCreateForm();
-    else if (this.action === 'Edit') this.buildEditForm();
+    this.buildCreateForm();
   }
 
   ngOnInit() {
-    if (this.action === 'Create') {
-      const eachControl$ = this.entryForm.get('each').valueChanges;
-      const startAtControl$ = this.entryForm.get('startAt').valueChanges;
+    const eachControl$ = this.entryForm.get('each').valueChanges;
+    const startAtControl$ = this.entryForm.get('startAt').valueChanges;
 
-      merge(eachControl$, startAtControl$)
-        .pipe(debounceTime(1000), takeUntil(this.destroyed$))
-        .subscribe((value) => this.datesValidator());
-    }
+    merge(eachControl$, startAtControl$)
+      .pipe(debounceTime(1000), takeUntil(this.destroyed$))
+      .subscribe((value) => this.datesValidator());
   }
 
   ngOnDestroy() {
@@ -100,8 +97,7 @@ export class PeriodicTransactionCreationModalComponent
 
   doAction() {
     if (this.entryForm.valid) {
-      if (this.action === 'Create') this.manageCreateDataInput();
-      if (this.action === 'Edit') this.manageEditDataInput();
+      this.manageCreateDataInput();
       this.dialogRef.close({ event: this.action, data: this.ptransaction });
     }
   }
@@ -125,7 +121,7 @@ export class PeriodicTransactionCreationModalComponent
       owner: this.authenticationService.currentUserId,
       description: this.entryForm.value.description,
       category: this.entryForm.value.category,
-      updated: this.data.updated ? this.data.updated : 0,
+      updated: 0,
     };
 
     this.action = this.data.action;

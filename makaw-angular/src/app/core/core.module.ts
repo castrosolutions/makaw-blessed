@@ -42,7 +42,6 @@ import { PtransactionsStoreService } from './dashboard/transactions/core/service
 import { TransactionsStoreService } from './dashboard/transactions/core/services/fire-store/transactions-store.service';
 import { TransactionsService } from './dashboard/transactions/core/functions/transactions.service';
 import { PeriodicTransactionsManager } from './dashboard/transactions/core/functions/periodic-transactions-manager.service';
-import { PtDeleteModalComponent } from './dashboard/transactions/presentation/pt-delete-modal/pt-delete-modal.component';
 //Services
 
 @NgModule({
@@ -66,7 +65,6 @@ import { PtDeleteModalComponent } from './dashboard/transactions/presentation/pt
     ChatDetailComponent,
     StartConversationComponent,
     PeriodicTransactionCreationModalComponent,
-    PtDeleteModalComponent,
   ],
   imports: [
     CommonModule,
@@ -95,7 +93,6 @@ import { PtDeleteModalComponent } from './dashboard/transactions/presentation/pt
     TransactionCreationModalComponent,
     TransactionDeleteModalComponent,
     PeriodicTransactionCreationModalComponent,
-    PtDeleteModalComponent,
   ],
 })
 export class CoreModule {}

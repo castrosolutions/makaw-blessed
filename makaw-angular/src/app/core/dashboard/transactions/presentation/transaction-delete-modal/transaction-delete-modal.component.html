@@ -4,12 +4,23 @@
 </h1>
 <div mat-dialog-content>
   <div *ngFor="let item of local_data | keyvalue" class="mat-body">
-    <b>{{ item.key | titlecase | translate }}: {{ item.value }}</b>
+    <b
+      *ngIf="
+        item.key == 'date' || item.key == 'startAt' || item.key == 'endAt';
+        else elseTemplate
+      "
+    >
+      {{ item.key | titlecase | translate }}:
+      {{ item.value | date: 'dd/MM/yyyy' }}</b
+    >
+    <ng-template #elseTemplate>
+      <b>{{ item.key | titlecase | translate }}: {{ item.value }}</b>
+    </ng-template>
   </div>
 </div>
 <div mat-dialog-actions>
   <button mat-button (click)="closeDialog()">
-    {{ "Cancel" | translate }}
+    {{ 'Cancel' | translate }}
   </button>
   <button mat-button (click)="doAction()" mat-flat-button color="warn">
     {{ action | translate }}
