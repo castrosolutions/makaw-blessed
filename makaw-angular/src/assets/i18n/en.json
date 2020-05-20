@@ -85,7 +85,10 @@
     "each3Months": "Quarterly",
     "each4Months": "Every 4 months",
     "each6Months": "Biannual basis",
-    "annually": "Yearly basis"
+    "annually": "Yearly basis",
+    "showFuture": "Show future transactions",
+    "notShowFuture": "Hide future transactions",
+    "infoFuture": "Tap on the points of the linear graph to see your maximum savings in future dates"
   },
 
   "charts": {

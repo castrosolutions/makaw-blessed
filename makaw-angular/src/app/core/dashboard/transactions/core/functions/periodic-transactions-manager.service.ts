@@ -9,11 +9,22 @@ export class PeriodicTransactionsManager {
   constructor() {}
 
   needsAddStaticTransactions(periodicTransaction: Ptransaction): boolean {
-    const today = new Date();
-    const time0 = new Date(
-      `${today.getMonth() + 1}/${today.getDate()}/${today.getFullYear()}`
-    ).getTime();
-    return periodicTransaction.updated <= time0;
+    debugger;
+    if (periodicTransaction.updated === 0) return true;
+    debugger;
+    if (periodicTransaction.updated > periodicTransaction.endAt) return false;
+    else {
+      const today = new Date();
+      const time0 = new Date(
+        `${today.getMonth() + 1}/${today.getDate()}/${today.getFullYear()}`
+      ).getTime();
+      const nextDate = this.calculateNext(
+        periodicTransaction.each,
+        periodicTransaction.updated
+      );
+      debugger;
+      return time0 >= nextDate.getTime();
+    }
   }
 
   generateTransactions(

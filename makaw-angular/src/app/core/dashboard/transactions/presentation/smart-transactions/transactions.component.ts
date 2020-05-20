@@ -28,6 +28,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   public transaction$: Observable<Transaction[]>;
   public ptransaction$: Observable<Ptransaction[]>;
   public transactions: Transaction[] = [];
+  private cachedTransactions: Transaction[] = [];
   public ptransactions: Ptransaction[] = [];
   private destroyed$ = new Subject();
 
@@ -38,6 +39,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
 
   public titleTableTransaction = 'transactions.past';
   public titleTablePeriodicTransaction = 'transactions.periodic';
+  private showFutureTransactions = false;
 
   constructor(
     private transactionsFacade: TransactionsFacade,
@@ -75,6 +77,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   }
 
   deleteTransaction(transaction: Transaction) {
+    if (this.showFutureTransactions) this.exitSimulationOfFutureTransactions();
     const data = JSON.parse(JSON.stringify(transaction));
     data.msg = 'transaction.deletePunctual';
     data.action = 'Delete';
@@ -91,6 +94,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   }
 
   updateTransaction(transaction: Transaction) {
+    if (this.showFutureTransactions) this.exitSimulationOfFutureTransactions();
     const data = JSON.parse(JSON.stringify(transaction));
     data.msg = 'Edit transaction';
     data.action = 'Edit';
@@ -111,6 +115,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   }
 
   createTransaction() {
+    if (this.showFutureTransactions) this.exitSimulationOfFutureTransactions();
     const newtransaction: any = {};
     newtransaction.action = 'Create';
     newtransaction.msg = 'transactions.addPunctual';
@@ -127,6 +132,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   }
 
   createPeriodicTransaction() {
+    if (this.showFutureTransactions) this.exitSimulationOfFutureTransactions();
     const newtransaction: any = {};
     newtransaction.action = 'Create';
     newtransaction.msg = 'transactions.addPeriodic';
@@ -146,6 +152,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   }
 
   updatePTransaction(ptransaction: Ptransaction) {
+    if (this.showFutureTransactions) this.exitSimulationOfFutureTransactions();
     const data = JSON.parse(JSON.stringify(ptransaction));
 
     data.msg = 'transactions.editPtransaction';
@@ -170,6 +177,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   }
 
   deletePTransaction(ptransaction: Transaction) {
+    if (this.showFutureTransactions) this.exitSimulationOfFutureTransactions();
     const data = JSON.parse(JSON.stringify(ptransaction));
     data.msg = 'transactions.deletePeriodic';
     data.action = 'Delete';
@@ -186,5 +194,17 @@ export class TransactionsComponent implements OnInit, OnDestroy {
         );
       }
     });
+  }
+
+  simulateFutureTransactions() {
+    this.cachedTransactions = JSON.parse(JSON.stringify(this.transactions));
+    this.transactionsFacade.simulateFutureTransactions(this.ptransactions);
+    this.showFutureTransactions = true;
+  }
+  exitSimulationOfFutureTransactions() {
+    this.transactionsFacade.exitSimulationOfFutureTransactions(
+      this.cachedTransactions
+    );
+    this.showFutureTransactions = false;
   }
 }

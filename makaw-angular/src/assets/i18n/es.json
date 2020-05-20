@@ -85,7 +85,10 @@
     "each3Months": "Trimestralmente (90 días)",
     "each4Months": "Cuatrimestralmente (120 días)",
     "each6Months": "Cada 6 meses",
-    "annually": "Anualmente"
+    "annually": "Anualmente",
+    "showFuture": "Mostrar transacciones futuras",
+    "notShowFuture": "No mostrar transacciones futuras",
+    "infoFuture": "Toca sobre los puntos del grafico lineal para ver tu máximo ahorro en las próximas fechas"
   },
 
   "charts": {

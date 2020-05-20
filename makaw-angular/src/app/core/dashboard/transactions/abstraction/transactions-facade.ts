@@ -7,6 +7,7 @@ import { takeUntil } from 'rxjs/operators';
 import { PtransactionsStoreService } from '../core/services/fire-store/ptransactions-store.service';
 import { Ptransaction } from '../model/ptransaction';
 import { PeriodicTransactionsManager } from '../core/functions/periodic-transactions-manager.service';
+import { debug } from 'util';
 
 @Injectable()
 export class TransactionsFacade {
@@ -95,7 +96,6 @@ export class TransactionsFacade {
 
   addPTransaction(ptransaction: Ptransaction) {
     this.transactionsState.addPTransaction(ptransaction);
-    debugger;
     const ptransactionWithoutId = JSON.parse(JSON.stringify(ptransaction));
     delete ptransactionWithoutId.id;
     this.ptransactionsAPI.addPTransaction(ptransactionWithoutId).then(
@@ -135,7 +135,14 @@ export class TransactionsFacade {
         addedPTransactionWithId,
         generateUntil
       );
-      addedPTransactionWithId.updated = new Date().getTime();
+
+      addedPTransactionWithId.updated = this.ptManager
+        .calculateNext(
+          addedPTransactionWithId.each,
+          oldTransactions[oldTransactions.length - 1].date
+        )
+        .getTime();
+      debugger;
       this.ptransactionsAPI.updatePTransaction(addedPTransactionWithId);
       this.transactionsState.addTransactions(oldTransactions);
       oldTransactions.forEach((transaction) => delete transaction.id);
@@ -169,11 +176,7 @@ export class TransactionsFacade {
   }
 
   editPTransaction(ptransaction: Ptransaction, transactions: Transaction[]) {
-    // tslint:disable-next-line: no-debugger
-    debugger;
     this.clearPeriodicTransaction(ptransaction, transactions).then(() => {
-      // tslint:disable-next-line: no-debugger
-      debugger;
       this.addPTransaction(ptransaction);
     });
   }
@@ -244,5 +247,19 @@ export class TransactionsFacade {
         this.transactionsState.addPTransaction(ptransaction);
         console.log(error);
       });
+  }
+
+  simulateFutureTransactions(ptransactions: Ptransaction[]) {
+    ptransactions.forEach((ptransaction) => {
+      const futureTransactions = this.ptManager.generateTransactions(
+        ptransaction,
+        ptransaction.endAt
+      );
+      this.transactionsState.addTransactions(futureTransactions);
+    });
+  }
+
+  exitSimulationOfFutureTransactions(transactions: Transaction[]) {
+    this.transactionsState.setTransactions$(transactions);
   }
 }
