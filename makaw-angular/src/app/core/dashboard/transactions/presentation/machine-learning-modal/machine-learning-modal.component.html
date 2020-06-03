@@ -1,0 +1,94 @@
+<form [formGroup]="mlForm" (ngSubmit)="onSubmit()">
+  <div mat-dialog-content>
+    <div class="bootstrap-wrapper">
+      <div class="container">
+        <p class="title">
+          {{ headerMessage | translate }}
+        </p>
+        <div class="my-entry-container">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ml.studies.tag' | translate }}</mat-label>
+            <mat-select formControlName="studies">
+              <mat-option *ngFor="let study of studies" [value]="study.value">
+                {{ study.label | translate }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ml.cities.tag' | translate }}</mat-label>
+            <mat-select formControlName="cities">
+              <mat-option *ngFor="let city of cities" [value]="city.value">
+                {{ city.label | translate }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ml.ages' | translate }}</mat-label>
+            <mat-select formControlName="ages">
+              <mat-option *ngFor="let age of ages" [value]="age.value">
+                {{ age.label | translate }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ml.childs' | translate }}</mat-label>
+            <mat-select formControlName="childs">
+              <mat-option *ngFor="let child of childs" [value]="child.value">
+                {{ child.label | translate }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ml.civilStatus.tag' | translate }}</mat-label>
+            <mat-select formControlName="civilStatus">
+              <mat-option
+                *ngFor="let status of civilStatus"
+                [value]="status.value"
+              >
+                {{ status.label | translate }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ml.gender.tag' | translate }}</mat-label>
+            <mat-select formControlName="gender">
+              <mat-option *ngFor="let gen of gender" [value]="gen.value">
+                {{ gen.label | translate }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ml.bank' | translate }}</mat-label>
+            <mat-select formControlName="bank">
+              <mat-option *ngFor="let ban of bank" [value]="ban.value">
+                {{ ban.label | translate }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div mat-dialog-actions>
+    <button
+      mat-button
+      (click)="closeDialog()"
+      class="let-spacing-1 btn-small btn-component error-gradient"
+    >
+      {{ 'Cancel' | translate }}
+    </button>
+
+    <button
+      type="submit"
+      [disabled]="!mlForm.valid"
+      [ngClass]="
+        !mlForm.valid
+          ? 'btn-disabled disabled-gradient'
+          : 'btn btn-component let-spacing-1 main-gradient submit-btn'
+      "
+      class="submit-btn"
+    >
+      {{ data.action | translate }}
+    </button>
+  </div>
+</form>

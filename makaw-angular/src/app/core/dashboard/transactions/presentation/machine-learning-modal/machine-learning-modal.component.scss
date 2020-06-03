@@ -1,0 +1,27 @@
+@import '../../../../../app.component.scss';
+
+$color-error: #ff4081;
+
+.my-entry-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.toggle-button-style {
+  margin: auto;
+  border-radius: 25px;
+}
+
+.title {
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 1.2em;
+}
+
+.error {
+  color: $color-error;
+}
+
+.nodisplay {
+  display: none;
+}
