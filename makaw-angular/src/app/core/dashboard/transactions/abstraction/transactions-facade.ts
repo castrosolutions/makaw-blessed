@@ -3,11 +3,13 @@ import { TransactionsState } from '../core/state/transactions.state';
 import { Observable, Subject } from 'rxjs';
 import { Transaction } from '../model/transaction';
 import { TransactionsStoreService } from '../core/services/fire-store/transactions-store.service';
-import { takeUntil } from 'rxjs/operators';
+import { takeUntil, tap } from 'rxjs/operators';
 import { PtransactionsStoreService } from '../core/services/fire-store/ptransactions-store.service';
 import { Ptransaction } from '../model/ptransaction';
 import { PeriodicTransactionsManager } from '../core/functions/periodic-transactions-manager.service';
 import { debug } from 'util';
+import { TransactionsJsonServerService } from '../core/services/json_server/transactions-json-server.service';
+import { CloudFunctions } from '../core/services/cloud-functions/cloud-functions.service';
 
 @Injectable()
 export class TransactionsFacade {
@@ -16,7 +18,8 @@ export class TransactionsFacade {
     private ptransactionsAPI: PtransactionsStoreService,
     private transactionsAPI: TransactionsStoreService,
     private transactionsState: TransactionsState,
-    private ptManager: PeriodicTransactionsManager
+    private ptManager: PeriodicTransactionsManager,
+    private cloudFunctions: CloudFunctions
   ) {}
 
   isUpdating$(): Observable<boolean> {
@@ -29,6 +32,10 @@ export class TransactionsFacade {
 
   getPTransactions$(): Observable<Ptransaction[]> {
     return this.transactionsState.getPTransactions$();
+  }
+
+  getPrediction$(): Observable<any[]> {
+    return this.transactionsState.getPrediction$();
   }
 
   loadData() {
@@ -261,5 +268,12 @@ export class TransactionsFacade {
 
   exitSimulationOfFutureTransactions(transactions: Transaction[]) {
     this.transactionsState.setTransactions$(transactions);
+  }
+
+  calculatePredictions(instances) {
+    this.cloudFunctions.predictSavings(instances).subscribe(
+      (predictions) => this.transactionsState.setPrediction$(predictions),
+      (error) => console.log('Error getting predicctions: ', error)
+    );
   }
 }

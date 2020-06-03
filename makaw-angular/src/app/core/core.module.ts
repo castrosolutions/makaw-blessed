@@ -16,11 +16,10 @@ import { ProfileComponent } from './profile/profile.component';
 import { SettingsComponent } from './components/settings/settings.component';
 import { SignOutComponent } from './components/sign-out/sign-out.component';
 import { SharedModule } from '../shared/shared.module';
-import { DashboardComponent } from './dashboard/dashboard.component';
+import { DashboardComponent } from './dashboard/dashboard-container-component/dashboard.component';
 import { TransactionsComponent } from './dashboard/transactions/presentation/smart-transactions/transactions.component';
 import { TransactionsJsonServerService } from './dashboard/transactions/core/services/json_server/transactions-json-server.service';
 import { TransactionsFacade } from './dashboard/transactions/abstraction/transactions-facade';
-import { TransferState } from '@angular/platform-browser';
 import { TransactionsState } from './dashboard/transactions/core/state/transactions.state';
 import { TransactionCreationModalComponent } from './dashboard/transactions/presentation/transaction-creation-modal/transaction-creation-modal.component';
 import { TransactionDeleteModalComponent } from './dashboard/transactions/presentation/transaction-delete-modal/transaction-delete-modal.component';
@@ -42,6 +41,8 @@ import { PtransactionsStoreService } from './dashboard/transactions/core/service
 import { TransactionsStoreService } from './dashboard/transactions/core/services/fire-store/transactions-store.service';
 import { TransactionsService } from './dashboard/transactions/core/functions/transactions.service';
 import { PeriodicTransactionsManager } from './dashboard/transactions/core/functions/periodic-transactions-manager.service';
+import { CloudFunctions } from './dashboard/transactions/core/services/cloud-functions/cloud-functions.service';
+import { MachineLearningModalComponent } from './dashboard/transactions/presentation/machine-learning-modal/machine-learning-modal.component';
 //Services
 
 @NgModule({
@@ -65,6 +66,7 @@ import { PeriodicTransactionsManager } from './dashboard/transactions/core/funct
     ChatDetailComponent,
     StartConversationComponent,
     PeriodicTransactionCreationModalComponent,
+    MachineLearningModalComponent,
   ],
   imports: [
     CommonModule,
@@ -88,11 +90,13 @@ import { PeriodicTransactionsManager } from './dashboard/transactions/core/funct
     PeriodicTransactionsManager,
     TransactionsStoreService,
     PtransactionsStoreService,
+    CloudFunctions,
   ],
   entryComponents: [
     TransactionCreationModalComponent,
     TransactionDeleteModalComponent,
     PeriodicTransactionCreationModalComponent,
+    MachineLearningModalComponent,
   ],
 })
 export class CoreModule {}

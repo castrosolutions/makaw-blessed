@@ -1,21 +1,21 @@
-import { Component, OnInit } from "@angular/core";
-import { AuthenticationService } from "../fire-auth/authentication.service";
+import { Component, OnInit } from '@angular/core';
+import { AuthenticationService } from '../fire-auth/authentication.service';
 import {
   FormGroup,
   FormControl,
   Validators,
   FormBuilder,
   AbstractControl,
-} from "@angular/forms";
-import { Router } from "@angular/router";
-import { UserdatabaseService } from "../realtime-database/userdatabase.service";
-import { UserfirestoreService } from "../fire-store/userfirestore.service";
-import { ProfileModelData } from "src/app/models/profile.model";
+} from '@angular/forms';
+import { Router } from '@angular/router';
+import { UserdatabaseService } from '../realtime-database/userdatabase.service';
+import { UserfirestoreService } from '../fire-store/userfirestore.service';
+import { ProfileModelData } from 'src/app/models/profile.model';
 
 @Component({
-  selector: "app-register",
-  templateUrl: "./register.component.html",
-  styleUrls: ["./register.component.scss"],
+  selector: 'app-register',
+  templateUrl: './register.component.html',
+  styleUrls: ['./register.component.scss'],
 })
 export class RegisterComponent {
   private registerForm: FormGroup;
@@ -35,7 +35,7 @@ export class RegisterComponent {
     this.registerForm = formBuilder.group(
       {
         email: new FormControl(
-          "",
+          '',
           Validators.compose([
             Validators.required,
             Validators.email,
@@ -43,7 +43,7 @@ export class RegisterComponent {
           ])
         ),
         password: new FormControl(
-          "",
+          '',
           Validators.compose([
             Validators.required,
             Validators.maxLength(32),
@@ -51,30 +51,30 @@ export class RegisterComponent {
           ])
         ),
         password2: new FormControl(
-          "",
+          '',
           Validators.compose([Validators.required])
         ),
         firstName: new FormControl(
-          "",
+          '',
           Validators.compose([Validators.required])
         ),
         lastName: new FormControl(
-          "",
+          '',
           Validators.compose([Validators.required])
         ),
         birthday: new FormControl(
-          "",
+          '',
           Validators.compose([Validators.required])
         ),
         username: new FormControl(
-          "",
+          '',
           Validators.compose([Validators.required])
         ),
-        city: new FormControl(""),
-        zip: new FormControl(""),
-        country: new FormControl("", Validators.compose([Validators.required])),
-        gender: new FormControl(""),
-        proffession: new FormControl(""),
+        city: new FormControl(''),
+        zip: new FormControl(''),
+        country: new FormControl('', Validators.compose([Validators.required])),
+        gender: new FormControl(''),
+        proffession: new FormControl(''),
       },
       { validator: this.passwordConfirming }
     );
@@ -87,7 +87,7 @@ export class RegisterComponent {
 
   // It checks if both passwords match
   passwordConfirming(c: AbstractControl): { invalid: boolean } {
-    if (c.get("password").value !== c.get("password2").value) {
+    if (c.get('password').value !== c.get('password2').value) {
       return { invalid: true };
     }
   }
@@ -122,18 +122,18 @@ export class RegisterComponent {
       uid: data.user.uid,
       firstName: this.registerForm.value.firstName,
       lastName: this.registerForm.value.lastName,
-      birthday: this.registerForm.value.birthday,
+      birthday: new Date(this.registerForm.value.birthday).getTime(),
       city: this.registerForm.value.city
         ? this.registerForm.value.city
-        : "null",
+        : 'null',
       zip: this.registerForm.value.zip ? this.registerForm.value.zip : 0,
       country: this.registerForm.value.country,
       gender: this.registerForm.value.gender
         ? this.registerForm.value.gender
-        : "null",
+        : 'null',
       proffession: this.registerForm.value.proffession
         ? this.registerForm.value.proffession
-        : "null",
+        : 'null',
     };
     console.log(user);
 
@@ -141,7 +141,7 @@ export class RegisterComponent {
       .createUser(user)
       .then(() => {
         alert(`Register was succesful`);
-        this.router.navigate(["login"]);
+        this.router.navigate(['login']);
       })
       .catch((err) => {
         alert(`An error has occurred when storing: ${err}`);

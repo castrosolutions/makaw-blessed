@@ -88,7 +88,10 @@
     "annually": "Yearly basis",
     "showFuture": "Show future transactions",
     "notShowFuture": "Hide future transactions",
-    "infoFuture": "Tap on the points of the linear graph to see your maximum savings in future dates"
+    "infoFuture": "Tap on the points of the linear graph to see your maximum savings in future dates",
+    "calculatePredictions": "Artificial Intelligence predictions",
+    "predictionsNextYear": "Savings predictions for next year",
+    "savings": "Savings"
   },
 
   "charts": {
@@ -114,6 +117,44 @@
   "chat": {
     "search": "Search",
     "start": "Start a conversation"
+  },
+
+  "ml": {
+    "studies": {
+      "tag": "Studies",
+      "basics": "Basics",
+      "mediumDegree": "Medium degree",
+      "highSchool": "High school",
+      "superiorDegree": "Superior degree",
+      "career": "Career",
+      "continousLearning": "Continous Learning"
+    },
+    "cities": {
+      "tag": "Cities",
+      "salamanca": "Salamanca",
+      "valladolid": "Valladolid",
+      "valencia": "Valencia",
+      "madrid": "Madrid",
+      "lA": "Los Angeles",
+      "nY": "New York",
+      "zurich": "Zurich"
+    },
+    "civilStatus": {
+      "tag": "Civil Status",
+      "divorced": "Divorced",
+      "single": "Single",
+      "widower": "Widower",
+      "married": "Married"
+    },
+    "gender": {
+      "tag": "Gender",
+      "female": "Female",
+      "male": "Male",
+      "others": "Others"
+    },
+    "ages": "Years old",
+    "bank": "Bank",
+    "childs": "Number of childs"
   },
 
   "view": "View",

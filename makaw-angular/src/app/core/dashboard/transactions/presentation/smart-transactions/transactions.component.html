@@ -1,6 +1,6 @@
 <ngx-loading
   [show]="loading"
-  [config]="{ backdropBorderRadius: '14px' }"
+  [config]="{ backdropBorderRadius: '14px', fullScreenBackdrop: true }"
 ></ngx-loading>
 
 <makaw-card-button
@@ -29,7 +29,16 @@
   [text]="'transactions.notShowFuture'"
   (click)="exitSimulationOfFutureTransactions($event)"
 ></makaw-card-button>
-
+<makaw-card-button
+  [gradient]="'green-gradient'"
+  [icon]="'analytics'"
+  [text]="'transactions.calculatePredictions'"
+  (click)="requestPrediction($event)"
+></makaw-card-button>
+<h2 *ngIf="predictions">
+  {{ 'transactions.predictionsNextYear' | translate }}
+  {{ predictions | number: '1.1-2' }} € 💰💰💰
+</h2>
 <h2 *ngIf="showFutureTransactions" class="mat-title" data-aos="fade-left">
   {{ 'transactions.infoFuture' | translate }}
 </h2>

@@ -8,6 +8,7 @@ export class TransactionsState {
   private updating$ = new BehaviorSubject<boolean>(false);
   private transaction$ = new BehaviorSubject<Transaction[]>([]);
   private ptransaction$ = new BehaviorSubject<Ptransaction[]>([]);
+  private prediction$ = new BehaviorSubject<any>([]);
 
   isUpdating$() {
     return this.updating$.asObservable();
@@ -25,6 +26,10 @@ export class TransactionsState {
     return this.ptransaction$.asObservable();
   }
 
+  getPrediction$() {
+    return this.prediction$.asObservable();
+  }
+
   setTransactions$(transactions) {
     console.log('setTransaction From database', transactions);
     this.transaction$.next(transactions);
@@ -32,6 +37,10 @@ export class TransactionsState {
 
   setPTransactions$(ptransactions) {
     this.ptransaction$.next(ptransactions);
+  }
+
+  setPrediction$(predictions) {
+    this.prediction$.next(predictions);
   }
 
   addTransaction(transaction: Transaction) {

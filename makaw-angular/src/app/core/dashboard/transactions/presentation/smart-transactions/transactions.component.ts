@@ -15,6 +15,7 @@ import {
   ACTIONSPUNCTUAL,
   ACTIONSPERIODIC,
 } from './constants';
+import { MachineLearningModalComponent } from '../machine-learning-modal/machine-learning-modal.component';
 
 @Component({
   selector: 'makaw-transactions',
@@ -27,9 +28,11 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   public isUpdating$: Observable<boolean>;
   public transaction$: Observable<Transaction[]>;
   public ptransaction$: Observable<Ptransaction[]>;
-  public transactions: Transaction[] = [];
+  public prediction$: Observable<any[]>;
   private cachedTransactions: Transaction[] = [];
+  public transactions: Transaction[] = [];
   public ptransactions: Ptransaction[] = [];
+  public predictions: number;
   private destroyed$ = new Subject();
 
   public tableHeaders = TABLEHEADERSPUNCTUALTRANSACTIONS;
@@ -176,6 +179,23 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     });
   }
 
+  requestPrediction() {
+    if (this.showFutureTransactions) this.exitSimulationOfFutureTransactions();
+    const dataSentToModal: any = {};
+    dataSentToModal.action = 'Request';
+    dataSentToModal.msg = 'transactions.calculatePredictions';
+    dataSentToModal.loaded = false;
+    const dialogRef = this.dialog.open(MachineLearningModalComponent, {
+      width: '500px',
+      data: dataSentToModal,
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      debugger;
+      if (result.event === 'Request') this.getPredictions(result.data);
+    });
+  }
+
   deletePTransaction(ptransaction: Transaction) {
     if (this.showFutureTransactions) this.exitSimulationOfFutureTransactions();
     const data = JSON.parse(JSON.stringify(ptransaction));
@@ -206,5 +226,20 @@ export class TransactionsComponent implements OnInit, OnDestroy {
       this.cachedTransactions
     );
     this.showFutureTransactions = false;
+  }
+  getPredictions(requestData: number[]) {
+    this.loading = true;
+    this.transactionsFacade.calculatePredictions(requestData);
+    this.prediction$ = this.transactionsFacade.getPrediction$();
+    this.prediction$.pipe(takeUntil(this.destroyed$)).subscribe(
+      (predictions: any) => {
+        if (predictions.length !== 0) {
+          this.predictions = +predictions.predictions;
+          console.log('PREDICTIONS:: ', this.predictions);
+          this.loading = false;
+        }
+      },
+      (error) => console.log(error)
+    );
   }
 }

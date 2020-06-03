@@ -46,3 +46,8 @@ testem.log
 .DS_Store
 Thumbs.db
 
+# Private Key
+service-account.json
+cloud-credentials.json
+credentials.json
+makaw-109d755e67a7.json
