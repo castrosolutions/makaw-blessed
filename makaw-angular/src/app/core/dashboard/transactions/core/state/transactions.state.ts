@@ -128,7 +128,6 @@ export class TransactionsState {
         (transaction) => transaction.id !== transactionToRemove.id
       );
     });
-    debugger;
     this.transaction$.next(currentValue);
   }
 

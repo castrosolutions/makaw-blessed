@@ -39,7 +39,14 @@
   },
 
   "dashboard": {
-    "Welcome": "Bienvenido"
+    "welcome": "Bienvenido",
+    "savings": "Tus ahorros actuales",
+    "yourScore": "Ahorras un",
+    "yourVeryGoodScore": "Ahorras",
+    "badScore": "menos que una persona con tus mismas características",
+    "goodScore": "más que una persona con tus mismas características",
+    "veryGoodScore": "veces más que una persona con tus mismas características",
+    "averageScore": "Ahorras exactamente lo mismo que la media"
   },
 
   "transactions": {

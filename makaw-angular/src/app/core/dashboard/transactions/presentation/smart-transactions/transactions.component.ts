@@ -1,4 +1,10 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  Output,
+  EventEmitter,
+} from '@angular/core';
 import { TransactionsFacade } from '../../abstraction/transactions-facade';
 import { Observable, Subject, from } from 'rxjs';
 import { Transaction } from '../../model/transaction';
@@ -22,6 +28,8 @@ import { MachineLearningModalComponent } from '../machine-learning-modal/machine
   templateUrl: './transactions.component.html',
 })
 export class TransactionsComponent implements OnInit, OnDestroy {
+  @Output() balanceOutput = new EventEmitter<any>();
+
   public loading = false;
   public ready = false;
   public transactionsLoaded = false;
@@ -47,9 +55,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   constructor(
     private transactionsFacade: TransactionsFacade,
     public dialog: MatDialog
-  ) {
-    // this.isUpdating$ = transactionsFacade.isUpdating$();
-  }
+  ) {}
 
   ngOnInit() {
     this.loading = true;
@@ -62,7 +68,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroyed$))
       .subscribe((transactions) => {
         this.transactions = transactions;
-        this.ready = true;
+        if (transactions.length > 0) this.ready = true;
         this.loading = false;
       });
 
@@ -151,6 +157,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     dialogRef.afterClosed().subscribe((result) => {
       if (result.event === 'Create')
         this.transactionsFacade.addPTransaction(result.data);
+      debugger;
     });
   }
 
@@ -191,7 +198,6 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     });
 
     dialogRef.afterClosed().subscribe((result) => {
-      debugger;
       if (result.event === 'Request') this.getPredictions(result.data);
     });
   }
@@ -241,5 +247,9 @@ export class TransactionsComponent implements OnInit, OnDestroy {
       },
       (error) => console.log(error)
     );
+  }
+
+  setBalance(balance: number) {
+    this.balanceOutput.emit(balance);
   }
 }

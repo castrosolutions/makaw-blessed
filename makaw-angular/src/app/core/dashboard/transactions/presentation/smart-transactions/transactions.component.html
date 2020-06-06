@@ -46,7 +46,21 @@
 <div *ngIf="ready" class="bootstrap-wrapper">
   <div class="row">
     <div class="col-md-12">
-      <makaw-charts [transaction$]="transaction$"> </makaw-charts>
+      <div class="row">
+        <div class="col-lg-12">
+          <makaw-areachart [transaction$]="transaction$"></makaw-areachart>
+          <makaw-balance
+            [transaction$]="transaction$"
+            (balanceOutput)="setBalance($event)"
+          ></makaw-balance>
+        </div>
+        <div class="col-lg-8">
+          <makaw-barchart [transaction$]="transaction$"> </makaw-barchart>
+        </div>
+        <div class="col-lg-4">
+          <makaw-piechart [transaction$]="transaction$"></makaw-piechart>
+        </div>
+      </div>
       <div data-aos="zoom-in">
         <makaw-table
           [title]="titleTableTransaction"

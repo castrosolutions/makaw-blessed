@@ -1,8 +1,40 @@
-<div>
-  <p class="mat-h1" *ngIf="dataReady">
-    {{ 'dashboard.Welcome' | translate }} {{ user.firstName }}
+<div *ngIf="dataReady">
+  <h1 class="mat-h1">
+    {{ 'dashboard.welcome' | translate }} {{ user.firstName }}
     {{ user.lastName }}
-  </p>
-  <mat-card class="mat-elevation-z8">Dashboard</mat-card>
-  <makaw-transactions></makaw-transactions>
+  </h1>
+  <span class="mat-h2"
+    >{{ 'dashboard.savings' | translate }}:
+    {{ balance | number: '1.1-2' }} €</span
+  >
+  <span class="right mat-h2">
+    <span *ngIf="score < 1" class="red">
+      <span>{{ 'dashboard.yourScore' | translate }} </span>
+      <i class="fas fa-arrow-down"></i>
+      {{ score | percent }}
+      {{ 'dashboard.badScore' | translate }}
+    </span>
+    <span *ngIf="score == 1" class="red">
+      <span>{{ 'dashboard.yourScore' | translate }} </span>
+      {{ score | percent }}
+      {{ 'dashboard.averageScore' | translate }}
+    </span>
+
+    <span *ngIf="1 < score && score < 2" class="green">
+      <span>{{ 'dashboard.yourScore' | translate }} </span>
+      <i class="fas fa-arrow-up"></i>
+      {{ score - 1 | percent }}
+      {{ 'dashboard.goodScore' | translate }}
+    </span>
+
+    <span *ngIf="score >= 2" class="green">
+      <span>{{ 'dashboard.yourVeryGoodScore' | translate }} </span>
+      <i class="fas fa-arrow-up"></i>
+      {{ score | number: '1.1-2' }}
+      {{ 'dashboard.veryGoodScore' | translate }}
+    </span>
+  </span>
+
+  <p></p>
+  <makaw-transactions (balanceOutput)="setBalance($event)"></makaw-transactions>
 </div>

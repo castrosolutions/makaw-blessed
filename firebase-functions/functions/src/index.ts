@@ -50,3 +50,28 @@ export const predictSavings = functions
       }
     });
   });
+
+// export const calculateScore = functions
+//   .region('europe-west3')
+//   .https.onRequest(async (request, response) => {
+//     response.header('Access-Control-Allow-Origin', '*');
+//     response.header('Access-Control-Allow-Methods', 'GET, POST');
+//     response.header('Access-Control-Allow-Headers', 'Content-Type');
+//     response.header('Content-Type', 'application/json');
+
+//     if (request.method === 'OPTIONS') {
+//       response.status(204).send('');
+//       return;
+//     }
+
+//     const admin = require('firebase-admin');
+//     const serviceAccount = require('./service-account.json');
+//     admin.initializeApp({
+//       credential: admin.credential.cert(serviceAccount),
+//     });
+//     const db = admin.firestore();
+
+//     db
+//     .collection('sampleData')
+//     .doc('inspiration')
+//   });

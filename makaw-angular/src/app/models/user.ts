@@ -7,4 +7,5 @@ export interface User {
   uid: any;
   status: string;
   imageProfile: string;
+  savings?: number;
 }

@@ -1,51 +1,74 @@
-import { Component, OnInit, HostListener } from '@angular/core';
-import { UserdatabaseService } from 'src/app/auth/realtime-database/userdatabase.service';
-import { AuthenticationService } from 'src/app/auth/fire-auth/authentication.service';
-import { UserfirestoreService } from 'src/app/auth/fire-store/userfirestore.service';
+import {
+  Component,
+  OnInit,
+  Output,
+  EventEmitter,
+  AfterContentChecked,
+  ChangeDetectorRef,
+  OnDestroy,
+} from '@angular/core';
+
 import * as AOS from 'aos';
-import { switchMap, takeUntil } from 'rxjs/operators';
-import { Subject } from 'rxjs';
+import { Subject, Observable } from 'rxjs';
+import { DashboardFacade } from '../abstraction/dashboard.facade';
+import { takeUntil } from 'rxjs/operators';
 @Component({
-  selector: 'app-dashboard',
+  selector: 'makaw-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
 })
-export class DashboardComponent implements OnInit {
-  private user; //TODO match model
+export class DashboardComponent
+  implements OnInit, AfterContentChecked, OnDestroy {
+  @Output() balanceOutput = new EventEmitter<any>();
+  public user;
   private destroyed$ = new Subject();
-  public dataReady: Boolean = false;
+  public dataReady = false;
+  public balance;
+  public balanceLoaded = false;
+  public balance$: Observable<number>;
+  public score$: Observable<number>;
+  public user$: Observable<any>;
+  public score: number;
 
   constructor(
-    private userService: UserfirestoreService,
-    private authenticationService: AuthenticationService
+    private changeDetector: ChangeDetectorRef,
+    private readonly dashboardFacade: DashboardFacade
   ) {}
 
   ngOnInit() {
-    this.getUser();
-
     AOS.init({
       duration: 800,
       easing: 'ease-in-out',
     });
+    this.dashboardFacade.loadData();
+
+    this.user$ = this.dashboardFacade.getUser$();
+    this.score$ = this.dashboardFacade.getScore$();
+    this.balance$ = this.dashboardFacade.getBalance$();
+
+    this.user$.pipe(takeUntil(this.destroyed$)).subscribe((user) => {
+      this.user = user;
+      this.dataReady = true;
+    });
+    this.score$.pipe(takeUntil(this.destroyed$)).subscribe((score) => {
+      this.score = score;
+    });
+    this.balance$.pipe(takeUntil(this.destroyed$)).subscribe((balance) => {
+      this.balance = balance;
+    });
   }
 
-  getUser() {
-    this.authenticationService
-      .getStatus()
-      .pipe(
-        switchMap((status) =>
-          this.userService.getUserById(status.uid).valueChanges()
-        ),
-        takeUntil(this.destroyed$)
-      )
-      .subscribe(
-        (data) => {
-          this.user = data;
-          this.dataReady = true;
-          this.destroyed$.next();
-          this.destroyed$.complete();
-        },
-        (err) => console.log(err)
-      );
+  ngAfterContentChecked(): void {
+    this.changeDetector.detectChanges();
+  }
+
+  setBalance(balance: number) {
+    this.balance = balance;
+    this.dashboardFacade.calculateScore(balance);
+  }
+
+  ngOnDestroy() {
+    this.destroyed$.next();
+    this.destroyed$.complete();
   }
 }

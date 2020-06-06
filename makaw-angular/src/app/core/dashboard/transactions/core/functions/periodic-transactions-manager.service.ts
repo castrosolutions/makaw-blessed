@@ -9,9 +9,7 @@ export class PeriodicTransactionsManager {
   constructor() {}
 
   needsAddStaticTransactions(periodicTransaction: Ptransaction): boolean {
-    debugger;
     if (periodicTransaction.updated === 0) return true;
-    debugger;
     if (periodicTransaction.updated > periodicTransaction.endAt) return false;
     else {
       const today = new Date();
@@ -22,7 +20,7 @@ export class PeriodicTransactionsManager {
         periodicTransaction.each,
         periodicTransaction.updated
       );
-      debugger;
+
       return time0 >= nextDate.getTime();
     }
   }
@@ -135,7 +133,7 @@ export class PeriodicTransactionsManager {
       transaction.category = periodicTransaction.category;
       transaction.description = periodicTransaction.description;
     });
-    debugger;
+
     return filteredTransactions;
   }
 

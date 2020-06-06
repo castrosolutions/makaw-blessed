@@ -19,8 +19,8 @@ export class TransactionsStoreService {
     return this.authenticationService.currentUserId;
   }
 
-  private getTransactionsFromEveryOne() {
-    return this.angularFireStore.collection(`transactions`).snapshotChanges();
+  public getTransactionsFromEveryOne() {
+    return this.angularFireStore.collection(`transactions`).valueChanges();
   }
 
   addTransaction(transaction: Transaction) {

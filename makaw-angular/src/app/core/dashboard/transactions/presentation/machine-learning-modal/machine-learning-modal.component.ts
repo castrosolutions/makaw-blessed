@@ -93,6 +93,5 @@ export class MachineLearningModalComponent {
       gender,
       bank,
     ];
-    debugger;
   }
 }

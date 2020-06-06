@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Transaction } from '../../model/transaction';
 
 @Injectable({
   providedIn: 'root',
@@ -7,8 +8,15 @@ export class TransactionsService {
   private jsFormater = (date) => new Date(date);
   private msFormater = (date) => new Date(date).getTime();
   private sorter = (_array) => _array.sort();
-  constructor() {}
 
+  public average = (elements: number[]) =>
+    elements.reduce((previous, current) => previous + current, 0) /
+    elements.length;
+
+  public averageTransactions = (transactions: Transaction[]) => {
+    const amounts = transactions.map((transaction) => transaction.amount);
+    return this.average(amounts);
+  };
   /**
    * Given an array which contains dates. This function is going to group these dates based
    * on the characteristics needed and it's going to return an array with non repited dates
@@ -27,10 +35,10 @@ export class TransactionsService {
   groupAndFormatByDates(dateFormater, transactions) {
     let groupedDates = [];
 
-    let datesMaped = transactions.map((transaction) => transaction.date);
-    let sortedDates = this.sorter(datesMaped);
-    let formatedDates = sortedDates.map((date) => this.jsFormater(date));
-    let selectedFormatDates = formatedDates.map(dateFormater);
+    const datesMaped = transactions.map((transaction) => transaction.date);
+    const sortedDates = this.sorter(datesMaped);
+    const formatedDates = sortedDates.map((date) => this.jsFormater(date));
+    const selectedFormatDates = formatedDates.map(dateFormater);
 
     groupedDates = selectedFormatDates.filter(
       (v, i) => selectedFormatDates.indexOf(v) === i
@@ -41,9 +49,9 @@ export class TransactionsService {
   groupByDates(transactions) {
     let groupedDates = [];
 
-    let datesMaped = transactions.map((transaction) => transaction.date);
-    let sortedDates = this.sorter(datesMaped);
-    let formatedDates = sortedDates.map((date) => this.msFormater(date));
+    const datesMaped = transactions.map((transaction) => transaction.date);
+    const sortedDates = this.sorter(datesMaped);
+    const formatedDates = sortedDates.map((date) => this.msFormater(date));
 
     groupedDates = formatedDates.filter(
       (v, i) => formatedDates.indexOf(v) === i
@@ -71,7 +79,7 @@ export class TransactionsService {
    */
   transactionsDateFormater(dateFormater, transactions) {
     const formater = (transaction, dateFormater) => {
-      let newTransaction = {
+      const newTransaction = {
         ...transaction,
         date: dateFormater(transaction.date),
       };
@@ -88,10 +96,10 @@ export class TransactionsService {
    *  It returns the accumulated amount by date* (formatedDates)
    */
   calculateAcumulatedByDates(formatedDates, transactionsFormated) {
-    let groupedTransactions: any[] = [];
-    let _dates = formatedDates;
+    const groupedTransactions: any[] = [];
+    const _dates = formatedDates;
 
-    var acumulator = 0;
+    let acumulator = 0;
     for (let i = 0; i < formatedDates.length; i++) {
       groupedTransactions[i] = transactionsFormated.reduce(
         (sum, record) => {
@@ -108,7 +116,7 @@ export class TransactionsService {
   }
 
   calculateExpensesGroupedByDates(formatedDates, transactionsFormated) {
-    let _arrayExpenses = transactionsFormated.filter(
+    const _arrayExpenses = transactionsFormated.filter(
       (transaction) => transaction.amount < 0
     );
     return this.calculateAcumulatedByDates2(formatedDates, _arrayExpenses);
@@ -140,8 +148,8 @@ export class TransactionsService {
   }
 
   calculateAcumulatedByDates2(formatedDates, groupedTransactions) {
-    let ngTransactions = [];
-    let _dates = formatedDates;
+    const ngTransactions = [];
+    const _dates = formatedDates;
     for (let i = 0; i < formatedDates.length; i++) {
       ngTransactions[i] = groupedTransactions.reduce(function (sum, record) {
         return record.date !== _dates[i] ? sum : sum + record.amount;
@@ -151,7 +159,7 @@ export class TransactionsService {
   }
 
   calculateAcumulatedByCategoires(categories, transactions) {
-    let amountAcomulated: any[] = [];
+    const amountAcomulated: any[] = [];
 
     for (let i = 0; i < categories.length; i++) {
       let activityAmount = 0;
@@ -166,8 +174,8 @@ export class TransactionsService {
   }
 
   getCategoriesOfThisMonth(categories, transactions) {
-    let pieChartLabels: any[] = [];
-    let currentMonth = new Date().getMonth() + 1;
+    const pieChartLabels: any[] = [];
+    const currentMonth = new Date().getMonth() + 1;
     for (let i = 0; i < transactions.length; i++) {
       let monthRecorded = new Date(transactions[i].date).getMonth() + 1;
       for (let j = 0; j < categories.length; j++) {
@@ -183,8 +191,8 @@ export class TransactionsService {
   }
 
   calculateAcumulatedByCategoriesOfThisMonth(categories, transactions) {
-    let pieChartData: any[] = [];
-    let currentMonth = new Date().getMonth() + 1;
+    const pieChartData: any[] = [];
+    const currentMonth = new Date().getMonth() + 1;
 
     for (let i = 0; i < categories.length; i++) {
       let activityAmount = 0;
@@ -205,10 +213,10 @@ export class TransactionsService {
   }
 
   getBalance(formatedDates, acumulatedByDate) {
-    let currentDate = new Date();
+    const currentDate = new Date();
     let amountAcumulated = -1;
     for (let i = 0; i < acumulatedByDate.length; i++) {
-      let formatedDate = new Date(formatedDates[i]);
+      const formatedDate = new Date(formatedDates[i]);
       if (currentDate.getTime() >= formatedDate.getTime()) {
         amountAcumulated = acumulatedByDate[i];
       }

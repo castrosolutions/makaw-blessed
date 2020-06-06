@@ -39,7 +39,14 @@
   },
 
   "dashboard": {
-    "Welcome": "Welcome"
+    "welcome": "Welcome",
+    "savings": "Your current savings",
+    "yourScore": "You save",
+    "yourVeryGoodScore": "You save",
+    "badScore": "less than a person with the same characteristics",
+    "goodScore": "more than a person with the same characteristics",
+    "veryGoodScore": "times more than a person with the same characteristics",
+    "averageScore": "the same as the average"
   },
 
   "transactions": {
@@ -170,7 +177,6 @@
   "Description": "Description",
   "Amount": "Amount",
   "days": "Days",
-
   "Dashboard": "Dashboard",
   "Feed": "Feed",
   "Chat": "Chat",

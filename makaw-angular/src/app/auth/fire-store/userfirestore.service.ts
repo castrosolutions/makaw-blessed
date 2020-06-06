@@ -1,10 +1,10 @@
-import { Injectable } from "@angular/core";
-import { AngularFirestore } from "@angular/fire/firestore";
-import { catchError } from "rxjs/operators";
-import { throwError } from "rxjs";
+import { Injectable } from '@angular/core';
+import { AngularFirestore } from '@angular/fire/firestore';
+import { catchError, map } from 'rxjs/operators';
+import { throwError } from 'rxjs';
 
 @Injectable({
-  providedIn: "root",
+  providedIn: 'root',
 })
 export class UserfirestoreService {
   // All products
@@ -17,7 +17,10 @@ export class UserfirestoreService {
     .pipe(catchError(this.handleError));
 
   getUsers() {
-    return this.angularFireStore.collection(`users`).snapshotChanges();
+    return this.angularFireStore
+      .collection(`users`)
+      .valueChanges()
+      .pipe(catchError(this.handleError));
   }
 
   getUserById(uId) {
@@ -34,6 +37,13 @@ export class UserfirestoreService {
 
   editUser(user) {
     return this.angularFireStore.doc(`users/${user.id}`).update(user);
+  }
+
+  editUserField(id, fields) {
+    return this.angularFireStore
+      .collection(`users`)
+      .doc(`${id}`)
+      .update(fields);
   }
 
   deleteUser(user) {
