@@ -32,6 +32,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
 
   public loading = false;
   public ready = false;
+  public requestSavingTarget = false;
   public transactionsLoaded = false;
   public isUpdating$: Observable<boolean>;
   public transaction$: Observable<Transaction[]>;
@@ -200,6 +201,10 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     dialogRef.afterClosed().subscribe((result) => {
       if (result.event === 'Request') this.getPredictions(result.data);
     });
+  }
+
+  requestTarget() {
+    this.requestSavingTarget = true;
   }
 
   deletePTransaction(ptransaction: Transaction) {

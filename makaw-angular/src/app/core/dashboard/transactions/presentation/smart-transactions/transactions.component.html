@@ -40,6 +40,7 @@
   [gradient]="'yellow-gradient'"
   [icon]="'flag'"
   [text]="'transactions.setTarget'"
+  (click)="requestTarget()"
 ></makaw-card-button>
 <h2 *ngIf="predictions">
   {{ 'transactions.predictionsNextYear' | translate }}
@@ -57,6 +58,7 @@
           <makaw-areachart [transaction$]="transaction$"></makaw-areachart>
           <makaw-balance
             [transaction$]="transaction$"
+            [requestTarget]="requestSavingTarget"
             (balanceOutput)="setBalance($event)"
           ></makaw-balance>
         </div>

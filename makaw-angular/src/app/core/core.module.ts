@@ -43,10 +43,11 @@ import { TransactionsService } from './dashboard/transactions/core/functions/tra
 import { PeriodicTransactionsManager } from './dashboard/transactions/core/functions/periodic-transactions-manager.service';
 import { CloudFunctions } from './dashboard/transactions/core/services/cloud-functions/cloud-functions.service';
 import { MachineLearningModalComponent } from './dashboard/transactions/presentation/machine-learning-modal/machine-learning-modal.component';
-import { BalanceComponent } from './dashboard/transactions/presentation/balance/balance.component';
+import { BalanceComponent } from './dashboard/transactions/presentation/balance/balance-component/balance.component';
 import { ScoreManager } from './dashboard/core/functions/score-manager.service';
 import { DashboardFacade } from './dashboard/abstraction/dashboard.facade';
 import { DashboardState } from './dashboard/core/state/dashboard.state';
+import { SetTargetModalComponent } from './dashboard/transactions/presentation/balance/set-target-modal/set-target-modal.component';
 //Services
 
 @NgModule({
@@ -72,6 +73,7 @@ import { DashboardState } from './dashboard/core/state/dashboard.state';
     PeriodicTransactionCreationModalComponent,
     MachineLearningModalComponent,
     BalanceComponent,
+    SetTargetModalComponent,
   ],
   imports: [
     CommonModule,

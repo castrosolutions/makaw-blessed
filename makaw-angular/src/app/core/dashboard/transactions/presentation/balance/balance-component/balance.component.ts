@@ -6,11 +6,14 @@ import {
   ChangeDetectionStrategy,
   EventEmitter,
   OnDestroy,
+  OnChanges,
 } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { DateManagerService } from 'src/app/shared/services/date-manager/date-manager.service';
-import { TransactionsService } from '../../core/functions/transactions.service';
+import { TransactionsService } from '../../../core/functions/transactions.service';
 import { takeUntil } from 'rxjs/operators';
+import { MatDialog } from '@angular/material';
+import { SetTargetModalComponent } from '../set-target-modal/set-target-modal.component';
 
 @Component({
   selector: 'makaw-balance',
@@ -18,16 +21,18 @@ import { takeUntil } from 'rxjs/operators';
   styleUrls: ['./balance.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BalanceComponent implements OnInit, OnDestroy {
+export class BalanceComponent implements OnInit, OnDestroy, OnChanges {
   public balance: number;
   public transactions;
   private destroyed$ = new Subject();
   @Input() transaction$: Observable<any[]>;
+  @Input() requestTarget: boolean;
   @Output() balanceOutput = new EventEmitter<any>();
 
   constructor(
     private readonly transactionCalculationLibrary: TransactionsService,
-    private readonly datesManagerLibrary: DateManagerService
+    private readonly datesManagerLibrary: DateManagerService,
+    public dialog: MatDialog
   ) {}
 
   ngOnInit() {
@@ -37,6 +42,25 @@ export class BalanceComponent implements OnInit, OnDestroy {
         this.transactions = transactions;
         this.calculateBalance();
       });
+    console.log(this.requestTarget);
+  }
+
+  ngOnChanges(): void {
+    if (this.requestTarget) {
+      const dataSentToModal: any = {};
+      dataSentToModal.action = 'Request';
+      dataSentToModal.msg = 'transactions.calculatePredictions';
+      dataSentToModal.loaded = false;
+      const dialogRef = this.dialog.open(SetTargetModalComponent, {
+        width: '700px',
+        data: dataSentToModal,
+      });
+
+      //   dialogRef.afterClosed().subscribe((result) => {
+      //     if (result.event === 'Request') this.getPredictions(result.data);
+      //   });
+      // }
+    }
   }
 
   ngOnDestroy() {
