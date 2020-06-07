@@ -34,7 +34,7 @@
 
       <!-- Action Column -->
 
-      <ng-container matColumnDef="action">
+      <ng-container *ngIf="showActions" matColumnDef="action">
         <th mat-header-cell *matHeaderCellDef>
           {{ actions.title | translate }}
         </th>
@@ -63,6 +63,7 @@
       <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
     </table>
     <a
+      *ngIf="showActions"
       mat-button
       class="main-gradient-color btn-cmp floating-button"
       (click)="createRow()"

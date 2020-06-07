@@ -83,6 +83,8 @@ export class BalanceComponent implements OnInit, OnDestroy, OnChanges {
       transactionsFormated
     );
 
+    debugger;
+
     this.balance = this.transactionCalculationLibrary.getBalance(
       this.transactionCalculationLibrary.groupByDates(this.transactions),
       acumulatedByDates

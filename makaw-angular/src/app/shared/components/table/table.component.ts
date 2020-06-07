@@ -27,6 +27,7 @@ export class TableComponent implements OnInit {
   @Input() receivedColumns: any[];
   @Input() receivedRows: Observable<any[]>;
   @Input() actions;
+  @Input() showActions: boolean;
   @Output() deletedRow = new EventEmitter<any>();
   @Output() updatedRow = new EventEmitter<any>();
   @Output() newRow = new EventEmitter<any>();
@@ -42,9 +43,17 @@ export class TableComponent implements OnInit {
 
   ngOnInit() {
     const displayColumnsReceived = this.receivedColumns.map(({ name }) => name);
-    this.displayedColumns = displayColumnsReceived.concat(
-      this.displayedColumns
-    );
+    // if (this.showActions) {
+    //   this.displayedColumns = displayColumnsReceived.concat(
+    //     this.displayedColumns
+    //   );
+    // } else this.displayedColumns = displayColumnsReceived;
+
+    this.displayedColumns = this.showActions
+      ? (this.displayedColumns = displayColumnsReceived.concat(
+          this.displayedColumns
+        ))
+      : displayColumnsReceived;
 
     // Receiving rows
     this.receivedRows.subscribe((rows) => {
