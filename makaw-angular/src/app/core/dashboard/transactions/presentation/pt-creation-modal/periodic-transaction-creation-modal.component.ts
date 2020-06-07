@@ -164,7 +164,7 @@ export class PeriodicTransactionCreationModalComponent
         Validators.compose([Validators.required, Validators.maxLength(32)])
       ),
       startAt: new FormControl(
-        this.data.startAt ? this.data.startAt : '',
+        this.data.startAt ? new Date(this.data.startAt) : '',
         Validators.compose([Validators.required, Validators.maxLength(32)])
       ),
       each: new FormControl(
@@ -172,7 +172,7 @@ export class PeriodicTransactionCreationModalComponent
         Validators.compose([Validators.required, Validators.maxLength(32)])
       ),
       endAt: new FormControl(
-        this.data.endAt ? this.data.endAt : '',
+        this.data.endAt ? new Date(this.data.endAt) : '',
         Validators.compose([Validators.required, Validators.maxLength(32)])
       ),
     });

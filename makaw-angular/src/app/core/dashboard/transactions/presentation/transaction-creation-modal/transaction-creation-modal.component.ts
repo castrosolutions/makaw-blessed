@@ -52,7 +52,7 @@ export class TransactionCreationModalComponent {
         Validators.compose([Validators.required, Validators.maxLength(32)])
       ),
       date: new FormControl(
-        data.date ? data.date : '',
+        data.date ? new Date(data.date) : '',
         Validators.compose([Validators.required, Validators.maxLength(32)])
       ),
     });

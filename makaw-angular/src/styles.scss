@@ -17,6 +17,7 @@ $blue-soft-color: linear-gradient(to right bottom, #00bfff, #4a7ebb);
 $green-color: linear-gradient(to right bottom, #59cd42, #12c974);
 $error-color: linear-gradient(to right bottom, #f5372a, #ff4081);
 $button-color-1: linear-gradient(to right, #5985ff, #584cd1);
+$yellow-color: linear-gradient(to right, #ffb40b, #c99c12);
 
 @font-face {
   font-family: 'MyFont';
@@ -113,6 +114,11 @@ html {
 .insta-gradient:hover,
 .insta-gradient {
   background-image: $insta-color;
+}
+
+.yellow-gradient:hover,
+.yellow-gradient {
+  background-image: $yellow-color;
 }
 
 .main-color-left {

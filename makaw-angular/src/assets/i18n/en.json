@@ -98,7 +98,8 @@
     "infoFuture": "Tap on the points of the linear graph to see your maximum savings in future dates",
     "calculatePredictions": "Artificial Intelligence predictions",
     "predictionsNextYear": "Savings predictions for next year",
-    "savings": "Savings"
+    "savings": "Savings",
+    "setTarget": "Set savings goal"
   },
 
   "charts": {

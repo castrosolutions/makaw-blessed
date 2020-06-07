@@ -98,7 +98,8 @@
     "infoFuture": "Toca sobre los puntos del grafico lineal para ver tu máximo ahorro en las próximas fechas",
     "calculatePredictions": "Predicciones con Inteligencia Artificial",
     "predictionsNextYear": "Predicciones de ahorro para el próximo año",
-    "savings": "Ahorros"
+    "savings": "Ahorros",
+    "setTarget": "Establecer objetivo de ahorro"
   },
 
   "charts": {

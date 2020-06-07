@@ -31,9 +31,15 @@
 ></makaw-card-button>
 <makaw-card-button
   [gradient]="'green-gradient'"
-  [icon]="'analytics'"
+  [icon]="'psychology'"
   [text]="'transactions.calculatePredictions'"
   (click)="requestPrediction($event)"
+></makaw-card-button>
+<makaw-card-button
+  *ngIf="showFutureTransactions"
+  [gradient]="'yellow-gradient'"
+  [icon]="'flag'"
+  [text]="'transactions.setTarget'"
 ></makaw-card-button>
 <h2 *ngIf="predictions">
   {{ 'transactions.predictionsNextYear' | translate }}
