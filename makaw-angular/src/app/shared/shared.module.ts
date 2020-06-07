@@ -26,6 +26,7 @@ import {
   MatSelectModule,
   MatTabsModule,
   MAT_DATE_LOCALE,
+  MatSliderModule,
 } from '@angular/material';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { DialogBoxComponent } from './components/dialog-box/dialog-box.component';
@@ -72,6 +73,7 @@ import { CardButtonComponent } from './components/card-button/card-button.compon
     MatCardModule,
     MatPaginatorModule,
     MatSelectModule,
+    MatSliderModule,
     MatTabsModule,
     TranslateModule,
     HttpClientModule,
@@ -103,6 +105,7 @@ import { CardButtonComponent } from './components/card-button/card-button.compon
     MatButtonToggleModule,
     MatToolbarModule,
     MatSidenavModule,
+    MatSliderModule,
     MatInputModule,
     MatButtonModule,
     MatIconModule,

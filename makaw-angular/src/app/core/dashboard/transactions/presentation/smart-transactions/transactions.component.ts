@@ -6,7 +6,7 @@ import {
   EventEmitter,
 } from '@angular/core';
 import { TransactionsFacade } from '../../abstraction/transactions-facade';
-import { Observable, Subject, from } from 'rxjs';
+import { Observable, Subject, from, BehaviorSubject } from 'rxjs';
 import { Transaction } from '../../model/transaction';
 import { MatDialog } from '@angular/material';
 import { TransactionCreationModalComponent } from '../transaction-creation-modal/transaction-creation-modal.component';
@@ -32,7 +32,8 @@ export class TransactionsComponent implements OnInit, OnDestroy {
 
   public loading = false;
   public ready = false;
-  public requestSavingTarget = false;
+  public openGoalsModal = new BehaviorSubject<boolean>(false);
+  public requestSavingTarget$ = this.openGoalsModal.asObservable();
   public transactionsLoaded = false;
   public isUpdating$: Observable<boolean>;
   public transaction$: Observable<Transaction[]>;
@@ -158,7 +159,6 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     dialogRef.afterClosed().subscribe((result) => {
       if (result.event === 'Create')
         this.transactionsFacade.addPTransaction(result.data);
-      debugger;
     });
   }
 
@@ -204,7 +204,11 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   }
 
   requestTarget() {
-    this.requestSavingTarget = true;
+    this.openGoalsModal.next(true);
+  }
+
+  closeModal() {
+    this.openGoalsModal.next(false);
   }
 
   deletePTransaction(ptransaction: Transaction) {

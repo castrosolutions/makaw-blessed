@@ -107,6 +107,7 @@ import { SetTargetModalComponent } from './dashboard/transactions/presentation/b
     TransactionDeleteModalComponent,
     PeriodicTransactionCreationModalComponent,
     MachineLearningModalComponent,
+    SetTargetModalComponent,
   ],
 })
 export class CoreModule {}

@@ -1,1 +1,74 @@
-<p>set-target-modal works!</p>
+<form [formGroup]="setTargetForm" (ngSubmit)="onSubmit()">
+  <div mat-dialog-content>
+    <div class="bootstrap-wrapper">
+      <div class="container">
+        <h1 class="mat-display-1">
+          {{ headerMessage | translate }}
+        </h1>
+        <div class="my-entry-container">
+          <!-- DATE -->
+          <mat-form-field appearance="outline">
+            <input
+              matInput
+              [matDatepicker]="picker"
+              formControlName="date"
+              placeholder="{{ today | date: 'dd/MM/yyyy' }}"
+              autocomplete="off"
+              [min]="today"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker"
+            ></mat-datepicker-toggle>
+            <mat-datepicker [startAt]="today" #picker></mat-datepicker>
+          </mat-form-field>
+          <p
+            *ngIf="setTargetForm.get('date').value !== ''"
+            class="mat-body-strong"
+          >
+            Para la fecha:
+            {{ setTargetForm.get('date').value | date: 'dd/MM/yyyy' }} lo maximo
+            que puedes ahorrar (Sin gastos variables) es {{ maximumSavings }} €
+          </p>
+
+          <p class="mat-body-strong">
+            Selecciona la cantidad que quieres ahorrar para esa fecha
+          </p>
+          <mat-slider
+            [disabled]="setTargetForm.get('date').value == ''"
+            [thumbLabel]="true"
+            formControlName="savings"
+            [max]="maximumSavings"
+          ></mat-slider>
+
+          <div *ngIf="rate">
+            <p class="mat-body-strong">
+              Estarias ahorrando un {{ rate | percent }} de tu maximo ahorro
+            </p>
+            <p class="mat-body-strong">
+              Podrías gastar en gastos variables un total de
+              {{ expenseNet | number: '1.1-2' }}€
+            </p>
+            <p>{{ monthly | number: '1.1-2' }}€ al mes</p>
+            <p>{{ daily | number: '1.1-2' }}€ al dia</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div mat-dialog-actions>
+    <button
+      mat-button
+      (click)="closeDialog()"
+      class="let-spacing-1 btn-small btn-component error-gradient"
+    >
+      {{ 'transactions.exit' | translate }}
+    </button>
+
+    <p *ngIf="rate" class="mat-small">
+      En próximas versiones de Makaw, almacenaremos tus objetivos de ahorro y te
+      ayudaremos a llevar un mejor control, avisándote cuando estés cerca de
+      llegar a tu gasto máximo mensual y/o cuando lo hayas sobrepasado.
+    </p>
+  </div>
+</form>

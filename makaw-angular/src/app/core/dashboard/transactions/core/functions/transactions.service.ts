@@ -223,4 +223,17 @@ export class TransactionsService {
     }
     return amountAcumulated;
   }
+
+  getBalanceSpecificDay(dataSet, specificDay) {
+    const currentDate = new Date(specificDay);
+    let amountAcumulated = -1;
+    for (let i = 0; i < dataSet.length; i++) {
+      const formatedDate = new Date(dataSet[i].date);
+      if (currentDate.getTime() >= formatedDate.getTime()) {
+        amountAcumulated = dataSet[i].amount;
+      }
+    }
+
+    return amountAcumulated;
+  }
 }

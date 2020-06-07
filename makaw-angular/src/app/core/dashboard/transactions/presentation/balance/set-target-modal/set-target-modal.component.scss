@@ -1,0 +1,37 @@
+@import '../../../../../../app.component.scss';
+
+$color-error: #ff4081;
+
+.my-entry-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.toggle-button-style {
+  margin: auto;
+  border-radius: 25px;
+}
+
+.title {
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.error {
+  color: $color-error;
+}
+
+.nodisplay {
+  display: none;
+}
+
+::ng-deep .mat-accent .mat-slider-thumb {
+  background-image: linear-gradient(to right, #4268d3, #584cd1);
+}
+::ng-deep .mat-accent .mat-slider-thumb-label {
+  background-image: linear-gradient(to right, #4268d3, #584cd1);
+}
+
+::ng-deep .mat-accent .mat-slider-track-fill {
+  background-image: linear-gradient(to right, #4268d3, #584cd1);
+}

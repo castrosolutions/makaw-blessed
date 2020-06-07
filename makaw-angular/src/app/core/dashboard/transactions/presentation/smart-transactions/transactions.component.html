@@ -58,8 +58,9 @@
           <makaw-areachart [transaction$]="transaction$"></makaw-areachart>
           <makaw-balance
             [transaction$]="transaction$"
-            [requestTarget]="requestSavingTarget"
+            [requestTarget$]="requestSavingTarget$"
             (balanceOutput)="setBalance($event)"
+            (closeModal)="closeModal()"
           ></makaw-balance>
         </div>
         <div class="col-lg-8">

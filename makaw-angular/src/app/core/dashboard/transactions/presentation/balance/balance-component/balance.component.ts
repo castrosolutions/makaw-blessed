@@ -17,14 +17,14 @@ import { SetTargetModalComponent } from '../set-target-modal/set-target-modal.co
 
 const TABLE_BALANCE_HEADERS = [
   {
+    name: 'date',
+    displayName: 'transactions.Date',
+    type: 'date',
+  },
+  {
     name: 'amount',
     displayName: 'transactions.Amount',
     type: 'number',
-  },
-  {
-    name: 'dateFormated',
-    displayName: 'transactions.Date',
-    type: 'FormatedDates',
   },
 ];
 @Component({
@@ -33,10 +33,11 @@ const TABLE_BALANCE_HEADERS = [
   styleUrls: ['./balance.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BalanceComponent implements OnInit, OnDestroy, OnChanges {
+export class BalanceComponent implements OnInit, OnDestroy {
   @Input() transaction$: Observable<any[]>;
-  @Input() requestTarget: boolean;
+  @Input() requestTarget$: Observable<boolean>;
   @Output() balanceOutput = new EventEmitter<any>();
+  @Output() closeModal = new EventEmitter<any>();
 
   public balance: number;
   public transactions;
@@ -61,25 +62,25 @@ export class BalanceComponent implements OnInit, OnDestroy, OnChanges {
         this.transactions = transactions;
         this._calculateBalance();
       });
-    console.log(this.requestTarget);
-  }
 
-  ngOnChanges(): void {
-    if (this.requestTarget) {
-      const dataSentToModal: any = {};
-      dataSentToModal.action = 'Request';
-      dataSentToModal.msg = 'transactions.calculatePredictions';
-      dataSentToModal.loaded = false;
-      const dialogRef = this.dialog.open(SetTargetModalComponent, {
-        width: '700px',
-        data: dataSentToModal,
-      });
+    this.requestTarget$.subscribe((openModal) => {
+      if (openModal) {
+        const dataSentToModal: any = {};
+        const dataSet = JSON.parse(JSON.stringify(this.dataSet));
+        dataSentToModal.dataSet = dataSet;
+        dataSentToModal.action = 'Set Goal';
+        dataSentToModal.msg = 'transactions.setTarget';
+        dataSentToModal.loaded = false;
+        const dialogRef = this.dialog.open(SetTargetModalComponent, {
+          width: '1000px',
+          data: dataSentToModal,
+        });
 
-      //   dialogRef.afterClosed().subscribe((result) => {
-      //     if (result.event === 'Request') this.getPredictions(result.data);
-      //   });
-      // }
-    }
+        dialogRef.afterClosed().subscribe((result) => {
+          this.closeModal.emit();
+        });
+      }
+    });
   }
 
   ngOnDestroy() {
@@ -88,8 +89,11 @@ export class BalanceComponent implements OnInit, OnDestroy, OnChanges {
   }
 
   private _calculateBalance() {
-    const dates = this.transactionCalculationLibrary.groupAndFormatByDates(
+    const formateddates = this.transactionCalculationLibrary.groupAndFormatByDates(
       this.datesManagerLibrary.datesFormaterByDay,
+      this.transactions
+    );
+    const dates = this.transactionCalculationLibrary.groupByDates(
       this.transactions
     );
     const transactionsFormated = this.transactionCalculationLibrary.transactionsDateFormater(
@@ -98,7 +102,7 @@ export class BalanceComponent implements OnInit, OnDestroy, OnChanges {
     );
 
     const acumulatedByDates = this.transactionCalculationLibrary.calculateAcumulatedByDates(
-      dates,
+      formateddates,
       transactionsFormated
     );
 
@@ -117,11 +121,12 @@ export class BalanceComponent implements OnInit, OnDestroy, OnChanges {
       this.dataSet$.next(this.dataSet);
       return false;
     }
+    this.dataSet = [];
 
     for (let i = 0; i < dates.length; i++) {
       const item = {
-        dateFormated: dates[i],
         amount: acumulated[i],
+        date: dates[i],
       };
       this.dataSet.push(item);
     }
