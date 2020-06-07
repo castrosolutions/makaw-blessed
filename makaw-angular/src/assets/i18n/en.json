@@ -99,7 +99,8 @@
     "calculatePredictions": "Artificial Intelligence predictions",
     "predictionsNextYear": "Savings predictions for next year",
     "savings": "Savings",
-    "setTarget": "Set savings goal"
+    "setTarget": "Set savings goal",
+    "acumulated": "Amount acumulated"
   },
 
   "charts": {

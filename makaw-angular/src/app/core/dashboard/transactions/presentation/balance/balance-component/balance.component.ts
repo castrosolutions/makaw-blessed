@@ -8,13 +8,25 @@ import {
   OnDestroy,
   OnChanges,
 } from '@angular/core';
-import { Observable, Subject } from 'rxjs';
+import { Observable, Subject, BehaviorSubject } from 'rxjs';
 import { DateManagerService } from 'src/app/shared/services/date-manager/date-manager.service';
 import { TransactionsService } from '../../../core/functions/transactions.service';
 import { takeUntil } from 'rxjs/operators';
 import { MatDialog } from '@angular/material';
 import { SetTargetModalComponent } from '../set-target-modal/set-target-modal.component';
 
+const TABLE_BALANCE_HEADERS = [
+  {
+    name: 'amount',
+    displayName: 'transactions.Amount',
+    type: 'number',
+  },
+  {
+    name: 'dateFormated',
+    displayName: 'transactions.Date',
+    type: 'FormatedDates',
+  },
+];
 @Component({
   selector: 'makaw-balance',
   templateUrl: './balance.component.html',
@@ -22,12 +34,19 @@ import { SetTargetModalComponent } from '../set-target-modal/set-target-modal.co
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BalanceComponent implements OnInit, OnDestroy, OnChanges {
-  public balance: number;
-  public transactions;
-  private destroyed$ = new Subject();
   @Input() transaction$: Observable<any[]>;
   @Input() requestTarget: boolean;
   @Output() balanceOutput = new EventEmitter<any>();
+
+  public balance: number;
+  public transactions;
+  private destroyed$ = new Subject();
+
+  public dataSet: any[] = [];
+  public dataSet$ = new BehaviorSubject<any[]>([]);
+  public existDataSet = false;
+  public tableHeaders = TABLE_BALANCE_HEADERS;
+  public titleTableAcumulated = 'transactions.acumulated';
 
   constructor(
     private readonly transactionCalculationLibrary: TransactionsService,
@@ -40,7 +59,7 @@ export class BalanceComponent implements OnInit, OnDestroy, OnChanges {
       .pipe(takeUntil(this.destroyed$))
       .subscribe((transactions) => {
         this.transactions = transactions;
-        this.calculateBalance();
+        this._calculateBalance();
       });
     console.log(this.requestTarget);
   }
@@ -68,7 +87,7 @@ export class BalanceComponent implements OnInit, OnDestroy, OnChanges {
     this.destroyed$.complete();
   }
 
-  private calculateBalance() {
+  private _calculateBalance() {
     const dates = this.transactionCalculationLibrary.groupAndFormatByDates(
       this.datesManagerLibrary.datesFormaterByDay,
       this.transactions
@@ -83,13 +102,31 @@ export class BalanceComponent implements OnInit, OnDestroy, OnChanges {
       transactionsFormated
     );
 
-    debugger;
-
+    this.existDataSet = this._createDataSet(dates, acumulatedByDates);
     this.balance = this.transactionCalculationLibrary.getBalance(
       this.transactionCalculationLibrary.groupByDates(this.transactions),
       acumulatedByDates
     );
 
     this.balanceOutput.emit(this.balance);
+  }
+
+  private _createDataSet(dates, acumulated): boolean {
+    if (dates.length !== acumulated.length || dates.length === 0) {
+      this.dataSet = [];
+      this.dataSet$.next(this.dataSet);
+      return false;
+    }
+
+    for (let i = 0; i < dates.length; i++) {
+      const item = {
+        dateFormated: dates[i],
+        amount: acumulated[i],
+      };
+      this.dataSet.push(item);
+    }
+    this.dataSet = this.dataSet.reverse();
+    this.dataSet$.next(this.dataSet);
+    return true;
   }
 }

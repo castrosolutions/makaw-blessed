@@ -1,0 +1,8 @@
+<div *ngIf="existDataSet" data-aos="zoom-in">
+  <makaw-table
+    [title]="titleTableAcumulated"
+    [receivedColumns]="tableHeaders"
+    [receivedRows]="dataSet$"
+    [showActions]="false"
+  ></makaw-table>
+</div>

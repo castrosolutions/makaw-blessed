@@ -43,11 +43,6 @@ export class TableComponent implements OnInit {
 
   ngOnInit() {
     const displayColumnsReceived = this.receivedColumns.map(({ name }) => name);
-    // if (this.showActions) {
-    //   this.displayedColumns = displayColumnsReceived.concat(
-    //     this.displayedColumns
-    //   );
-    // } else this.displayedColumns = displayColumnsReceived;
 
     this.displayedColumns = this.showActions
       ? (this.displayedColumns = displayColumnsReceived.concat(
@@ -57,6 +52,8 @@ export class TableComponent implements OnInit {
 
     // Receiving rows
     this.receivedRows.subscribe((rows) => {
+      console.log(rows);
+
       this.rows = rows;
       this.myDataSource = new MatTableDataSource<any>(this.rows);
 
