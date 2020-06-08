@@ -140,12 +140,15 @@ export class TransactionsFacade {
         generateUntil
       );
 
-      addedPTransactionWithId.updated = this.ptManager
-        .calculateNext(
-          addedPTransactionWithId.each,
-          oldTransactions[oldTransactions.length - 1].date
-        )
-        .getTime();
+      addedPTransactionWithId.updated =
+        oldTransactions.length > 0
+          ? this.ptManager
+              .calculateNext(
+                addedPTransactionWithId.each,
+                oldTransactions[oldTransactions.length - 1].date
+              )
+              .getTime()
+          : addedPTransactionWithId.startAt;
 
       this.ptransactionsAPI.updatePTransaction(addedPTransactionWithId);
       this.transactionsState.addTransactions(oldTransactions);
