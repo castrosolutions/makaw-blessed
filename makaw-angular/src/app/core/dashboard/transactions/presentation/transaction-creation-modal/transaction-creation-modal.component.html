@@ -46,7 +46,6 @@
             <input
               matInput
               [matDatepicker]="picker"
-              [max]="today"
               formControlName="date"
               placeholder="{{
                 (data.date ? data.date : today) | date: 'dd/MM/yyyy'
