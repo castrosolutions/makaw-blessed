@@ -101,7 +101,14 @@
     "savings": "Savings",
     "setTarget": "Set savings goal",
     "acumulated": "Amount acumulated",
-    "exit": "Exit"
+    "exit": "Exit",
+    "nextImplementations": "In future versions of Makaw, we will store your savings goals and help you keep better control, notifying you when you are close to reaching your maximum monthly expense and / or when you have exceeded it.",
+    "totalExpenses": "You could spend a total of",
+    "youWouldBeSaving": "You would be saving",
+    "ofYourMaximumSaving": "of your maximum savings",
+    "selectTargetAmount": "Select the amount you want to save",
+    "targetDate": "For the date:",
+    "maximumSavings": "the most you can save (no variable costs) is"
   },
 
   "charts": {

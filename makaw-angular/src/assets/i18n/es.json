@@ -101,7 +101,14 @@
     "savings": "Ahorros",
     "setTarget": "Establecer objetivo de ahorro",
     "acumulated": "Cantidad acumulada",
-    "exit": "Salir"
+    "exit": "Salir",
+    "nextImplementations": "En próximas versiones de Makaw, almacenaremos tus objetivos de ahorro y te ayudaremos a llevar un mejor control, avisándote cuando estés cerca de llegar a tu gasto máximo mensual y/o cuando lo hayas sobrepasado.",
+    "totalExpenses": "Podrías gastar en gastos variables un total de",
+    "youWouldBeSaving": "Estarías ahorrando un",
+    "ofYourMaximumSaving": "de tu máximo ahorro",
+    "selectTargetAmount": "Selecciona la cantidad que quieres ahorrar para esa fecha",
+    "targetDate": "Para la fecha:",
+    "maximumSavings": "lo máximo que puedes ahorras (sin gastos variables) es"
   },
 
   "charts": {

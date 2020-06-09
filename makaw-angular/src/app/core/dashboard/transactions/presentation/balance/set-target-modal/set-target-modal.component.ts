@@ -10,6 +10,8 @@ import { takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { TransactionsService } from '../../../core/functions/transactions.service';
 
+const ONE_DAY = 86400000;
+const ONE_MONTH = 2592000000;
 @Component({
   selector: 'makaw-set-target-modal',
   templateUrl: './set-target-modal.component.html',
@@ -21,6 +23,7 @@ export class SetTargetModalComponent implements OnInit, OnDestroy {
   public action: string;
   public headerMessage: string;
   public today = new Date();
+  public dayAfterTomorrow = new Date(this.today.getTime() + ONE_DAY * 2);
   public dataSet;
   public maximumSavings;
   public savings = 0;
@@ -72,7 +75,7 @@ export class SetTargetModalComponent implements OnInit, OnDestroy {
     const c = this.setTargetForm;
     const targetDate = c.get('date').value
       ? new Date(c.get('date').value)
-      : this.today;
+      : this.dayAfterTomorrow;
     const sortedDataSet = this.dataSet.reverse();
     this.maximumSavings = this.transactionCalculationLibrary.getBalanceSpecificDay(
       sortedDataSet,
@@ -94,8 +97,8 @@ export class SetTargetModalComponent implements OnInit, OnDestroy {
     const monthsApart = difference / oneMonth;
 
     this.expenseNet = this.maximumSavings - saving;
-    this.daily = this.expenseNet / daysApart;
-    this.monthly = this.expenseNet / monthsApart;
+    this.daily = daysApart < 1 ? 0 : this.expenseNet / daysApart;
+    this.monthly = monthsApart < 1 ? 0 : this.expenseNet / monthsApart;
   }
 
   public closeDialog() {
