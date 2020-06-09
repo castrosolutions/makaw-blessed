@@ -107,10 +107,12 @@ export class BalanceComponent implements OnInit, OnDestroy {
     );
 
     this.existDataSet = this._createDataSet(dates, acumulatedByDates);
-    this.balance = this.transactionCalculationLibrary.getBalance(
-      this.transactionCalculationLibrary.groupByDates(this.transactions),
-      acumulatedByDates
-    );
+    this.balance = this.existDataSet
+      ? this.transactionCalculationLibrary.getBalance(
+          this.transactionCalculationLibrary.groupByDates(this.transactions),
+          acumulatedByDates
+        )
+      : 0;
 
     this.balanceOutput.emit(this.balance);
   }

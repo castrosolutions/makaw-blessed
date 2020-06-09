@@ -63,8 +63,7 @@ export class DashboardComponent
   }
 
   setBalance(balance: number) {
-    this.balance = balance;
-    this.dashboardFacade.calculateScore(balance);
+    this.dashboardFacade.calculateScore(this.balance, balance);
   }
 
   ngOnDestroy() {

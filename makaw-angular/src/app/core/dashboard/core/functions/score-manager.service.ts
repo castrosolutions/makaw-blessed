@@ -26,34 +26,54 @@ export class ScoreManager {
     this.score$.next(score);
   }
 
-  public calculateScore(currentUserSavings: number) {
-    this.areValuesLoaded(currentUserSavings)
-      ? this._calculateScore(currentUserSavings, this.allSavings$.getValue())
-      : this._waitAndCalculate(currentUserSavings);
+  public calculateScore(
+    previousUserSavings: number,
+    currentUserSavings: number
+  ) {
+    this.areValuesLoaded()
+      ? this._calculateScore(
+          previousUserSavings,
+          currentUserSavings,
+          this.allSavings$.getValue()
+        )
+      : this._waitAndCalculate(previousUserSavings, currentUserSavings);
   }
 
-  private _calculateScore(currentUserSavings: number, globalSavings: number[]) {
+  private _calculateScore(
+    previousUserSavings: number,
+    currentUserSavings: number,
+    globalSavings: number[]
+  ) {
     const savingsFromPeople = globalSavings.filter(
       (saving) => saving !== undefined
     );
-
-    const index = savingsFromPeople.indexOf(currentUserSavings);
+    const index = previousUserSavings
+      ? savingsFromPeople.indexOf(previousUserSavings)
+      : savingsFromPeople.indexOf(currentUserSavings);
     if (index > -1) savingsFromPeople.splice(index, 1);
 
     const peopleAveragesavings = this.average(savingsFromPeople);
     console.log(currentUserSavings / peopleAveragesavings);
 
     this.setScore(currentUserSavings / peopleAveragesavings);
+    this.allSavings$.next([...savingsFromPeople, currentUserSavings]);
   }
 
-  private _waitAndCalculate(currentUserSavings: number) {
+  private _waitAndCalculate(
+    previousUserSavings: number,
+    currentUserSavings: number
+  ) {
     this.allSavings$.pipe(take(2)).subscribe((globalSavings: number[]) => {
       if (globalSavings.length > 0)
-        this._calculateScore(currentUserSavings, globalSavings);
+        this._calculateScore(
+          previousUserSavings,
+          currentUserSavings,
+          globalSavings
+        );
     });
   }
 
-  private areValuesLoaded(savings: number): boolean {
-    return !!savings && this.allSavings$.getValue().length > 0;
+  private areValuesLoaded(): boolean {
+    return this.allSavings$.getValue().length > 0;
   }
 }

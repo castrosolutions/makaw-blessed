@@ -11,6 +11,7 @@ import { DashboardState } from '../core/state/dashboard.state';
 })
 export class DashboardFacade {
   private destroyed$ = new Subject();
+  private uid: any;
 
   constructor(
     private readonly scoreManager: ScoreManager,
@@ -29,13 +30,15 @@ export class DashboardFacade {
       .getStatus()
       .pipe(
         takeUntil(this.destroyed$),
-        switchMap((status) =>
-          this.userService.getUserById(status.uid).valueChanges()
-        )
+        switchMap((status) => {
+          this.uid = status.uid;
+          return this.userService.getUserById(this.uid).valueChanges();
+        })
       )
       .subscribe(
-        (user) => {
+        (user: any) => {
           this.dashboardState.setCurrentUser$(user);
+          this.dashboardState.setBalance$(user.savings);
           this.destroyed$.next();
           this.destroyed$.complete();
         },
@@ -75,7 +78,13 @@ export class DashboardFacade {
     return this.dashboardState.setBalance$(balance);
   }
 
-  calculateScore(currentUserSavings: number) {
-    return this.scoreManager.calculateScore(currentUserSavings);
+  calculateScore(previousUserSavings: number, currentUserSavings: number) {
+    this.setBalance$(currentUserSavings);
+    this.userService.editUserField(this.uid, { savings: currentUserSavings });
+
+    return this.scoreManager.calculateScore(
+      previousUserSavings,
+      currentUserSavings
+    );
   }
 }

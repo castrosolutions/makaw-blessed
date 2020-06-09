@@ -8,15 +8,14 @@
     {{ balance | number: '1.1-2' }} €</span
   >
   <span class="right mat-h2">
-    <span *ngIf="score < 1 && score" class="red">
+    <span *ngIf="score < 1" class="red">
       <span>{{ 'dashboard.yourScore' | translate }} </span>
       <i class="fas fa-arrow-down"></i>
-      {{ score | percent }}
+      {{ 1 - score | percent }}
       {{ 'dashboard.badScore' | translate }}
     </span>
-    <span *ngIf="score == 1" class="red">
+    <span *ngIf="score == 1" class="green">
       <span>{{ 'dashboard.yourScore' | translate }} </span>
-      {{ score | percent }}
       {{ 'dashboard.averageScore' | translate }}
     </span>
 
