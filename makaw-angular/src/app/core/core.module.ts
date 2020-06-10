@@ -7,14 +7,13 @@ import { LanguageTranslationModule } from '../shared/modules/language-translatio
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { NgxLoadingModule } from 'ngx-loading';
 import { HttpClientModule } from '@angular/common/http';
-import { HomeComponent } from './components/home/home.component';
 import { MatCardModule } from '@angular/material/card';
-import { FeedComponent } from './components/feed/feed.component';
+import { FeedComponent } from './feed/feed.component';
 
 import { UsersComponent } from './users/users.component';
 import { ProfileComponent } from './profile/profile.component';
-import { SettingsComponent } from './components/settings/settings.component';
-import { SignOutComponent } from './components/sign-out/sign-out.component';
+import { SettingsComponent } from './settings/settings.component';
+import { SignOutComponent } from './sign-out/sign-out.component';
 import { SharedModule } from '../shared/shared.module';
 import { DashboardComponent } from './dashboard/dashboard-container-component/dashboard.component';
 import { TransactionsComponent } from './dashboard/transactions/presentation/smart-transactions/transactions.component';
@@ -52,7 +51,6 @@ import { SetTargetModalComponent } from './dashboard/transactions/presentation/b
 
 @NgModule({
   declarations: [
-    HomeComponent,
     DashboardComponent,
     FeedComponent,
     ChatComponent,
