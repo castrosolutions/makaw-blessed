@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { FeedComponent } from './feed/feed.component';
+import { FeedComponent } from './feed/components/feed/feed.component';
 import { ChatComponent } from './chat/components/chat/chat.component';
 import { UsersComponent } from './users/users.component';
 import { ProfileComponent } from './profile/profile.component';
@@ -17,9 +17,21 @@ const routes: Routes = [
     component: DashboardComponent,
     canActivate: [AuthenticationGuard],
   },
-  { path: 'feed', component: FeedComponent },
-  { path: 'chat/:id', component: ChatComponent },
-  { path: 'people', component: UsersComponent },
+  {
+    path: 'feed',
+    component: FeedComponent,
+    canActivate: [AuthenticationGuard],
+  },
+  {
+    path: 'chat/:id',
+    component: ChatComponent,
+    canActivate: [AuthenticationGuard],
+  },
+  {
+    path: 'people',
+    component: UsersComponent,
+    canActivate: [AuthenticationGuard],
+  },
   { path: 'profile', component: ProfileComponent },
   { path: 'settings', component: SettingsComponent },
   { path: 'sign-out', component: SignOutComponent },

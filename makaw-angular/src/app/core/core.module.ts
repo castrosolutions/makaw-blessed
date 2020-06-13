@@ -8,7 +8,7 @@ import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { NgxLoadingModule } from 'ngx-loading';
 import { HttpClientModule } from '@angular/common/http';
 import { MatCardModule } from '@angular/material/card';
-import { FeedComponent } from './feed/feed.component';
+import { FeedComponent } from './feed/components/feed/feed.component';
 
 import { UsersComponent } from './users/users.component';
 import { ProfileComponent } from './profile/profile.component';
@@ -47,6 +47,7 @@ import { ScoreManager } from './dashboard/core/functions/score-manager.service';
 import { DashboardFacade } from './dashboard/abstraction/dashboard.facade';
 import { DashboardState } from './dashboard/core/state/dashboard.state';
 import { SetTargetModalComponent } from './dashboard/transactions/presentation/balance/set-target-modal/set-target-modal.component';
+import { FeedDetailComponent } from './feed/components/feed-detail/feed-detail.component';
 //Services
 
 @NgModule({
@@ -72,6 +73,7 @@ import { SetTargetModalComponent } from './dashboard/transactions/presentation/b
     MachineLearningModalComponent,
     BalanceComponent,
     SetTargetModalComponent,
+    FeedDetailComponent,
   ],
   imports: [
     CommonModule,

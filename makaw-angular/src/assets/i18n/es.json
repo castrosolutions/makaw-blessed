@@ -123,6 +123,12 @@
     "plcholder": "Escribe un nombre, su usuario o una ciudad"
   },
 
+  "feed": {
+    "newPost": "Comparte una publicación",
+    "placeHolder": "Escribe aquí",
+    "comments": "Comentarios"
+  },
+
   "profile": {
     "edit": "Editar Perfil",
     "publications": "Publicaciones",

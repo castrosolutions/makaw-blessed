@@ -1,0 +1,26 @@
+textarea:focus {
+  outline: none;
+}
+
+.comments-section {
+  margin-bottom: 3em;
+}
+
+.comment-input {
+  width: 98%;
+  border-radius: 1.5em;
+  font-size: 1em;
+  padding: 1em;
+  resize: none;
+  min-height: 3em;
+  max-height: 10em;
+  font-family: inherit;
+}
+
+.float-right {
+  float: right;
+}
+
+::ng-deep .mat-expansion-panel:not([class*='mat-elevation-z']) {
+  box-shadow: none;
+}

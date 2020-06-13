@@ -123,6 +123,12 @@
     "plcholder": "Type a name an user or a city"
   },
 
+  "feed": {
+    "newPost": "Share a post",
+    "placeHolder": "Type here",
+    "comments": "Comments"
+  },
+
   "profile": {
     "edit": "Edit Profile",
     "publications": "Publications",

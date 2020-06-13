@@ -1,0 +1,47 @@
+<mat-form-field class="mat-elevation-z8 searcher">
+  <mat-label>{{ 'feed.newPost' | translate }}</mat-label>
+  <mat-icon matPrefix>post_add</mat-icon>
+  <input
+    matInput
+    placeholder="{{ 'feed.placeHolder' | translate }}"
+    [(ngModel)]="inputVar"
+    autofocus
+  />
+</mat-form-field>
+<hr />
+
+<ngx-loading
+  [show]="!posts$"
+  [config]="{ backdropBorderRadius: '14px' }"
+></ngx-loading>
+
+<div *ngIf="posts$ | async as posts">
+  <div class="cont">
+    <mat-card
+      class="mat-elevation-z8 marto10 marbo10 card-feed reset-padding abstract-btn"
+      *ngFor="let post of posts; let i = index"
+    >
+      <mat-card-header class="header-card">
+        <mat-card-title class="color-black">{{ post.title }} </mat-card-title>
+        <mat-card-subtitle>{{ post.author }}</mat-card-subtitle>
+      </mat-card-header>
+      <div class="content-card">
+        <mat-card-content>
+          <ng-container>
+            <div class="text-content">
+              <span class="marginleft10 mat-body-2 overscroll"
+                >{{ post.content }}
+              </span>
+            </div>
+            <makaw-feed-detail
+              [postId]="post.id"
+              (sendComment)="sendComment($event)"
+              (sendLikeEvent)="sendLikeEvent($event)"
+            ></makaw-feed-detail>
+            <br />
+          </ng-container>
+        </mat-card-content>
+      </div>
+    </mat-card>
+  </div>
+</div>
