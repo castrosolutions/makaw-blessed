@@ -28,7 +28,7 @@ export class FeedComponent implements OnInit {
 
   posts$ = this.feedService.posts$.pipe(
     catchError((err) => {
-      console.log('rosa melano ', err);
+      console.log('Error ', err);
       this.errorMessageSubject.next(err);
       return EMPTY;
     })

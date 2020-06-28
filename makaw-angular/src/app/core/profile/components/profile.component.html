@@ -43,19 +43,8 @@
     </span> -->
     <span class="mat-h2 user"> {{ user.firstName }} {{ user.lastName }}</span>
     <span class="mat-h2 description"
-      >{{ user.description || "This is my wondeful description" }}
+      >{{ user.description || 'This is my wondeful description' }}
     </span>
-  </section>
-  <section class="content">
-    <mat-tab-group mat-align-tabs="center">
-      <mat-tab label="{{ 'profile.media' | translate }}">
-        {{ "profile.media" | translate }}
-      </mat-tab>
-      <mat-tab label="{{ 'profile.publications' | translate }}">
-        {{ "profile.publications" | translate }}
-      </mat-tab>
-      <!-- <mat-tab label="Third"> {{"profile."}} </mat-tab> -->
-    </mat-tab-group>
   </section>
 
   <!-- <div *ngIf="!croppedImage">
@@ -82,3 +71,55 @@
     (loadImageFailed)="loadImageFailed()"
   ></image-cropper> -->
 </mat-card>
+<section class="content">
+  <div *ngIf="posts$ | async as posts">
+    <div class="post_content">
+      <mat-card
+        *ngFor="let post of posts; let i = index"
+        class="mat-elevation-z8 marto10 marbo10 card-feed reset-padding abstract-btn"
+        data-aos-mirror="false"
+        data-aos-once="true"
+        data-aos="fade-right"
+      >
+        <mat-card-header class="header-card">
+          <mat-card-title class="color-black">{{ post.title }} </mat-card-title>
+
+          <mat-card-subtitle
+            ><span class="timestamp">{{
+              post.date | date: 'HH:mm - dd/MM/yyyy'
+            }}</span></mat-card-subtitle
+          >
+        </mat-card-header>
+
+        <div class="content-card">
+          <mat-card-content>
+            <ng-container>
+              <div class="text-content">
+                <span class="marginleft10 mat-body-2 overscroll"
+                  >{{ post.content }}
+                </span>
+              </div>
+              <makaw-feed-detail
+                [postId]="post.id"
+                [user]="user"
+                (sendComment)="sendComment($event)"
+                (sendLikeEvent)="sendLikeEvent($event)"
+                (sendUnlikeEvent)="sendUnlikeEvent($event)"
+              ></makaw-feed-detail>
+              <br />
+            </ng-container>
+          </mat-card-content>
+        </div>
+        <div class="delete-container">
+          <button
+            mat-button
+            class="error-gradient btn-delete-post action-button"
+            (click)="deletePost(post)"
+          >
+            {{ 'feed.delete' | translate }}
+          </button>
+        </div>
+      </mat-card>
+    </div>
+  </div>
+</section>

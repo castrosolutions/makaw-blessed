@@ -1,4 +1,9 @@
-@import "../../app.component.scss";
+@import '../../../app.component.scss';
+
+.card-feed {
+  width: 100%;
+  position: relative;
+}
 
 .cover-page {
   height: 30vh;
@@ -7,14 +12,28 @@
   border-color: white;
   overflow: hidden;
 }
+
 .cover-page__image {
   background-size: cover;
 }
+
+.delete-container {
+  position: absolute;
+  top: 1em;
+  right: 1.2em;
+}
+
 .lower_filler {
   position: relative;
   height: 13vh;
   width: 100%;
   background-color: #ffffff;
+}
+
+.post_content {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
 }
 
 .profile_page {
@@ -31,6 +50,13 @@
   border-style: solid;
   border-width: 5px;
   border-color: white;
+}
+
+.timestamp {
+  margin-left: 1.2em;
+  font-size: 11px;
+  padding: 0 15px 0 0;
+  color: #999;
 }
 
 .information {

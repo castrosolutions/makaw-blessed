@@ -19,6 +19,13 @@ export class FeedService {
     .valueChanges({ idField: 'id' })
     .pipe(catchError(this.handleError));
 
+  getUserPost(user: string) {
+    return this.angularFireStore
+      .collection(`posts`, (ref) => ref.where('owner', '==', user))
+      .valueChanges({ idField: 'id' })
+      .pipe(catchError(this.handleError));
+  }
+
   createPost(post) {
     return this.angularFireStore.collection(`posts`).add(post);
   }

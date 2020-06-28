@@ -3,7 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { FeedComponent } from './feed/components/feed/feed.component';
 import { ChatComponent } from './chat/components/chat/chat.component';
 import { UsersComponent } from './users/users.component';
-import { ProfileComponent } from './profile/profile.component';
+import { ProfileComponent } from './profile/components/profile.component';
 import { SettingsComponent } from './settings/settings.component';
 import { SignOutComponent } from './sign-out/sign-out.component';
 import { DashboardComponent } from './dashboard/dashboard-container-component/dashboard.component';

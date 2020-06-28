@@ -11,7 +11,7 @@ import { MatCardModule } from '@angular/material/card';
 import { FeedComponent } from './feed/components/feed/feed.component';
 
 import { UsersComponent } from './users/users.component';
-import { ProfileComponent } from './profile/profile.component';
+import { ProfileComponent } from './profile/components/profile.component';
 import { SettingsComponent } from './settings/settings.component';
 import { SignOutComponent } from './sign-out/sign-out.component';
 import { SharedModule } from '../shared/shared.module';
