@@ -2,21 +2,29 @@ import { Injectable } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/firestore';
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
-import { Comment, Post } from '../models/feed-model';
+import { Comment, Post, Like } from '../models/feed-model';
 
+const DAY = 86400000;
 @Injectable({
   providedIn: 'root',
 })
 export class FeedService {
+  private last24hours = new Date().getTime() - DAY;
   constructor(private angularFireStore: AngularFirestore) {}
 
   posts$ = this.angularFireStore
-    .collection(`posts`)
+    .collection(`posts`, (ref) =>
+      ref.where('date', '>=', this.last24hours).orderBy('date', 'desc')
+    )
     .valueChanges({ idField: 'id' })
     .pipe(catchError(this.handleError));
 
   createPost(post) {
-    return this.angularFireStore.collection(`posts/${post.Id}/`).add(post);
+    return this.angularFireStore.collection(`posts`).add(post);
+  }
+
+  deletePost(postId: string) {
+    return this.angularFireStore.collection(`posts`).doc(postId).delete();
   }
 
   commentPost(postId: string, comment: Comment) {
@@ -24,6 +32,20 @@ export class FeedService {
       .collection(`posts/${postId}/comments`)
       .doc(`${comment.date}`)
       .set(comment);
+  }
+
+  likePost(postId: string, like: Like) {
+    return this.angularFireStore
+      .collection(`posts/${postId}/likes`)
+      .doc(`${like.uid}`)
+      .set(like);
+  }
+
+  unlikePost(postId: string, like: Like) {
+    return this.angularFireStore
+      .collection(`posts/${postId}/likes`)
+      .doc(`${like.uid}`)
+      .delete();
   }
 
   // Likes

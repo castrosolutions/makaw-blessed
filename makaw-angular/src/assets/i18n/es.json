@@ -126,7 +126,12 @@
   "feed": {
     "newPost": "Comparte una publicación",
     "placeHolder": "Escribe aquí",
-    "comments": "Comentarios"
+    "comments": "Comentarios",
+    "publish": "Publicar",
+    "title": "Título",
+    "send": "Enviar",
+    "like": "Me gustas",
+    "delete": "Eliminar"
   },
 
   "profile": {

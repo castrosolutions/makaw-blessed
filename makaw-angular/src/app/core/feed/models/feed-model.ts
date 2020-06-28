@@ -12,6 +12,8 @@ export interface Like {
 export interface Message {
   content: string;
   postId: string;
+  owner: string;
+  author: string;
   date: number;
 }
 export interface Post {

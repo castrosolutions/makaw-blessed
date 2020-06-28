@@ -7,9 +7,10 @@ import {
   EventEmitter,
 } from '@angular/core';
 import { FeedService } from '../../services/feed.service';
-import { Like, Message } from '../../models/feed-model';
+import { Like, Message, Comment } from '../../models/feed-model';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { User } from 'src/app/models/user';
 
 @Component({
   selector: 'makaw-feed-detail',
@@ -18,8 +19,10 @@ import { takeUntil } from 'rxjs/operators';
 })
 export class FeedDetailComponent implements OnInit, OnDestroy {
   @Input() postId: any;
+  @Input() user: User;
   @Output() sendComment = new EventEmitter<any>();
   @Output() sendLikeEvent = new EventEmitter<any>();
+  @Output() sendUnlikeEvent = new EventEmitter<any>();
 
   private destroyed$ = new Subject();
 
@@ -28,6 +31,7 @@ export class FeedDetailComponent implements OnInit, OnDestroy {
   public commentsLoaded = false;
   public likesLoaded = false;
   public textMessage = '';
+  public liked = true;
 
   constructor(private readonly feedService: FeedService) {}
 
@@ -36,7 +40,11 @@ export class FeedDetailComponent implements OnInit, OnDestroy {
       .getComments(this.postId)
       .pipe(takeUntil(this.destroyed$))
       .subscribe((comments: Comment[]) => {
-        this.comments = comments;
+        this.comments = comments.sort(
+          (commentA: Comment, commentB: Comment) =>
+            commentA.date - commentB.date
+        );
+
         this.commentsLoaded = true;
         console.log(this.comments);
       });
@@ -46,6 +54,9 @@ export class FeedDetailComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroyed$))
       .subscribe((likes: Like[]) => {
         this.likes = likes;
+        this.liked = !!this.likes.find(
+          (like: Like) => like.uid === this.user.uid
+        );
         this.likesLoaded = true;
         console.log(this.likes);
       });
@@ -60,6 +71,8 @@ export class FeedDetailComponent implements OnInit, OnDestroy {
       const message: Message = {
         content: this.textMessage,
         postId: this.postId,
+        author: this.user.firstName,
+        owner: this.user.uid,
         date: new Date().getTime(),
       };
       this.sendComment.emit(message);
@@ -67,8 +80,14 @@ export class FeedDetailComponent implements OnInit, OnDestroy {
     }
   }
 
-  public sendLike() {
-    this.sendLikeEvent.emit(this.postId);
+  public manageLike() {
+    const likeOutput = {
+      uid: this.user.uid,
+      post: this.postId,
+    };
+
+    if (this.liked) this.sendUnlikeEvent.emit(likeOutput);
+    else this.sendLikeEvent.emit(likeOutput);
   }
 
   ngOnDestroy() {

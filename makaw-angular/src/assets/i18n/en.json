@@ -126,7 +126,12 @@
   "feed": {
     "newPost": "Share a post",
     "placeHolder": "Type here",
-    "comments": "Comments"
+    "comments": "Comments",
+    "publish": "Publish",
+    "title": "Title",
+    "send": "Send",
+    "like": "Likes",
+    "delete": "Delete"
   },
 
   "profile": {

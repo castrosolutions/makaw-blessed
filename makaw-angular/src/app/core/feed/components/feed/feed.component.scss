@@ -1,14 +1,18 @@
 @import './../../../../app.component.scss';
 
 .action-button {
-  background-color: #e0e0e0;
-  border-radius: 25%;
-  padding: 0.5rem;
-  color: #3f51b5;
+  border-radius: 30px;
+  color: #ffffff;
+}
+
+.btn-delete-post {
+  margin-bottom: 1em;
+  cursor: pointer;
 }
 
 .card-feed {
   width: 100%;
+  position: relative;
 }
 
 .color-black {
@@ -21,10 +25,52 @@
   flex-wrap: wrap;
 }
 
+.custom-input {
+  width: 100%;
+}
+
+.delete-container {
+  position: absolute;
+  top: 1em;
+  right: 1.2em;
+}
+.delete-container2 {
+  display: flex;
+  justify-content: flex-end;
+  margin-right: 1.2em;
+  margin-bottom: 2em;
+}
+.float-center {
+  text-align: center;
+}
+
+.float-right {
+  text-align: end;
+}
+
 .text-content {
   margin: 1rem;
   overflow-y: scroll;
   max-height: 40vh;
+}
+
+textarea:focus {
+  outline: none;
+}
+
+.title-input {
+  background-color: white;
+  width: 50%;
+  border-radius: 0.5em;
+  padding: 0.2em;
+  margin: 0.5em 0;
+}
+
+.timestamp {
+  margin-left: 1.2em;
+  font-size: 11px;
+  padding: 0 15px 0 0;
+  color: #999;
 }
 
 .header-image {
@@ -43,6 +89,34 @@
 
 .overscroll {
   overflow: scroll;
+}
+
+.post {
+  width: 100%;
+  background-color: #f0f0f0;
+  overflow-y: auto;
+}
+
+.post-section {
+  margin: 1em;
+}
+.post-input {
+  background-color: white;
+  width: 98%;
+  border-radius: 0.5em;
+  border-color: rgba(156, 156, 156, 0);
+  font-size: 1em;
+  padding: 1em;
+  resize: none;
+  min-height: 3em;
+  overflow-y: scroll;
+  font-family: inherit;
+  margin: 0.5em 0;
+}
+
+textarea {
+  width: 100%;
+  overflow: hidden;
 }
 
 ::ng-deep .mat-form-field-appearance-legacy .mat-form-field-wrapper {

@@ -1,13 +1,20 @@
 <ng-container *ngIf="isDataLoaded()">
-  <div class="buttons float-right">
-    <!-- <button mat-button routerLink="/conversation/{{ post.uid }}">
-              <span class="material-icons"> chat </span>CHAT
-            </button> -->
-    <span>LIKES</span>
-    <button mat-button>
-      <span class="material-icons"> thumb_up </span>{{ likes.length }}
+  <div class="likes">
+    <button class="likes-button" mat-button (click)="manageLike()">
+      <span>
+        <span *ngIf="liked; else unliked" class="material-icons likes-button">
+          favorite
+        </span>
+        <ng-template #unliked>
+          <span class="material-icons"> favorite_border </span>
+        </ng-template>
+      </span>
     </button>
+    <span class="likes-text">
+      {{ likes.length }} {{ 'feed.like' | translate }}</span
+    >
   </div>
+  <br />
   <div class="comments">
     <mat-accordion>
       <mat-expansion-panel
@@ -29,13 +36,16 @@
             class="float-right inline-icon"
             (click)="sendMessage()"
           >
-            SEND
+            {{ 'feed.send' | translate | uppercase }}
           </button>
         </div>
 
         <ng-container *ngFor="let comment of comments">
           <span>
             <small>{{ comment.author }}</small>
+            <span class="timestamp">
+              {{ comment.date | date: 'HH:mm - dd/MM/yyyy' }}
+            </span>
           </span>
           <p>{{ comment.content }}</p>
 

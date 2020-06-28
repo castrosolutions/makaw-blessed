@@ -21,6 +21,28 @@ textarea:focus {
   float: right;
 }
 
+.likes {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.likes-button {
+  vertical-align: top;
+  color: #584cd1;
+}
+
+.likes-text {
+  font-size: 1.2em;
+  padding-right: 1em;
+  vertical-align: bottom;
+}
+
+.timestamp {
+  font-size: 11px;
+  padding: 0 15px 0 0;
+  color: #999;
+}
+
 ::ng-deep .mat-expansion-panel:not([class*='mat-elevation-z']) {
   box-shadow: none;
 }
