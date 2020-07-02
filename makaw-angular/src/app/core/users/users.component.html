@@ -1,5 +1,5 @@
 <mat-form-field class="mat-elevation-z8 searcher">
-  <mat-label>{{ "users.find" | translate }}</mat-label>
+  <mat-label>{{ 'users.find' | translate }}</mat-label>
   <mat-icon matPrefix>search</mat-icon>
   <input
     matInput
@@ -49,11 +49,8 @@
                 >{{ user.description }} Una descripccion</span
               >
               <div>
-                <button mat-button routerLink="/conversation/{{ user.uid }}">
+                <button mat-button routerLink="/chat/{{ user.uid }}">
                   <span class="material-icons"> chat </span>CHAT
-                </button>
-                <button mat-button>
-                  <span class="material-icons"> group_add </span>ADD
                 </button>
               </div>
             </div>
