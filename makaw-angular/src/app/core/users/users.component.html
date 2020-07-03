@@ -23,6 +23,7 @@
       [attr.data-aos]="'zoom-out-right'"
       [attr.data-aos-delay]="hover ? 0 : 200 * i"
       (mouseenter)="restartDelay()"
+      routerLink="/user/{{ user.uid }}"
     >
       <mat-card-header class="header-card">
         <div

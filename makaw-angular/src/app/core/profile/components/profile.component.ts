@@ -11,11 +11,11 @@ import { Post, Comment, Message, Like } from '../../feed/models/feed-model';
 import { switchMap } from 'rxjs/operators';
 
 @Component({
-  selector: 'makaw-profile',
+  selector: 'makaw-profile-specific',
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss'],
 })
-export class ProfileComponent implements OnInit {
+export class ProfileComponentSpecific implements OnInit {
   private user: User;
   public croppedImage: any = '';
   public dataReady = false;

@@ -16,7 +16,7 @@
         <mat-nav-list class="spliter">
           <div class="searcher">
             <mat-form-field appearance="outline" class="searcher-background">
-              <mat-label>{{ "chat.search" | translate }}</mat-label>
+              <mat-label>{{ 'chat.search' | translate }}</mat-label>
               <input matInput [(ngModel)]="searchString" />
             </mat-form-field>
           </div>
@@ -50,9 +50,9 @@
             (messageEvent)="receiveMessageFromChild($event)"
           ></chat-detail>
 
-          <chat-start-conversation
-            *ngIf="startConvesation"
-          ></chat-start-conversation>
+          <ng-container *ngIf="startConvesation">
+            <p>{{ 'chat.start' | translate }}</p>
+          </ng-container>
         </div>
       </mat-sidenav-content>
     </mat-sidenav-container>

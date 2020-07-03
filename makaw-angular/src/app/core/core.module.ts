@@ -11,7 +11,7 @@ import { MatCardModule } from '@angular/material/card';
 import { FeedComponent } from './feed/components/feed/feed.component';
 
 import { UsersComponent } from './users/users.component';
-import { ProfileComponent } from './profile/components/profile.component';
+import { ProfileComponentSpecific } from './profile/components/profile.component';
 import { SettingsComponent } from './settings/settings.component';
 import { SignOutComponent } from './sign-out/sign-out.component';
 import { SharedModule } from '../shared/shared.module';
@@ -34,7 +34,6 @@ import { environment } from 'src/environments/environment';
 import { ChatComponent } from './chat/components/chat/chat.component';
 import { SideListComponent } from './chat/components/side-list/side-list.component';
 import { ChatDetailComponent } from './chat/components/chat-detail/chat-detail.component';
-import { StartConversationComponent } from './chat/components/start-conversation/start-conversation.component';
 import { PeriodicTransactionCreationModalComponent } from './dashboard/transactions/presentation/pt-creation-modal/periodic-transaction-creation-modal.component';
 import { PtransactionsStoreService } from './dashboard/transactions/core/services/fire-store/ptransactions-store.service';
 import { TransactionsStoreService } from './dashboard/transactions/core/services/fire-store/transactions-store.service';
@@ -48,66 +47,69 @@ import { DashboardFacade } from './dashboard/abstraction/dashboard.facade';
 import { DashboardState } from './dashboard/core/state/dashboard.state';
 import { SetTargetModalComponent } from './dashboard/transactions/presentation/balance/set-target-modal/set-target-modal.component';
 import { FeedDetailComponent } from './feed/components/feed-detail/feed-detail.component';
+import { PublicProfileComponent } from './profile/components/public-profile/public-profile.component';
+import { ProfileComponent } from './profile/components/profile/profile.component';
 //Services
 
 @NgModule({
   declarations: [
+    AreachartComponent,
+    BalanceComponent,
+    BarchartComponent,
+    ChartsComponent,
+    ChatComponent,
+    ChatDetailComponent,
     DashboardComponent,
     FeedComponent,
-    ChatComponent,
-    UsersComponent,
+    FeedDetailComponent,
+    MachineLearningModalComponent,
+    PeriodicTransactionCreationModalComponent,
+    PiechartComponent,
     ProfileComponent,
+    ProfileComponentSpecific,
+    PublicProfileComponent,
+    SetTargetModalComponent,
     SettingsComponent,
+    SideListComponent,
     SignOutComponent,
-    TransactionsComponent,
     TransactionCreationModalComponent,
     TransactionDeleteModalComponent,
-    ChartsComponent,
-    AreachartComponent,
-    BarchartComponent,
-    PiechartComponent,
-    SideListComponent,
-    ChatDetailComponent,
-    StartConversationComponent,
-    PeriodicTransactionCreationModalComponent,
-    MachineLearningModalComponent,
-    BalanceComponent,
-    SetTargetModalComponent,
-    FeedDetailComponent,
+    TransactionsComponent,
+    UsersComponent,
   ],
   imports: [
-    CommonModule,
-    CoreRoutingModule,
-    TranslateModule,
-    HttpClientModule,
-    NgxLoadingModule.forRoot({}),
-    ChartsModule,
-    MatCardModule,
-    SharedModule,
-    ImageCropperModule,
     AngularFireModule.initializeApp(environment.firebase),
     AngularFireStorageModule,
+    ChartsModule,
+    CommonModule,
+    CoreRoutingModule,
+    HttpClientModule,
+    ImageCropperModule,
+    MatCardModule,
+    NgxLoadingModule.forRoot({}),
+    SharedModule,
+    TranslateModule,
   ],
   providers: [
-    TransactionsJsonServerService,
-    TransactionsFacade,
-    TransactionsState,
     { provide: AosToken, useValue: aos },
-    TransactionsService,
-    PeriodicTransactionsManager,
-    TransactionsStoreService,
-    PtransactionsStoreService,
     CloudFunctions,
-    ScoreManager,
     DashboardFacade,
     DashboardState,
+    PeriodicTransactionsManager,
+    PtransactionsStoreService,
+    ScoreManager,
+    TransactionsFacade,
+    TransactionsJsonServerService,
+    TransactionsService,
+    TransactionsState,
+    TransactionsStoreService,
   ],
   entryComponents: [
+    MachineLearningModalComponent,
+    PeriodicTransactionCreationModalComponent,
+    SetTargetModalComponent,
     TransactionCreationModalComponent,
     TransactionDeleteModalComponent,
-    PeriodicTransactionCreationModalComponent,
-    MachineLearningModalComponent,
-    SetTargetModalComponent,
   ],
 })
 export class CoreModule {}

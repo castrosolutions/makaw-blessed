@@ -1,0 +1,122 @@
+<mat-card class="mat-elevation-z8 reset-padding" data-aos="fade-right">
+  <div class="cover-page">
+    <img
+      [src]="targetUser.cover || 'assets/img/coverl2.png'"
+      alt="Cover page"
+      class="cover-page__image"
+    />
+  </div>
+  <div class="lower_filler">
+    <div class="profile_page">
+      <img
+        [src]="
+          croppedImage || targetUser.avatar || 'assets/img/generic_avatar.png'
+        "
+        class="profile_page-picture"
+      />
+    </div>
+  </div>
+  <section class="information">
+    <div class="username-section">
+      <span class="mat-h1 username">@{{ targetUser.userName }}</span>
+    </div>
+
+    <!-- <span class="mat-h3 follow-data"
+      ><span class="item">
+        {{ "profile.following" | translate }}
+        {{ " " }}
+        {{ user.following }}
+        {{ "2 " }}
+      </span>
+      <span class="item">
+        {{ "profile.followers" | translate }}
+        {{ " " }}
+        {{ user.following }}
+        {{ "3" }}
+      </span>
+      <span class="item">
+        SEGUIR
+      </span>
+    </span> -->
+    <span class="mat-h2 user">
+      {{ targetUser.firstName }} {{ targetUser.lastName }}</span
+    >
+    <span class="mat-h2 description"
+      >{{ targetUser.description || 'This is my wondeful description' }}
+    </span>
+  </section>
+
+  <!-- <div *ngIf="!croppedImage">
+    <span>Change photo</span> <br />
+    <label class="custom-file-upload">
+      <input type="file" (change)="fileChangeEvent($event)" />Upload file
+    </label>
+  </div>
+
+  <div *ngIf="croppedImage">
+    <a (click)="updatePhoto()" class="btn btn-primary btn-block"
+      >Save new photo</a
+    >
+  </div>
+
+  <image-cropper
+    [imageChangedEvent]="imageChangedEvent"
+    [maintainAspectRatio]="true"
+    [aspectRatio]="1 / 1"
+    format="png"
+    (imageCropped)="imageCropped($event)"
+    (imageLoaded)="imageLoaded()"
+    (cropperReady)="cropperReady()"
+    (loadImageFailed)="loadImageFailed()"
+  ></image-cropper> -->
+</mat-card>
+<section class="content">
+  <div class="post_content">
+    <mat-card
+      *ngFor="let post of posts; let i = index"
+      class="mat-elevation-z8 marto10 marbo10 card-feed reset-padding abstract-btn"
+      data-aos-mirror="false"
+      data-aos-once="true"
+      data-aos="fade-right"
+    >
+      <mat-card-header class="header-card">
+        <mat-card-title class="color-black">{{ post.title }} </mat-card-title>
+
+        <mat-card-subtitle
+          ><span class="timestamp">{{
+            post.date | date: 'HH:mm - dd/MM/yyyy'
+          }}</span></mat-card-subtitle
+        >
+      </mat-card-header>
+
+      <div class="content-card">
+        <mat-card-content>
+          <ng-container>
+            <div class="text-content">
+              <span class="marginleft10 mat-body-2 overscroll"
+                >{{ post.content }}
+              </span>
+            </div>
+            <makaw-feed-detail
+              [postId]="post.id"
+              [user]="currentUser"
+              (sendComment)="sendComment($event)"
+              (sendLikeEvent)="sendLikeEvent($event)"
+              (sendUnlikeEvent)="sendUnlikeEvent($event)"
+            ></makaw-feed-detail>
+            <br />
+          </ng-container>
+        </mat-card-content>
+      </div>
+      <div class="delete-container" *ngIf="currentStatus === status.Owner">
+        <button
+          mat-button
+          class="error-gradient btn-delete-post action-button"
+          (click)="deletePost(post)"
+        >
+          {{ 'feed.delete' | translate }}
+        </button>
+      </div>
+    </mat-card>
+  </div>
+</section>

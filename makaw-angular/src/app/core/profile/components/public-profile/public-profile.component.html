@@ -1,0 +1,8 @@
+<ng-container *ngIf="posts$ | async as posts">
+  <makaw-profile
+    [posts]="posts"
+    [currentUser]="currentUser"
+    [targetUser]="friend"
+    [currentStatus]="status"
+  ></makaw-profile>
+</ng-container>

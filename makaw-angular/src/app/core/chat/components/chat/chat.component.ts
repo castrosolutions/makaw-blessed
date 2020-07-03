@@ -4,46 +4,44 @@ import {
   OnDestroy,
   ChangeDetectorRef,
   ViewChild,
-} from "@angular/core";
-import { ActivatedRoute } from "@angular/router";
-import { AuthenticationService } from "src/app/auth/fire-auth/authentication.service";
-import { ChatService } from "../../services/chat.service";
-import { UserfirestoreService } from "src/app/auth/fire-store/userfirestore.service";
-import { MediaMatcher } from "@angular/cdk/layout";
-import { catchError, switchMap } from "rxjs/operators";
-import { EMPTY, Subject, throwError } from "rxjs";
-import { log } from "util";
-import { ChatDetailComponent } from "../chat-detail/chat-detail.component";
+} from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { AuthenticationService } from 'src/app/auth/fire-auth/authentication.service';
+import { ChatService } from '../../services/chat.service';
+import { UserfirestoreService } from 'src/app/auth/fire-store/userfirestore.service';
+import { MediaMatcher } from '@angular/cdk/layout';
+import { catchError, switchMap, takeUntil } from 'rxjs/operators';
+import { EMPTY, Subject } from 'rxjs';
+import { ChatDetailComponent } from '../chat-detail/chat-detail.component';
 
 @Component({
-  selector: "app-chat",
-  templateUrl: "./chat.component.html",
-  styleUrls: ["./chat.component.scss"],
+  templateUrl: './chat.component.html',
+  styleUrls: ['./chat.component.scss'],
 })
 export class ChatComponent implements OnInit, OnDestroy {
   @ViewChild(ChatDetailComponent, { static: false })
   private childComponent: ChatDetailComponent;
+  private destroyed$ = new Subject();
 
-  startConvesation: Boolean = true;
-  subscription;
-  me: any;
-  users;
-  userSelected;
-  conversationID: string;
-  textMessage: string;
-  textsFromDB: any[];
-  myname: any;
-
-  mobileQuery: MediaQueryList;
-
-  searchString: string = "";
-  dataReady: boolean = true;
   users$ = this.userService.users$.pipe(
     catchError((err) => {
       this.errorMessageSubject.next(err);
       return EMPTY;
     })
   );
+
+  conversationID: string;
+  dataReady: boolean = true;
+  me: any;
+  mobileQuery: MediaQueryList;
+  myname: any;
+  searchString: string = '';
+  startConvesation: Boolean = true;
+  subscription;
+  textMessage: string;
+  textsFromDB: any[];
+  users;
+  userSelected;
 
   private errorMessageSubject = new Subject<string>();
   errorMessage$ = this.errorMessageSubject.asObservable();
@@ -58,16 +56,14 @@ export class ChatComponent implements OnInit, OnDestroy {
     private changeDetectorRef: ChangeDetectorRef,
     private media: MediaMatcher
   ) {
-    console.log("constructor");
-
     // @mediaQueries
-    this.mobileQuery = media.matchMedia("(max-width: 600px)");
+    this.mobileQuery = media.matchMedia('(max-width: 600px)');
     this._mobileQueryListener = () => changeDetectorRef.detectChanges();
     this.mobileQuery.addListener(this._mobileQueryListener);
   }
 
   ngOnInit() {
-    this.subscription = this.authenticationService
+    this.authenticationService
       .getStatus()
       .pipe(
         switchMap((status) =>
@@ -78,13 +74,14 @@ export class ChatComponent implements OnInit, OnDestroy {
           return this.activatedRoute.params;
         }),
         switchMap((params) => {
-          if (params.id !== "start-conversation") {
+          if (params.id !== 'start-conversation') {
             return this.userService.getUserById(params.id).valueChanges();
           } else {
             this.startConvesation = true;
             return EMPTY;
           }
-        })
+        }),
+        takeUntil(this.destroyed$)
       )
       .subscribe(
         (data) => {
@@ -100,15 +97,16 @@ export class ChatComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.destroyed$.next();
+    this.destroyed$.complete();
     this.mobileQuery.removeListener(this._mobileQueryListener);
-    if (this.subscription) this.subscription.unsubscribe();
   }
 
   generateChatId(data) {
     this.userSelected = data; // Receptor
     const myIDString = this.me.uid;
     const ids = [myIDString, this.userSelected.uid].sort();
-    this.conversationID = ids.join("|");
+    this.conversationID = ids.join('|');
   }
 
   getChatById() {
@@ -137,7 +135,7 @@ export class ChatComponent implements OnInit, OnDestroy {
       receiver: this.userSelected.uid,
     };
     this.chatService.createConversation(message).then(() => {
-      this.textMessage = "";
+      this.textMessage = '';
       this.childComponent.updateScroll();
     });
   }
