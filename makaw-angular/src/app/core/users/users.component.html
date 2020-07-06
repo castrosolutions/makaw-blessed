@@ -23,7 +23,6 @@
       [attr.data-aos]="'zoom-out-right'"
       [attr.data-aos-delay]="hover ? 0 : 200 * i"
       (mouseenter)="restartDelay()"
-      routerLink="/user/{{ user.uid }}"
     >
       <mat-card-header class="header-card">
         <div
@@ -52,6 +51,10 @@
               <div>
                 <button mat-button routerLink="/chat/{{ user.uid }}">
                   <span class="material-icons"> chat </span>CHAT
+                </button>
+                <button mat-button routerLink="/user/{{ user.uid }}">
+                  <span class="material-icons"> account_circle </span
+                  >{{ 'global.Profile' | translate | uppercase }}
                 </button>
               </div>
             </div>

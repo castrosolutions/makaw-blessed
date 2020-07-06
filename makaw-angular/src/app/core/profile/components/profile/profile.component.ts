@@ -29,7 +29,15 @@ export class ProfileComponent {
 
   constructor(private readonly feedService: FeedService) {}
 
-  deletePost(post: Post): void {}
+  deletePost(post: Post) {
+    this._deletePost(post);
+  }
+
+  private _deletePost(post: Post) {
+    if (this.currentStatus === this.status.Owner) {
+      this.feedService.deletePost(post.id);
+    }
+  }
 
   sendComment(message: Message) {
     const comment: Comment = {

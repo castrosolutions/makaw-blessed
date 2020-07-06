@@ -11,7 +11,6 @@ import { MatCardModule } from '@angular/material/card';
 import { FeedComponent } from './feed/components/feed/feed.component';
 
 import { UsersComponent } from './users/users.component';
-import { ProfileComponentSpecific } from './profile/components/profile.component';
 import { SettingsComponent } from './settings/settings.component';
 import { SignOutComponent } from './sign-out/sign-out.component';
 import { SharedModule } from '../shared/shared.module';
@@ -49,6 +48,7 @@ import { SetTargetModalComponent } from './dashboard/transactions/presentation/b
 import { FeedDetailComponent } from './feed/components/feed-detail/feed-detail.component';
 import { PublicProfileComponent } from './profile/components/public-profile/public-profile.component';
 import { ProfileComponent } from './profile/components/profile/profile.component';
+import { PrivateProfileComponent } from './profile/components/private-profile/private-profile.component';
 //Services
 
 @NgModule({
@@ -66,7 +66,6 @@ import { ProfileComponent } from './profile/components/profile/profile.component
     PeriodicTransactionCreationModalComponent,
     PiechartComponent,
     ProfileComponent,
-    ProfileComponentSpecific,
     PublicProfileComponent,
     SetTargetModalComponent,
     SettingsComponent,
@@ -76,6 +75,7 @@ import { ProfileComponent } from './profile/components/profile/profile.component
     TransactionDeleteModalComponent,
     TransactionsComponent,
     UsersComponent,
+    PrivateProfileComponent,
   ],
   imports: [
     AngularFireModule.initializeApp(environment.firebase),
