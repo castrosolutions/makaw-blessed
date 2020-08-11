@@ -1,4 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
+import * as AOS from 'aos';
 import { User } from 'src/app/models/user';
 import {
   Post,
@@ -39,6 +40,11 @@ export class ProfileComponent implements OnInit {
   ) {}
 
   public ngOnInit(): void {
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+    });
+
     if (this.currentStatus === Status.Edit) {
       this.editForm = new FormGroup({
         firstName: new FormControl(

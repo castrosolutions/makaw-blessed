@@ -1,8 +1,10 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
+import { AngularFireAuth } from '@angular/fire/auth';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { switchMap, takeUntil } from 'rxjs/operators';
 import { Subject } from 'rxjs';
 import { UserInfo } from 'firebase';
+import * as AOS from 'aos';
 
 import { AuthenticationService } from 'src/app/auth/fire-auth/authentication.service';
 import { FeedService } from 'src/app/core/feed/services/feed.service';
@@ -23,20 +25,27 @@ export class PublicProfileComponent implements OnInit, OnDestroy {
 
   constructor(
     private readonly activatedRoute: ActivatedRoute,
+    private readonly angularFireAuth: AngularFireAuth,
     private readonly authenticationService: AuthenticationService,
     private readonly feedService: FeedService,
     private readonly userService: UserfirestoreService
   ) {}
 
   ngOnInit() {
-    this.authenticationService
-      .getStatus()
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+    });
+
+    this.angularFireAuth.authState
       .pipe(
-        switchMap((status: UserInfo) =>
-          this.userService.getUserById(status.uid).valueChanges()
-        ),
+        switchMap((status: UserInfo) => {
+          console.log(status);
+          return this.userService.getUserById(status.uid).valueChanges();
+        }),
         switchMap((currentUser: User) => {
           this.currentUser = currentUser;
+          console.log('currentUser', currentUser);
           return this.activatedRoute.params;
         }),
         switchMap((response: Params) =>
