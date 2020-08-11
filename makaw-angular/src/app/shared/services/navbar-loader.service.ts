@@ -1,53 +1,53 @@
-import { Injectable } from "@angular/core";
-import { ItemNavbar } from "../models/item-navbar";
+import { Injectable } from '@angular/core';
+import { ItemNavbar } from '../models/item-navbar';
 
 @Injectable({
-  providedIn: "root",
+  providedIn: 'root',
 })
 export class NavbarLoaderService {
   itemsNavbar: ItemNavbar[];
 
   constructor() {
-    let dashboard: ItemNavbar = {
-      label: "Dashboard",
-      logo: "dashboard",
-      route: "dashboard",
+    const dashboard: ItemNavbar = {
+      label: 'Dashboard',
+      logo: 'dashboard',
+      route: 'dashboard',
     };
 
-    let feed: ItemNavbar = {
-      label: "Feed",
-      logo: "home",
-      route: "feed",
+    const feed: ItemNavbar = {
+      label: 'Feed',
+      logo: 'home',
+      route: 'feed',
     };
 
-    let chat: ItemNavbar = {
-      label: "Chat",
-      logo: "chat_bubble_outline",
-      route: "chat/start-conversation",
+    const chat: ItemNavbar = {
+      label: 'Chat',
+      logo: 'chat_bubble_outline',
+      route: 'chat/start-conversation',
     };
 
-    let users: ItemNavbar = {
-      label: "Users",
-      logo: "people_alt",
-      route: "people",
+    const users: ItemNavbar = {
+      label: 'Users',
+      logo: 'people_alt',
+      route: 'people',
     };
 
-    let profile: ItemNavbar = {
-      label: "Profile",
-      logo: "account_circle",
-      route: "profile",
+    const profile: ItemNavbar = {
+      label: 'Profile',
+      logo: 'account_circle',
+      route: 'profile',
     };
 
-    let settings: ItemNavbar = {
-      label: "Settings",
-      logo: "build",
-      route: "settings",
+    const settings: ItemNavbar = {
+      label: 'editProfile',
+      logo: 'edit',
+      route: 'edit',
     };
 
-    let signOut: ItemNavbar = {
-      label: "Sign Out",
-      logo: "meeting_room",
-      route: "sign-out",
+    const signOut: ItemNavbar = {
+      label: 'Sign Out',
+      logo: 'meeting_room',
+      route: 'sign-out',
     };
 
     this.itemsNavbar = [

@@ -8,4 +8,5 @@ export interface User {
   status: string;
   imageProfile: string;
   savings?: number;
+  description?: string;
 }

@@ -36,6 +36,7 @@ export class UserfirestoreService {
   }
 
   editUser(user) {
+    // return this.angularFireStore.collection('users').doc()
     return this.angularFireStore.doc(`users/${user.id}`).update(user);
   }
 

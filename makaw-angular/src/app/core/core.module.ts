@@ -49,6 +49,7 @@ import { FeedDetailComponent } from './feed/components/feed-detail/feed-detail.c
 import { PublicProfileComponent } from './profile/components/public-profile/public-profile.component';
 import { ProfileComponent } from './profile/components/profile/profile.component';
 import { PrivateProfileComponent } from './profile/components/private-profile/private-profile.component';
+import { EditProfileComponent } from './profile/components/edit-profile/edit-profile.component';
 //Services
 
 @NgModule({
@@ -76,6 +77,7 @@ import { PrivateProfileComponent } from './profile/components/private-profile/pr
     TransactionsComponent,
     UsersComponent,
     PrivateProfileComponent,
+    EditProfileComponent,
   ],
   imports: [
     AngularFireModule.initializeApp(environment.firebase),

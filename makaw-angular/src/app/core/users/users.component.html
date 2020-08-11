@@ -25,16 +25,27 @@
       (mouseenter)="restartDelay()"
     >
       <mat-card-header class="header-card">
-        <div
-          mat-card-avatar
-          class="header-image"
-          [ngStyle]="{
-            'background-image':
-              'url(' +
-              'https://material.angular.io/assets/img/examples/shiba1.jpg' +
-              ')'
-          }"
-        ></div>
+        <span [ngSwitch]="!!user.avatar">
+          <img
+            *ngSwitchCase="true"
+            mat-card-avatar
+            class="header-image"
+            [src]="user.avatar"
+            alt="Photo of a Shiba Inu"
+          />
+          <div
+            *ngSwitchDefault
+            mat-card-avatar
+            class="header-image"
+            [ngStyle]="{
+              'background-image':
+                'url(' +
+                'https://material.angular.io/assets/img/examples/shiba1.jpg' +
+                ')'
+            }"
+          ></div>
+        </span>
+
         <mat-card-title class="color-black"
           >{{ user.firstName | slice: 0:12 }}
           {{ user.lastName | slice: 0:6 }}</mat-card-title
@@ -45,9 +56,9 @@
         <mat-card-content>
           <ng-container>
             <div class="card">
-              <span class="marginleft10 mat-body-2"
-                >{{ user.description }} Una descripccion</span
-              >
+              <span class="marginleft10 mat-body-2">{{
+                user.description
+              }}</span>
               <div>
                 <button mat-button routerLink="/chat/{{ user.uid }}">
                   <span class="material-icons"> chat </span>CHAT

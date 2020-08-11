@@ -1,30 +1,28 @@
-import { Injectable } from "@angular/core";
-import { UserfirestoreService } from "src/app/auth/fire-store/userfirestore.service";
-import { AngularFireStorage } from "@angular/fire/storage";
-import "firebase/storage";
-import { ImageCroppedEvent } from "ngx-image-cropper";
+import { Injectable } from '@angular/core';
+import { UserfirestoreService } from 'src/app/auth/fire-store/userfirestore.service';
+import { AngularFireStorage } from '@angular/fire/storage';
+import 'firebase/storage';
+import { ImageCroppedEvent } from 'ngx-image-cropper';
 
 @Injectable({
-  providedIn: "root",
+  providedIn: 'root',
 })
 export class ProfileService {
-  imageChangedEvent: any = "";
-  croppedImage: any = "";
-  pictureURL: any = "";
+  imageChangedEvent: any = '';
+  croppedImage: any = '';
+  pictureURL: any = '';
 
   constructor(
     private userService: UserfirestoreService,
     private angularFireStorage: AngularFireStorage
   ) {}
 
-  updatePhoto(user) {
-    console.log("upload");
-
+  updatePhoto(uid: string): Promise<any> {
     if (this.croppedImage) {
       const currentPictureId = Date.now();
       const refPicture = this.angularFireStorage
         .ref(`pictures/${currentPictureId}.jpg`)
-        .putString(this.croppedImage, "data_url");
+        .putString(this.croppedImage, 'data_url');
       //The image is in base64 => binary
       refPicture
         .then((result) => {
@@ -35,18 +33,21 @@ export class ProfileService {
           /************ */
           this.pictureURL.subscribe((p) => {
             this.userService
-              .setAvatar(p, user.uid)
+              .setAvatar(p, uid)
               .then(() => {
-                alert("Avatar succesfully uploaded");
+                alert('Avatar succesfully uploaded');
+                return Promise.resolve();
               })
               .catch((error) => {
-                alert("Something went wrong when uploading your avatar");
+                alert('Something went wrong when uploading your avatar');
                 console.log(error);
+                return Promise.reject();
               });
           });
         })
-        .catch();
-    } else alert(`An error has occurred trying to update your profile image`);
+        .catch(() => Promise.reject());
+    }
+    return Promise.reject();
   }
 
   fileChangeEvent(event: any): void {

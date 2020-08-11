@@ -10,67 +10,98 @@
     <div class="profile_page">
       <img
         [src]="
-          croppedImage || targetUser.avatar || 'assets/img/generic_avatar.png'
+          croppedImage || targetUser.avatar || 'assets/img/generic_avatar.jpg'
         "
         class="profile_page-picture"
       />
     </div>
   </div>
-  <section class="information">
-    <div class="username-section">
-      <span class="mat-h1 username">@{{ targetUser.userName }}</span>
+  <ng-container [ngSwitch]="currentStatus === status.Edit">
+    <div *ngSwitchCase="true" class="bootstrap-wrapper">
+      <div class="container">
+        <p>{{ response | translate }}</p>
+        <section class="update-photo">
+          <div *ngIf="!croppedImage">
+            <span>{{ 'profile.editPhoto' | translate }}</span> <br />
+            <label class="custom-file-upload">
+              <input
+                type="file"
+                accept="image/*"
+                (change)="fileChangeEvent($event)"
+              />
+            </label>
+          </div>
+          <ng-container *ngIf="croppedImage">
+            <a
+              (click)="updatePhoto()"
+              class="btn btn-primary btn-block btn_profile"
+              >{{ 'profile.saveNewPhoto' | translate }}</a
+            >
+            <a
+              (click)="cancelUpdate()"
+              class="btn btn-primary btn-block btn_profile"
+              >{{ 'profile.cancelUpdate' | translate }}</a
+            >
+          </ng-container>
+          <image-cropper
+            [imageChangedEvent]="imageChangedEvent"
+            [maintainAspectRatio]="true"
+            [aspectRatio]="1 / 1"
+            format="png"
+            (imageCropped)="imageCropped($event)"
+            (imageLoaded)="imageLoaded()"
+            (cropperReady)="cropperReady()"
+            (loadImageFailed)="loadImageFailed()"
+          ></image-cropper>
+        </section>
+        <form [formGroup]="editForm">
+          <mat-form-field style="width: 100%;" appearance="outline">
+            <mat-label
+              >{{ 'profile.firstName' | translate }}<small>*</small></mat-label
+            >
+            <input matInput formControlName="firstName" autocomplete="off" />
+          </mat-form-field>
+          <mat-form-field style="width: 100%;" appearance="outline">
+            <mat-label
+              >{{ 'profile.lastName' | translate }}<small>*</small></mat-label
+            >
+            <input matInput formControlName="lastName" autocomplete="off" />
+          </mat-form-field>
+          <mat-form-field style="width: 100%;" appearance="outline">
+            <mat-label
+              >{{ 'profile.description' | translate
+              }}<small>*</small></mat-label
+            >
+            <input matInput formControlName="description" autocomplete="off" />
+          </mat-form-field>
+        </form>
+        <button
+          (click)="saveNewData()"
+          [disabled]="editForm.invalid"
+          class="btn btn-primary btn-block btn_profile"
+        >
+          {{ 'profile.save' | translate }}
+        </button>
+      </div>
     </div>
 
-    <!-- <span class="mat-h3 follow-data"
-      ><span class="item">
-        {{ "profile.following" | translate }}
-        {{ " " }}
-        {{ user.following }}
-        {{ "2 " }}
-      </span>
-      <span class="item">
-        {{ "profile.followers" | translate }}
-        {{ " " }}
-        {{ user.following }}
-        {{ "3" }}
-      </span>
-      <span class="item">
-        SEGUIR
-      </span>
-    </span> -->
-    <span class="mat-h2 user">
-      {{ targetUser.firstName }} {{ targetUser.lastName }}</span
-    >
-    <span class="mat-h2 description"
-      >{{ targetUser.description || 'This is my wondeful description' }}
-    </span>
-  </section>
-
-  <!-- <div *ngIf="!croppedImage">
-    <span>Change photo</span> <br />
-    <label class="custom-file-upload">
-      <input type="file" (change)="fileChangeEvent($event)" />Upload file
-    </label>
-  </div>
-
-  <div *ngIf="croppedImage">
-    <a (click)="updatePhoto()" class="btn btn-primary btn-block"
-      >Save new photo</a
-    >
-  </div>
-
-  <image-cropper
-    [imageChangedEvent]="imageChangedEvent"
-    [maintainAspectRatio]="true"
-    [aspectRatio]="1 / 1"
-    format="png"
-    (imageCropped)="imageCropped($event)"
-    (imageLoaded)="imageLoaded()"
-    (cropperReady)="cropperReady()"
-    (loadImageFailed)="loadImageFailed()"
-  ></image-cropper> -->
+    <div *ngSwitchDefault>
+      <section class="information">
+        <div class="username-section">
+          <span class="mat-h1 username">@{{ targetUser.userName }}</span>
+        </div>
+        <span class="mat-h2 user">
+          {{ targetUser.firstName }} {{ targetUser.lastName }}</span
+        >
+        <span class="mat-h2 description"
+          >{{ targetUser.description || 'This is my wondeful description' }}
+        </span>
+      </section>
+    </div>
+  </ng-container>
 </mat-card>
-<section class="content">
+
+<section *ngIf="currentStatus !== status.Edit" class="content">
   <div class="post_content">
     <mat-card
       *ngFor="let post of posts; let i = index"
