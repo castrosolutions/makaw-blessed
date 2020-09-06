@@ -31,11 +31,11 @@
     "errorPass": "La contraseña debe contener al menos 6 caracteres",
     "errorPass2": "Las contraseñas deben coincidir",
     "errorBirthday": "Introduce tu cumpleaños con el siguiente formato: MM/dd/yyyy",
-    "YouHaveAnAccountSignHere": "Ya tienes una cuenta? Entra aquí",
-    "YouDontHaveAccount": "No tienes cuenta todavia? Regístrate aqui",
+    "YouHaveAnAccountSignHere": "¿Ya tienes una cuenta? Entra aquí",
+    "YouDontHaveAccount": "¿No tienes cuenta todavía? Regístrate aquí",
     "ErrorLogin": "El usuario o la contraseña que has introducido son incorrectos",
-    "SuccsessLogin": "Logueado con éxito!",
-    "mandatoryFields": "Los campos marcados con asterísco * son obligatorios"
+    "SuccsessLogin": "¡Logueado con éxito!",
+    "mandatoryFields": "Los campos marcados con asterisco * son obligatorios"
   },
 
   "dashboard": {
@@ -59,15 +59,15 @@
     "each": "Repetir cada",
     "descriptionExample": "Por ejemplo: Nueva chaqueta",
     "Amount": "Cantidad",
-    "Category": "Categoria",
+    "Category": "Categoría",
     "add transaction": "Añadir transacción",
     "addPunctual": "Añadir transacción inmediata",
     "addPeriodic": "Añadir transacción periódica",
     "action": "Acción",
     "edit": "Editar",
     "delete": "Eliminar",
-    "deletePunctual": "Are you sure you want to delete this",
-    "deletePeriodic": "Are you sure you want to delete this periodic transaction?",
+    "deletePunctual": "¿Estás seguro de que quieres elminar esta transacción puntual?",
+    "deletePeriodic": "¿Estás seguro de que quieres eliminar esta transacción periódica?",
     "editTransaction": "Editar transacción",
     "editPtransaction": "Editar transacción periódica",
     "editAllPtransaction": "Editar todas",
@@ -148,12 +148,12 @@
     "saveNewPhoto": "Guardar nueva foto",
     "cancelUpdate": "Cancelar subida",
     "infoUpdated": "Información actualizada con éxito",
-    "failedUpdating": ""
+    "failedUpdating": "Algo falló en la subida del archivo"
   },
 
   "chat": {
     "search": "Buscar",
-    "start": "Comienza una conversación"
+    "start": "Haz click en la lupa para iniciar una conversación"
   },
 
   "ml": {
@@ -191,7 +191,8 @@
     },
     "ages": "Edad",
     "bank": "Banco",
-    "childs": "Número de hijos"
+    "childs": "Número de hijos",
+    "request": "Solicitar"
   },
 
   "view": "Vista",

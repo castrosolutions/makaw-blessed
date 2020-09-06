@@ -32,7 +32,7 @@
     "errorPass2": "Passwords must match",
     "errorBirthday": "Type your birthday with the following format: MM/dd/yyyy",
     "YouHaveAnAccountSignHere": "You already have an account? Sign In here",
-    "YouDontHaveAccount": "You don't have an account yet? Sign Up here",
+    "YouDontHaveAccount": "Don't you have an account yet? Sign Up here",
     "ErrorLogin": "The user or password is incorrect",
     "SuccsessLogin": "Login succesful!",
     "mandatoryFields": "Fields marked with an asterisk * are required"
@@ -153,7 +153,7 @@
 
   "chat": {
     "search": "Search",
-    "start": "Start a conversation"
+    "start": "Click on search to start a conversation"
   },
 
   "ml": {
@@ -191,7 +191,8 @@
     },
     "ages": "Years old",
     "bank": "Bank",
-    "childs": "Number of childs"
+    "childs": "Number of childs",
+    "request": "Request"
   },
 
   "view": "View",

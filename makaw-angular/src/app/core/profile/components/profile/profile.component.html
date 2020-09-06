@@ -55,19 +55,19 @@
           ></image-cropper>
         </section>
         <form [formGroup]="editForm">
-          <mat-form-field style="width: 100%;" appearance="outline">
+          <mat-form-field style="width: 100%" appearance="outline">
             <mat-label
               >{{ 'profile.firstName' | translate }}<small>*</small></mat-label
             >
             <input matInput formControlName="firstName" autocomplete="off" />
           </mat-form-field>
-          <mat-form-field style="width: 100%;" appearance="outline">
+          <mat-form-field style="width: 100%" appearance="outline">
             <mat-label
               >{{ 'profile.lastName' | translate }}<small>*</small></mat-label
             >
             <input matInput formControlName="lastName" autocomplete="off" />
           </mat-form-field>
-          <mat-form-field style="width: 100%;" appearance="outline">
+          <mat-form-field style="width: 100%" appearance="outline">
             <mat-label
               >{{ 'profile.description' | translate
               }}<small>*</small></mat-label
@@ -94,7 +94,7 @@
           {{ targetUser.firstName }} {{ targetUser.lastName }}</span
         >
         <span class="mat-h2 description"
-          >{{ targetUser.description || 'This is my wondeful description' }}
+          >{{ targetUser.description || 'This is my wonderful description' }}
         </span>
       </section>
     </div>

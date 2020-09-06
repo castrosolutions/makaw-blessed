@@ -190,7 +190,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   requestPrediction() {
     if (this.showFutureTransactions) this.exitSimulationOfFutureTransactions();
     const dataSentToModal: any = {};
-    dataSentToModal.action = 'Request';
+    dataSentToModal.action = 'ml.request';
     dataSentToModal.msg = 'transactions.calculatePredictions';
     dataSentToModal.loaded = false;
     const dialogRef = this.dialog.open(MachineLearningModalComponent, {
