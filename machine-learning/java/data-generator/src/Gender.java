@@ -1,8 +1,8 @@
 
 public class Gender {
-	private static String labels[]={"Female","Male", "Others"};
-	private static int id[]={0, 1, 2};
-	private static double weights[] = {50.4, 200.5, 50.6};
+	private static String labels[]={"Female","Male"};
+	private static int id[]={0, 1};
+	private static double weights[] = {200.4, 450.5};
 	
 	public static String getLabel(int index) {
 		return labels[index];
