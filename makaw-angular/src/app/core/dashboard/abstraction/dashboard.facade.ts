@@ -3,8 +3,9 @@ import { Subject, Observable } from 'rxjs';
 import { ScoreManager } from '../core/functions/score-manager.service';
 import { AuthenticationService } from 'src/app/auth/fire-auth/authentication.service';
 import { UserfirestoreService } from 'src/app/auth/fire-store/userfirestore.service';
-import { switchMap, takeUntil, take, map } from 'rxjs/operators';
+import { switchMap, takeUntil, map, tap, filter } from 'rxjs/operators';
 import { DashboardState } from '../core/state/dashboard.state';
+import { User } from 'src/app/auth/models/user';
 
 @Injectable({
   providedIn: 'root',
@@ -22,7 +23,6 @@ export class DashboardFacade {
 
   loadData() {
     this.loadUser();
-    this.loadScore();
   }
 
   loadUser() {
@@ -36,9 +36,10 @@ export class DashboardFacade {
         })
       )
       .subscribe(
-        (user: any) => {
+        (user: User) => {
           this.dashboardState.setCurrentUser$(user);
           this.dashboardState.setBalance$(user.savings);
+          this.loadScore(user);
           this.destroyed$.next();
           this.destroyed$.complete();
         },
@@ -46,23 +47,28 @@ export class DashboardFacade {
       );
   }
 
-  loadScore() {
+  loadScore(user: User) {
+    debugger;
     this.userService
       .getUsers()
       .pipe(
-        take(1),
-        map((users: any) => users.map((user) => user.savings))
+        map((users: User[]) => {
+          const similarUsers = users.filter(
+            (_user: User) => _user.country === user.country
+          );
+          return similarUsers.map((_user: User) => _user.savings);
+        })
       )
       .subscribe(
         (allSavings: number[]) => {
-          console.log(allSavings);
-          this.scoreManager.setSavings$(allSavings);
+          if (allSavings.length > 1) this.scoreManager.setSavings$(allSavings);
         },
         (error) => console.log(error)
       );
   }
 
   getScore$(): Observable<number> {
+    debugger;
     return this.scoreManager.getScore$();
   }
 

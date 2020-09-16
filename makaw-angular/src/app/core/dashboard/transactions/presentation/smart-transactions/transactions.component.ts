@@ -199,7 +199,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     });
 
     dialogRef.afterClosed().subscribe((result) => {
-      if (result.event === 'Request') this.getPredictions(result.data);
+      if (result.event === 'ml.request') this.getPredictions(result.data);
     });
   }
 
@@ -244,10 +244,12 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   }
   getPredictions(requestData: number[]) {
     this.loading = true;
+    debugger;
     this.transactionsFacade.calculatePredictions(requestData);
     this.prediction$ = this.transactionsFacade.getPrediction$();
     this.prediction$.pipe(takeUntil(this.destroyed$)).subscribe(
       (predictions: any) => {
+        debugger;
         if (predictions.length !== 0) {
           this.predictions = +predictions.predictions;
           console.log('PREDICTIONS:: ', this.predictions);
