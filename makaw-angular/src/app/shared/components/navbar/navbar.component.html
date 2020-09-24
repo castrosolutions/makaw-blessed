@@ -18,10 +18,10 @@
       </div>
       <span class="filler"></span>
       <a
-        style="color: white; cursor: pointer;"
+        style="color: white; cursor: pointer"
         mat-button
         [matMenuTriggerFor]="menu"
-        >{{ "global.Language" | translate }}
+        >{{ 'global.Language' | translate }}
         <mat-icon>g_translate</mat-icon>
       </a>
 
@@ -29,8 +29,8 @@
         class="cursor:pointer"
         mat-button
         [matMenuTriggerFor]="profile"
-        style="color: white;"
-        >{{ "global.Profile" | translate }}</a
+        style="color: white"
+        >{{ 'global.Profile' | translate }}</a
       >
     </mat-toolbar-row>
   </mat-toolbar>
@@ -71,19 +71,19 @@
   <mat-menu #menu="matMenu">
     <button mat-menu-item (click)="changeLang('en')">
       <span class="flag-icon flag-icon-us"> </span>
-      {{ "global.English" | translate }}
+      {{ 'global.English' | translate }}
     </button>
     <button mat-menu-item (click)="changeLang('es')">
       <span class="flag-icon flag-icon-es"> </span>
-      {{ "global.Spanish" | translate }}
+      {{ 'global.Spanish' | translate }}
     </button>
   </mat-menu>
   <mat-menu #profile="matMenu">
-    <button mat-menu-item [routerLink]="profile">
-      {{ "Profile" | translate }}
+    <button mat-menu-item [routerLink]="'profile'">
+      {{ 'Profile' | translate }}
     </button>
     <button mat-menu-item (click)="logout()">
-      {{ "SignOut" | translate }}
+      {{ 'SignOut' | translate }}
     </button>
   </mat-menu>
 </div>

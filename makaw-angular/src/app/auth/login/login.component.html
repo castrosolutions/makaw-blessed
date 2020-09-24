@@ -7,11 +7,10 @@
       <a [routerLink]="['/register']" class="btn btn-component let-spacing-1">
         {{ 'auth.YouDontHaveAccount' | translate }}
       </a>
-      <a [routerLink]="['/login']" class="btn btn-component let-spacing-1">
+      <!-- <a [routerLink]="['/login']" class="btn btn-component let-spacing-1">
         <span class="marri20">
           {{ 'auth.LoginGoogle' | translate }}
         </span>
-        <!-- Google Button -->
         <svg viewBox="0 0 20 20" width="20px" height="20px">
           <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
             <g id="Group" fill-rule="nonzero">
@@ -38,7 +37,7 @@
             </g>
           </g>
         </svg>
-      </a>
+      </a> -->
     </div>
   </div>
 </div>
@@ -56,9 +55,9 @@
           <div class="col">
             <!-- User -->
             <mat-form-field class="cell" appearance="outline">
-              <mat-label>{{ 'auth.User' | translate }}&nbsp;</mat-label>
+              <mat-label>{{ 'auth.email' | translate }}&nbsp;</mat-label>
               <input
-                style="text-align: center;"
+                style="text-align: center"
                 matInput
                 formControlName="email"
                 autocomplete="off"
@@ -69,7 +68,7 @@
             <mat-form-field class="cell" appearance="outline">
               <mat-label>{{ 'auth.Password' | translate }}&nbsp;</mat-label>
               <input
-                style="text-align: center;"
+                style="text-align: center"
                 matInput
                 formControlName="password"
                 type="password"

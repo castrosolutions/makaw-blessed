@@ -48,13 +48,14 @@ export class DashboardFacade {
   }
 
   loadScore(user: User) {
-    debugger;
+    // debugger;
     this.userService
       .getUsers()
       .pipe(
         map((users: User[]) => {
           const similarUsers = users.filter(
-            (_user: User) => _user.country === user.country
+            (_user: User) =>
+              _user.country === user.country && _user.gender === user.gender
           );
           return similarUsers.map((_user: User) => _user.savings);
         })

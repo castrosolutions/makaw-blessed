@@ -1,0 +1,11 @@
+<h1 mat-dialog-title>
+  <strong>{{ signOut | translate }}</strong>
+</h1>
+<div mat-dialog-actions>
+  <button mat-button (click)="closeDialog()">
+    {{ 'Cancel' | translate }}
+  </button>
+  <button mat-button (click)="doAction()" mat-flat-button color="warn">
+    {{ 'confirm' | translate }}
+  </button>
+</div>

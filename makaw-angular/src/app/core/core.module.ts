@@ -12,7 +12,7 @@ import { FeedComponent } from './feed/components/feed/feed.component';
 
 import { UsersComponent } from './users/users.component';
 import { SettingsComponent } from './settings/settings.component';
-import { SignOutComponent } from './sign-out/sign-out.component';
+import { SignOutComponent } from './sign-out/sign-out-container/sign-out.component';
 import { SharedModule } from '../shared/shared.module';
 import { DashboardComponent } from './dashboard/dashboard-container-component/dashboard.component';
 import { TransactionsComponent } from './dashboard/transactions/presentation/smart-transactions/transactions.component';
@@ -50,6 +50,7 @@ import { PublicProfileComponent } from './profile/components/public-profile/publ
 import { ProfileComponent } from './profile/components/profile/profile.component';
 import { PrivateProfileComponent } from './profile/components/private-profile/private-profile.component';
 import { EditProfileComponent } from './profile/components/edit-profile/edit-profile.component';
+import { SignOutModalComponent } from './sign-out/sign-out-modal/sign-out-modal.component';
 //Services
 
 @NgModule({
@@ -72,6 +73,7 @@ import { EditProfileComponent } from './profile/components/edit-profile/edit-pro
     SettingsComponent,
     SideListComponent,
     SignOutComponent,
+    SignOutModalComponent,
     TransactionCreationModalComponent,
     TransactionDeleteModalComponent,
     TransactionsComponent,
@@ -110,6 +112,7 @@ import { EditProfileComponent } from './profile/components/edit-profile/edit-pro
     MachineLearningModalComponent,
     PeriodicTransactionCreationModalComponent,
     SetTargetModalComponent,
+    SignOutModalComponent,
     TransactionCreationModalComponent,
     TransactionDeleteModalComponent,
   ],

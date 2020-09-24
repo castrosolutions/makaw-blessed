@@ -130,15 +130,21 @@ export class TransactionsFacade {
 
   managePeriodicTransactions(addedPTransactionWithId) {
     if (this.ptManager.needsAddStaticTransactions(addedPTransactionWithId)) {
+      const now = new Date();
+      const today = `${
+        now.getMonth() + 1
+      }/${now.getDate()}/${now.getFullYear()}`;
+
       const generateUntil =
-        new Date().getTime() < addedPTransactionWithId.endAt
-          ? new Date().getTime()
-          : addedPTransactionWithId.endAt;
+        addedPTransactionWithId.endAt > today
+          ? addedPTransactionWithId.endAt
+          : now.getTime();
 
       const oldTransactions = this.ptManager.generateTransactions(
         addedPTransactionWithId,
         generateUntil
       );
+      debugger;
 
       addedPTransactionWithId.updated =
         oldTransactions.length > 0
@@ -150,10 +156,14 @@ export class TransactionsFacade {
               .getTime()
           : addedPTransactionWithId.startAt;
 
-      this.ptransactionsAPI.updatePTransaction(addedPTransactionWithId);
-      this.transactionsState.addTransactions(oldTransactions);
+      debugger;
+      // this.transactionsState.addTransactions(oldTransactions);
       oldTransactions.forEach((transaction) => delete transaction.id);
-      this.transactionsAPI.addTransactions(oldTransactions);
+      this.transactionsAPI
+        .addTransactions(oldTransactions)
+        .then(() =>
+          this.ptransactionsAPI.updatePTransaction(addedPTransactionWithId)
+        );
     } else console.log('Its already up to date', addedPTransactionWithId);
   }
 

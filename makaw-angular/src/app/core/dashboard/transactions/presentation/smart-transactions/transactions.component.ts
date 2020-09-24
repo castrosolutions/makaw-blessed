@@ -90,7 +90,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   deleteTransaction(transaction: Transaction) {
     if (this.showFutureTransactions) this.exitSimulationOfFutureTransactions();
     const data = JSON.parse(JSON.stringify(transaction));
-    data.msg = 'transaction.deletePunctual';
+    data.msg = 'transactions.deletePunctual';
     data.action = 'Delete';
     const dialogRef = this.dialog.open(TransactionDeleteModalComponent, {
       width: '500px',

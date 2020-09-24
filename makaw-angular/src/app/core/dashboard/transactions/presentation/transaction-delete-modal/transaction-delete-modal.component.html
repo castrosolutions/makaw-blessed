@@ -10,11 +10,20 @@
         else elseTemplate
       "
     >
-      {{ item.key | titlecase | translate }}:
+      {{ item.key | translate | titlecase }}:
       {{ item.value | date: 'dd/MM/yyyy' }}</b
     >
     <ng-template #elseTemplate>
-      <b>{{ item.key | titlecase | translate }}: {{ item.value }}</b>
+      <b
+        *ngIf="
+          item.key != 'id' &&
+          item.key != 'periodicTransaction' &&
+          item.key != 'owner' &&
+          item.key != 'updated'
+        "
+      >
+        {{ item.key | translate | titlecase }}: {{ item.value }}
+      </b>
     </ng-template>
   </div>
 </div>

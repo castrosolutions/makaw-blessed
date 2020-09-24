@@ -142,13 +142,14 @@
     "followers": "Seguidores",
     "firstName": "Nombre",
     "lastName": "Apellidos",
-    "description": "Descripcion",
+    "description": "Descripción",
     "save": "Guardar",
     "editPhoto": "Editar foto de perfil",
     "saveNewPhoto": "Guardar nueva foto",
     "cancelUpdate": "Cancelar subida",
     "infoUpdated": "Información actualizada con éxito",
-    "failedUpdating": "Algo falló en la subida del archivo"
+    "failedUpdating": "Algo falló en la subida del archivo",
+    "signOut": "¿Estás seguro de que quieres cerrar la sesión?"
   },
 
   "chat": {
@@ -207,6 +208,14 @@
   "Please fulfil all the fields": "Por favor, rellena todos los campos",
   "Date": "Fecha",
   "Description": "Descripción",
+  "category": "Categoría",
+  "endAt": "Empieza",
+  "startAt": "Acaba",
+  "each": "Repetir cada",
+  "description": "Descripción",
+  "date": "Fecha",
+  "amount": "Cantidad",
+  "confirm": "Salir",
   "Amount": "Cantidad",
   "days": "Días",
   "Dashboard": "Tablero",

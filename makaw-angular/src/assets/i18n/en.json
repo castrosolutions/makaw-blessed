@@ -148,7 +148,8 @@
     "saveNewPhoto": "Save new photo",
     "cancelUpdate": "Cancel update",
     "infoUpdated": "Information updated succesfully",
-    "failedUpdating": "Something failed when updating the information"
+    "failedUpdating": "Something failed when updating the information",
+    "signOut": "Are you sure you want sign out?"
   },
 
   "chat": {
@@ -207,6 +208,13 @@
   "Please fulfil all the fields": "Please fulfil all the fields",
   "Date": "Date",
   "Description": "Description",
+  "category": "Category",
+  "endAt": "End at",
+  "startAt": "Start at",
+  "each": "Each",
+  "desacription": "Description",
+  "amount": "Amount",
+  "confirm": "Exit",
   "Amount": "Amount",
   "days": "Days",
   "Dashboard": "Dashboard",
